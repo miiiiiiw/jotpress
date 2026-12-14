@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>母乳哺育、新生兒照護與沐浴按摩衛教課程報告（含 6 張知識圖卡）</title>
+  <meta name="post:date" content="20261214">
+  <meta name="post:summary" content="涵蓋母乳哺育、產後飲食與用藥、新生兒異常紅旗辨識、安全沐浴與臍帶護理，以及嬰兒按摩五大實務模組，內嵌 6 張 cardinal 知識圖卡。">
+  <meta name="post:tags" content="產後衛教,母乳哺育,新生兒照護,沐浴按摩,圖卡">
+  <meta name="post:type" content="報告">
+  <style>
+    :root {
+      --bg-body: #ffffff;
+      --bg-card: #f8f8f6;
+      --bg-hover: #f0f0ec;
+      --bg-card-inner: #ffffff;
+      --border: #e4e4de;
+      --border-strong: #ceced6;
+      --text-primary: #1a1a18;
+      --text-secondary: #4a4a44;
+      --text-muted: #7c7c74;
+      --accent: #2f5d50;
+      --accent-hover: #22453b;
+      --accent-bg: #eaf1ee;
+      --warn: #a63a2b;
+      --warn-bg: #fdf2f0;
+      --warn-border: #f5cfca;
+      --radius: 12px;
+      --shadow-sm: 0 2px 6px rgba(0,0,0,0.03);
+      --shadow-md: 0 4px 14px rgba(0,0,0,0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg-body: #161615;
+      --bg-card: #1d1d1b;
+      --bg-hover: #282824;
+      --bg-card-inner: #222220;
+      --border: #2c2c28;
+      --border-strong: #3d3d38;
+      --text-primary: #ecece6;
+      --text-secondary: #a4a49c;
+      --text-muted: #74746c;
+      --accent: #6ab09a;
+      --accent-hover: #81c2ae;
+      --accent-bg: rgba(106, 176, 154, 0.12);
+      --warn: #e57368;
+      --warn-bg: rgba(229, 115, 104, 0.12);
+      --warn-border: rgba(229, 115, 104, 0.25);
+      --shadow-sm: 0 2px 6px rgba(0,0,0,0.15);
+      --shadow-md: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.7;
+      padding: 24px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent);
+      z-index: 100;
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* Theme Toggle for raw view */
+    .raw-theme-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 90;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    .meta-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .meta-tag {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .meta-tag.date {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: ui-monospace, monospace;
+    }
+
+    .meta-tag.badge {
+      background: #e67e2220;
+      color: #d35400;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Summary Box */
+    .summary-box {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    /* Table of Contents */
+    .toc-nav {
+      margin-bottom: 28px;
+    }
+
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .toc-list {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .toc-list::-webkit-scrollbar { display: none; }
+
+    .toc-chip {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 6px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .toc-chip:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    /* Content Typography */
+    h2 {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 36px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+      scroll-margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+      margin: 18px 0 8px;
+    }
+
+    p {
+      font-size: 14.5px;
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+    }
+
+    ul, ol {
+      margin-bottom: 16px;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li strong {
+      color: var(--text-primary);
+    }
+
+    /* Highlight Callouts */
+    .callout-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--warn);
+      margin: 14px 0;
+    }
+
+    .callout-warn strong {
+      color: var(--warn);
+    }
+
+    blockquote.tone-note {
+      border-left: 3px solid var(--border-strong);
+      padding-left: 14px;
+      margin: 16px 0;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* Actionable Takeaway */
+    .takeaway {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    .takeaway-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Knowledge Card Component */
+    .card-embed {
+      max-width: 420px;
+      margin: 22px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: calc(var(--radius) - 4px);
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #fdfaf4;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s;
+    }
+
+    .card-img:hover {
+      transform: scale(1.01);
+    }
+
+    .card-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+    .card-info {
+      color: var(--text-muted);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .card-dl-btn:hover {
+      opacity: 0.9;
+    }
+
+    .card-dl-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Mobile Table Wrapper */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 650;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Details Foldable */
+    details.disclosure {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 12px 0;
+      background: var(--bg-card-inner);
+    }
+
+    details.disclosure summary {
+      padding: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+    }
+
+    details.disclosure[open] {
+      border-color: var(--border-strong);
+    }
+
+    details.disclosure[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .disclosure-content {
+      padding: 12px;
+      font-size: 13px;
+      background: var(--bg-card);
+    }
+
+    /* Floating Back to Top */
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      z-index: 90;
+      opacity: 0.85;
+    }
+
+    .back-to-top:hover { opacity: 1; }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 14, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-content {
+      max-width: 95vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-caption {
+      color: #f3f3ee;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lightbox-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .lightbox-btn.secondary {
+      background: rgba(255,255,255,0.2);
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px 48px; }
+      h1 { font-size: 19px; }
+      h2 { font-size: 16px; margin: 28px 0 12px; }
+      .toc-chip { padding: 5px 10px; font-size: 11.5px; }
+      .card-embed { margin: 16px auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <button class="raw-theme-btn" id="rawThemeBtn">
+    <span id="themeBtnText">切換深色</span>
+  </button>
+
+  <div class="container">
+    <header>
+      <div class="meta-tag-row">
+        <span class="meta-tag date">2026.12.14</span>
+        <span class="meta-tag">產後衛教</span>
+        <span class="meta-tag">母嬰照護</span>
+        <span class="meta-tag badge">含 6 張圖卡</span>
+      </div>
+      <h1>母乳哺育、新生兒照護與沐浴按摩衛教課程報告</h1>
+    </header>
+
+    <div class="summary-box">
+      <strong>核心摘要：</strong> 本報告完整記錄產後護理之家護理指導模組，涵蓋母乳哺育支持、產婦飲食與用藥安全、新生兒異常表徵辨識、實務沐浴與安全抓握、臍帶護理標準操作，以及嬰兒安撫與按摩手法。
+    </div>
+
+    <nav class="toc-nav">
+      <div class="toc-title">章節導覽</div>
+      <div class="toc-list">
+        <a href="#sec-breastfeeding" class="toc-chip">1. 母乳哺育</a>
+        <a href="#sec-diet" class="toc-chip">2. 飲食與用藥</a>
+        <a href="#sec-triage" class="toc-chip">3. 異常紅旗辨識</a>
+        <a href="#sec-bath" class="toc-chip">4. 安全沐浴</a>
+        <a href="#sec-umbilical" class="toc-chip">5. 臍帶護理</a>
+        <a href="#sec-massage" class="toc-chip">6. 嬰兒按摩</a>
+      </div>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section id="sec-breastfeeding">
+      <h2>1. 母乳哺育：不拚純母奶，含對才不痛</h2>
+      <p>母乳哺育的核心原則在於「可持續性」與「母嬰和諧」，破除必須追求純母乳的壓力，強調建立量力而為、靈活搭配的哺餵節奏。</p>
+
+      <h3>實務操作關鍵要點：</h3>
+      <ul>
+        <li><strong>哺乳姿勢與支托：</strong> 親餵前備妥哺乳枕、靠墊、腳踏凳，確保背部與手臂有足夠支撐（自然生物哺育法）。避免前傾或聳肩，讓寶寶「貼近乳房」而非媽媽俯身遷就。</li>
+        <li><strong>正確含乳指標：</strong> 寶寶嘴巴張大如打哈欠，下唇外翻，深深含住乳暈（下乳暈含入較多），而非僅吸吮乳頭前端。吸吮時臉頰應圓潤飽滿，無凹陷或唧唧聲。</li>
+        <li><strong>餵奶時長與排空：</strong> 親餵不限制固定分鐘數，由寶寶自主放開一側乳房，再換側哺餵。</li>
+        <li><strong>乳頭照護：</strong> 避免每次哺乳後使用肥皂過度清潔，清水洗淨即可；哺乳後可擠出少許乳汁塗抹乳頭自然風乾。</li>
+      </ul>
+
+      <div class="card-embed">
+        <div class="card-img-wrap" onclick="openLightbox('./cards/01-哺乳不拚純母奶.jpg', '01｜哺乳不拚純母奶，含對才不痛')">
+          <img src="./cards/01-哺乳不拚純母奶.jpg" class="card-img" alt="01｜哺乳不拚純母奶，含對才不痛" loading="lazy">
+        </div>
+        <div class="card-action-bar">
+          <div class="card-info">
+            <span>圖卡 01 · 母乳哺育</span>
+          </div>
+          <a href="./cards/01-哺乳不拚純母奶.jpg" class="card-dl-btn" download="01-哺乳不拚純母奶.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            下載原圖
+          </a>
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <div class="takeaway-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          今日行動點：
+        </div>
+        餵奶前先備妥靠墊與枕頭，找有扶手的座位坐穩再開始。若噴乳過急防嗆奶，輕壓乳房減緩流速。
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-diet">
+      <h2>2. 產後飲食與用藥四條底線</h2>
+      <p>現代產後護理重在營養均衡，而非盲目進補。必須釐清多喝湯不等於補水、西藥需精準評估，以及切忌未評估的中藥介入。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>衛教指導原則</th>
+              <th>實務底線與迷思釐清</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>蛋白質攝取</strong></td>
+              <td>每日 6–8 份（一天肉量排滿掌心）</td>
+              <td>蛋白質在肉纖維裡，不可只喝湯不吃肉；素食者建議蛋奶素</td>
+            </tr>
+            <tr>
+              <td><strong>水分補充</strong></td>
+              <td>每日至少 2000–2500 cc</td>
+              <td>分次慢飲溫熱水，避開一次猛灌；親餵或擠奶後補充最剛好</td>
+            </tr>
+            <tr>
+              <td><strong>西藥與哺乳</strong></td>
+              <td>感冒少用易嗜睡的抗組織胺</td>
+              <td>身心科或情緒用藥務必告知醫師個別評估，非盲目禁用</td>
+            </tr>
+            <tr>
+              <td><strong>中藥禁忌</strong></td>
+              <td>切忌自行抓藥或服用來路不明補品</td>
+              <td>醫院產後已開立子宮收縮劑，自行抓藥易引發大出血</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-embed">
+        <div class="card-img-wrap" onclick="openLightbox('./cards/02-坐月子飲食與用藥.jpg', '02｜坐月子飲食與用藥四條底線')">
+          <img src="./cards/02-坐月子飲食與用藥.jpg" class="card-img" alt="02｜坐月子飲食與用藥四條底線" loading="lazy">
+        </div>
+        <div class="card-action-bar">
+          <div class="card-info">
+            <span>圖卡 02 · 飲食與用藥</span>
+          </div>
+          <a href="./cards/02-坐月子飲食與用藥.jpg" class="card-dl-btn" download="02-坐月子飲食與用藥.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            下載原圖
+          </a>
+        </div>
+      </div>
+
+      <blockquote class="tone-note">
+        伴侶觀察：產後身心消耗大，備妥溫熱保溫瓶隨手可得、餐餐鼓勵吃足肉類蛋白質，是最實質的照護支持。
+      </blockquote>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-triage">
+      <h2>3. 新生兒吃飽指標與急診異常紅旗</h2>
+      <p>新生兒哭鬧成因多元，護理評估應基於客觀的「進出平衡」與「生理紅旗表徵」，避免過度解讀哭聲造成照顧者焦慮。</p>
+
+      <h3>一、吃飽與健康指標：</h3>
+      <ul>
+        <li><strong>尿量與排便：</strong> 每日至少換 6 片沉甸甸的濕尿布，尿液呈淡黃澄清；大便每日 6–8 次，黃綠色正常。</li>
+        <li><strong>體重回升：</strong> 出生後生理性脫水約 7–10%，兩週內應回復出生體重，之後每週穩定增長。</li>
+        <li><strong>精神狀態：</strong> 哺乳後安穩入睡 2–3 小時，清醒時眼神能追隨、嘴唇不乾癟。</li>
+      </ul>
+
+      <div class="callout-warn">
+        <strong>🚩 必須立即送急診的異常紅旗：</strong>
+        <ol>
+          <li>解血便、黏液便。</li>
+          <li>大便呈現黃白、灰白、土白色（疑似膽道閉鎖，應即刻就醫）。</li>
+          <li>哭鬧用力時，單側腹股溝（鼠蹊部）出現突發性鼓起腫塊（腹股溝疝氣，防腸嵌頓壞死）。</li>
+          <li>體溫超過 38°C 或低於 36.5°C、連續兩餐拒奶、呼吸明顯費力且胸凹。</li>
+        </ol>
+      </div>
+
+      <div class="card-embed">
+        <div class="card-img-wrap" onclick="openLightbox('./cards/03-吃飽指標與急診紅旗.jpg', '03｜別只聽哭聲！吃飽指標與急診紅旗')">
+          <img src="./cards/03-吃飽指標與急診紅旗.jpg" class="card-img" alt="03｜別只聽哭聲！吃飽指標與急診紅旗" loading="lazy">
+        </div>
+        <div class="card-action-bar">
+          <div class="card-info">
+            <span>圖卡 03 · 異常辨識</span>
+          </div>
+          <a href="./cards/03-吃飽指標與急診紅旗.jpg" class="card-dl-btn" download="03-吃飽指標與急診紅旗.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            下載原圖
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-bath">
+      <h2>4. 新生兒沐浴：安全與保溫優先</h2>
+      <p>新生兒沐浴應遵循「人到現場才放水」與「安全防滑抓握」鐵則，著重保暖節奏與身體皺褶處清潔。</p>
+
+      <details class="disclosure" open>
+        <summary>標準沐浴四步操作流程</summary>
+        <div class="disclosure-content">
+          <ol>
+            <li><strong>前置備物與放水：</strong> 餵奶前或餵後 2–3 小時。室溫維持 25–28°C。<strong>先放冷水再放熱水</strong>至 37–40°C，手肘內側測溫（切忌僅用手指）。預先攤平大浴巾、乾淨尿布與兩層套好之衣物。</li>
+            <li><strong>洗臉與洗頭：</strong> 毛巾角由眼內向外擦拭雙眼、臉頰、耳朵。洗頭時，照顧者手掌托住後腦，大拇指與中指反折摀住嬰兒耳洞防進水。</li>
+            <li><strong>安全入水與清潔：</strong> 採「蓮花指傘狀」環扣嬰兒上臂腋下（手腕靠盆緣，絕不可抓脖子）。重點清潔脖子、腋下、手心、鼠蹊部、臀溝與指縫。</li>
+            <li><strong>速抱保暖與穿著：</strong> 出水時大浴巾迅速包裹，按壓吸乾。先穿尿布（拉出防漏側邊，留肚臍空間），採大手牽小手方式穿袖，避免著涼。</li>
+          </ol>
+        </div>
+      </details>
+
+      <div class="card-embed">
+        <div class="card-img-wrap" onclick="openLightbox('./cards/04-新生兒洗澡安全與保溫.jpg', '04｜新生兒洗澡：安全與保溫優先')">
+          <img src="./cards/04-新生兒洗澡安全與保溫.jpg" class="card-img" alt="04｜新生兒洗澡：安全與保溫優先" loading="lazy">
+        </div>
+        <div class="card-action-bar">
+          <div class="card-info">
+            <span>圖卡 04 · 安全沐浴</span>
+          </div>
+          <a href="./cards/04-新生兒洗澡安全與保溫.jpg" class="card-dl-btn" download="04-新生兒洗澡安全與保溫.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            下載原圖
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-umbilical">
+      <h2>5. 臍帶護理：清根部，掉後還要看</h2>
+      <p>臍帶脫落前是細菌入侵的潛在門戶，必須每日落實根部徹底乾燥與消毒，切忌因嬰兒哭鬧而僅擦表面。</p>
+
+      <h3>護理操作要領：</h3>
+      <ul>
+        <li><strong>時機：</strong> 每日沐浴後碰濕時進行，或更換尿布時發現潮濕即刻護理。</li>
+        <li><strong>步驟：</strong> 以無菌棉棒沾取 75% 酒精，平貼於臍帶與腹壁接縫的「根部」，由內向外旋轉擦拭直徑約 3–5 公分，每支棉棒僅用一次。務必徹底吸乾底部積水。</li>
+        <li><strong>脫落後追蹤：</strong> 臍帶脫落後，傷口底部的微小創面仍須持續消毒 7–10 天，直到完全乾燥。</li>
+      </ul>
+
+      <div class="callout-warn">
+        <strong>臍帶異常警訊：</strong> 肚臍周圍皮膚發紅腫脹、散發惡臭、持續滲血或黃綠色分泌物；脫落後若有尿液色液體滲出且紅腫擴大，應警覺臍尿管異常並立即就醫。
+      </div>
+
+      <div class="card-embed">
+        <div class="card-img-wrap" onclick="openLightbox('./cards/05-臍帶護理清根部.jpg', '05｜臍帶護理：清根部，掉後還要看')">
+          <img src="./cards/05-臍帶護理清根部.jpg" class="card-img" alt="05｜臍帶護理：清根部，掉後還要看" loading="lazy">
+        </div>
+        <div class="card-action-bar">
+          <div class="card-info">
+            <span>圖卡 05 · 臍帶護理</span>
+          </div>
+          <a href="./cards/05-臍帶護理清根部.jpg" class="card-dl-btn" download="05-臍帶護理清根部.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            下載原圖
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec-massage">
+      <h2>6. 嬰兒按摩：舒緩脹氣與日常安撫</h2>
+      <p>嬰兒按摩能有效促進副交感神經運作、舒緩腸胃不適、改善脹氣與腸絞痛，並增進母嬰依附連結。</p>
+
+      <h3>前置準備：</h3>
+      <p>室溫維持 26–28°C，照顧者雙手洗淨、取下飾品、指甲剪短。取適量嬰兒油或乳液於掌心搓熱。留著尿布以防按摩途中排泄。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>手法名稱</th>
+              <th>操作路徑與口訣</th>
+              <th>功效與注意事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 I L U 按摩法</strong></td>
+              <td>
+                1. 嬰兒腹部右側（照護者視角左下）往下畫「I」<br>
+                2. 上腹橫行至左側往下畫倒「L」<br>
+                3. 右下順時針跨上腹至左下畫倒「U」
+              </td>
+              <td>順應大腸走向，促進降結腸蠕動與排氣。</td>
+            </tr>
+            <tr>
+              <td><strong>02 水車法</strong></td>
+              <td>雙手指腹與掌根交替由肋骨下方往恥骨方向順滑（共 6 次）</td>
+              <td>放鬆腹直肌，推擠氣體下行。力道由輕至微重。</td>
+            </tr>
+            <tr>
+              <td><strong>03 約翰走路（順時針）</strong></td>
+              <td>沿升結腸 ➔ 橫結腸 ➔ 降結腸外圈以指腹交替輕柔點按推撫</td>
+              <td>溫和刺激大腸排空，舒緩腸絞痛脹氣。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-embed">
+        <div class="card-img-wrap" onclick="openLightbox('./cards/06-嬰兒按摩與脹氣三招.jpg', '06｜一歲前寶寶按摩與脹氣三招')">
+          <img src="./cards/06-嬰兒按摩與脹氣三招.jpg" class="card-img" alt="06｜一歲前寶寶按摩與脹氣三招" loading="lazy">
+        </div>
+        <div class="card-action-bar">
+          <div class="card-info">
+            <span>圖卡 06 · 嬰兒按摩</span>
+          </div>
+          <a href="./cards/06-嬰兒按摩與脹氣三招.jpg" class="card-dl-btn" download="06-嬰兒按摩與脹氣三招.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            下載原圖
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="回到頂部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+      <div class="lightbox-actions">
+        <a id="lightboxDl" class="lightbox-btn" href="#" download>下載原圖</a>
+        <button class="lightbox-btn secondary" onclick="closeLightbox()">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Reading progress bar
+    window.addEventListener("scroll", () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+
+      const btt = document.getElementById("backToTop");
+      if (winScroll > 300) {
+        btt.style.display = "flex";
+      } else {
+        btt.style.display = "none";
+      }
+    });
+
+    document.getElementById("backToTop").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // 2. Light / Dark mode synchronization with outer frame
+    const THEME_KEY = "jotpress-theme";
+    function setTheme(theme) {
+      const t = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      const btnText = document.getElementById("themeBtnText");
+      if (btnText) {
+        btnText.textContent = t === "dark" ? "切換淺色" : "切換深色";
+      }
+    }
+
+    setTheme(localStorage.getItem(THEME_KEY) || "light");
+
+    window.addEventListener("message", (e) => {
+      if (e.data && e.data.type === "jotpress-theme") {
+        setTheme(e.data.theme);
+      }
+    });
+
+    // If standalone raw view, show toggle button
+    if (window.self === window.top) {
+      const btn = document.getElementById("rawThemeBtn");
+      btn.style.display = "flex";
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        setTheme(current === "dark" ? "light" : "dark");
+      });
+    }
+
+    // 3. Lightbox zoom & download
+    function openLightbox(imgSrc, title) {
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lightboxImg");
+      const cap = document.getElementById("lightboxCaption");
+      const dl = document.getElementById("lightboxDl");
+
+      img.src = imgSrc;
+      cap.textContent = title;
+      dl.href = imgSrc;
+      dl.setAttribute("download", imgSrc.split("/").pop());
+
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("lightbox")) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
