@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>發布文章 — Jotpress</title>
+  <style>
+    :root {
+      --bg-app: #f7f7f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #f2f2ee;
+      --bg-hover: #eaeae4;
+      --border: #e3e3de;
+      --border-strong: #cfcfc8;
+      --text-primary: #1f1f1d;
+      --text-secondary: #5a5a55;
+      --text-muted: #8a8a83;
+      --accent: #2f5d50;
+      --accent-hover: #244a3f;
+      --accent-soft: #e8f1ee;
+      --danger: #c0392b;
+      --danger-soft: #fdecea;
+      --warn: #9a6700;
+      --warn-soft: #fff8e6;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #141413;
+      --bg-card: #1d1d1b;
+      --bg-subtle: #252522;
+      --bg-hover: #2e2e2a;
+      --border: #2e2e2a;
+      --border-strong: #42423d;
+      --text-primary: #ecece7;
+      --text-secondary: #a8a8a0;
+      --text-muted: #787870;
+      --accent: #6ab09a;
+      --accent-hover: #7ec2ac;
+      --accent-soft: rgba(106, 176, 154, 0.14);
+      --danger: #e57368;
+      --danger-soft: rgba(229, 115, 104, 0.14);
+      --warn: #e0b354;
+      --warn-soft: rgba(224, 179, 84, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 54px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    .back-link:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .page-title {
+      font-size: 15px;
+      font-weight: 650;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2.5px;
+      background: var(--accent);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Card Panel */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 650;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .badge {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .badge.ok {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    /* Collapsible Auth */
+    details.auth-card summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    details.auth-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.auth-card[open] summary {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 90px;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .label-row label {
+      margin-bottom: 0;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-app);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.code-input {
+      min-height: 150px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .token-wrap {
+      position: relative;
+      display: flex;
+      gap: 6px;
+    }
+
+    .help-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .path-preview {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    .path-preview strong {
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 550;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn.sm {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      border-radius: 6px;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      color: var(--danger);
+      border-color: transparent;
+      background: var(--danger-soft);
+    }
+
+    .btn.full {
+      width: 100%;
+      min-height: 48px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    /* File Picker Area */
+    .drop-zone {
+      position: relative;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-app);
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .drop-zone:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .drop-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .drop-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .drop-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Card Previews */
+    .cards-list {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .card-preview {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .card-preview img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-subtle);
+    }
+
+    .card-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .card-meta {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-meta input {
+      min-height: 30px;
+      padding: 4px 6px;
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      background: var(--bg-card);
+    }
+
+    .card-size {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Status / Alert Box */
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .alert.show { display: block; }
+    .alert.info { background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border); }
+    .alert.ok { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .alert.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
+    .alert.error { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); }
+
+    .progress-wrap {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .progress-wrap.show { display: block; }
+
+    .progress-bar-bg {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    /* Success Panel */
+    .success-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+    }
+
+    .success-box.show { display: block; }
+
+    .success-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .success-url {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      word-break: break-all;
+      padding: 8px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin: 10px 0 12px;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 520px) {
+      .field-row, .field-row-3 {
+        grid-template-columns: 1fr;
+      }
+      .cards-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="./">&larr; 總覽</a>
+      <div class="page-title">
+        <span class="dot"></span>
+        <span>發布中心</span>
+      </div>
+    </div>
+    <button id="themeToggle" class="icon-btn" title="切換淺色 / 深色模式" aria-label="切換深淺模式">
+      <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: GitHub Connection -->
+    <details id="authDetails" class="card auth-card" open>
+      <summary>
+        <span class="card-title">
+          <span class="step-num">1</span>
+          <span>GitHub 連線設定</span>
+        </span>
+        <span id="authBadge" class="badge warn">尚未設定 Token</span>
+      </summary>
+
+      <div class="field field-row-3">
+        <div>
+          <label for="ghOwner">帳號 (Owner)</label>
+          <input id="ghOwner" type="text" value="miiiiiiw" autocomplete="off">
+        </div>
+        <div>
+          <label for="ghRepo">存放區 (Repo)</label>
+          <input id="ghRepo" type="text" value="jotpress" autocomplete="off">
+        </div>
+        <div>
+          <label for="ghBranch">分支</label>
+          <input id="ghBranch" type="text" value="main" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ghToken">Fine-grained Personal Access Token</label>
+        <div class="token-wrap">
+          <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off">
+          <button id="toggleTokenVis" class="btn" type="button" style="flex-shrink:0;">顯示</button>
+        </div>
+        <p class="help-text">
+          僅儲存在本機瀏覽器的 <code>localStorage</code>，發布時直連 GitHub 官方 API，不會寫入網站原始碼或經過第三方伺服器。建議僅授予 <code>jotpress</code> 單一 Repo 的 <strong>Contents (Read and write)</strong> 權限。
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnSaveAuth" class="btn primary" type="button">儲存並測試連線</button>
+        <button id="btnClearAuth" class="btn danger" type="button">清除 Token</button>
+      </div>
+      <div id="authStatus" class="alert"></div>
+    </details>
+
+    <!-- Step 2: Post HTML & Metadata -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">2</span>
+          <span>文章內容與路徑</span>
+        </div>
+        <label class="btn sm" style="margin:0;cursor:pointer;">
+          選取 .html 檔
+          <input id="htmlFileInput" type="file" accept=".html,.htm,text/html" style="display:none;">
+        </label>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="htmlContent">貼上完整 HTML 原始碼（會自動解析標題與日期）</label>
+          <div class="btn-row" style="gap:6px;">
+            <button id="btnPasteHtml" class="btn sm" type="button">從剪貼簿貼上</button>
+            <button id="btnClearHtml" class="btn sm" type="button">清空</button>
+          </div>
+        </div>
+        <textarea id="htmlContent" class="code-input" placeholder="貼上由 HTML Skill 產出的完整 <!DOCTYPE html> ... 原始碼，或點擊右上角選取 .html 檔案"></textarea>
+      </div>
+
+      <div class="field field-row">
+        <div>
+          <label for="catSelect">分類資料夾</label>
+          <select id="catSelect"></select>
+        </div>
+        <div>
+          <label for="postDate">日期（YYYYMMDD）</label>
+          <input id="postDate" type="text" maxlength="8" inputmode="numeric" placeholder="20261214">
+        </div>
+      </div>
+
+      <div id="newCatField" class="field" style="display:none;">
+        <label for="newCatInput">新分類資料夾名稱（建議加數字前綴排序，例如 04-閱讀筆記）</label>
+        <input id="newCatInput" type="text" placeholder="04-閱讀筆記">
+      </div>
+
+      <div class="field">
+        <label for="postSlug">文章資料夾簡稱（自動由標題擷取，可微調）</label>
+        <input id="postSlug" type="text" placeholder="例如：產後衛教">
+      </div>
+
+      <div id="pathPreview" class="path-preview">
+        目標路徑：<strong>請輸入分類與文章簡稱</strong>
+      </div>
+      <div id="htmlCheckAlert" class="alert"></div>
+    </section>
+
+    <!-- Step 3: Knowledge Cards -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">3</span>
+          <span>附加知識圖卡（選填）</span>
+        </div>
+        <span id="cardsCountLabel" class="badge ok" style="display:none;">0 張</span>
+      </div>
+
+      <div class="drop-zone">
+        <input id="cardsInput" type="file" accept="image/*" multiple>
+        <div class="drop-title">點此從手機相簿選擇圖卡（可一次多選）</div>
+        <div class="drop-sub">將自動上傳至本篇文章的 <code>cards/</code> 目錄，建議為 1200&times;1600 JPG</div>
+      </div>
+
+      <div id="cardsList" class="cards-list"></div>
+      <div id="cardCheckAlert" class="alert"></div>
+    </section>
+
+    <!-- Step 4: Publish -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">4</span>
+          <span>一鍵發布至 GitHub Pages</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="commitMsg">Commit 訊息（選填，留空將自動生成）</label>
+        <input id="commitMsg" type="text" placeholder="add post: 20261214-產後衛教">
+      </div>
+
+      <button id="btnPublish" class="btn primary full" type="button">發布至 Jotpress（單次 Commit）</button>
+
+      <div id="progressWrap" class="progress-wrap">
+        <div class="progress-bar-bg">
+          <div id="progressFill" class="progress-bar-fill"></div>
+        </div>
+        <div id="progressText" class="progress-text">準備中...</div>
+      </div>
+
+      <div id="publishError" class="alert error"></div>
+
+      <div id="successBox" class="success-box">
+        <div class="success-title">發布成功，GitHub Actions 正在自動部署</div>
+        <p style="font-size:13px;color:var(--text-secondary);">約 30 至 50 秒後即會更新於側邊欄與圖卡牆，以下為本篇直連網址：</p>
+        <div id="successUrl" class="success-url"></div>
+        <div class="btn-row">
+          <button id="btnCopyShare" class="btn primary sm" type="button">複製分享連結</button>
+          <a id="btnViewActions" class="btn sm" href="#" target="_blank" rel="noopener">查看部署進度</a>
+          <a id="btnOpenPost" class="btn sm" href="./">前往網站</a>
+          <button id="btnResetForm" class="btn sm" type="button">發布下一篇</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const THEME_KEY = "jotpress-theme";
+    const AUTH_KEY = "jotpress-gh-config";
+    const DEFAULT_CATS = [
+      { id: "01-育兒筆記", name: "育兒筆記" },
+      { id: "02-會議紀錄", name: "會議紀錄" },
+      { id: "03-知識整理", name: "知識整理" },
+    ];
+
+    let selectedCards = []; // { id, file, filename, previewUrl }
+
+    const els = {
+      themeToggle: document.getElementById("themeToggle"),
+      iconMoon: document.getElementById("iconMoon"),
+      iconSun: document.getElementById("iconSun"),
+      authDetails: document.getElementById("authDetails"),
+      authBadge: document.getElementById("authBadge"),
+      ghOwner: document.getElementById("ghOwner"),
+      ghRepo: document.getElementById("ghRepo"),
+      ghBranch: document.getElementById("ghBranch"),
+      ghToken: document.getElementById("ghToken"),
+      toggleTokenVis: document.getElementById("toggleTokenVis"),
+      btnSaveAuth: document.getElementById("btnSaveAuth"),
+      btnClearAuth: document.getElementById("btnClearAuth"),
+      authStatus: document.getElementById("authStatus"),
+      htmlFileInput: document.getElementById("htmlFileInput"),
+      htmlContent: document.getElementById("htmlContent"),
+      btnPasteHtml: document.getElementById("btnPasteHtml"),
+      btnClearHtml: document.getElementById("btnClearHtml"),
+      catSelect: document.getElementById("catSelect"),
+      newCatField: document.getElementById("newCatField"),
+      newCatInput: document.getElementById("newCatInput"),
+      postDate: document.getElementById("postDate"),
+      postSlug: document.getElementById("postSlug"),
+      pathPreview: document.getElementById("pathPreview"),
+      htmlCheckAlert: document.getElementById("htmlCheckAlert"),
+      cardsInput: document.getElementById("cardsInput"),
+      cardsList: document.getElementById("cardsList"),
+      cardsCountLabel: document.getElementById("cardsCountLabel"),
+      cardCheckAlert: document.getElementById("cardCheckAlert"),
+      commitMsg: document.getElementById("commitMsg"),
+      btnPublish: document.getElementById("btnPublish"),
+      progressWrap: document.getElementById("progressWrap"),
+      progressFill: document.getElementById("progressFill"),
+      progressText: document.getElementById("progressText"),
+      publishError: document.getElementById("publishError"),
+      successBox: document.getElementById("successBox"),
+      successUrl: document.getElementById("successUrl"),
+      btnCopyShare: document.getElementById("btnCopyShare"),
+      btnViewActions: document.getElementById("btnViewActions"),
+      btnOpenPost: document.getElementById("btnOpenPost"),
+      btnResetForm: document.getElementById("btnResetForm"),
+    };
+
+    /* Theme */
+    function applyTheme(theme) {
+      const t = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      els.iconMoon.style.display = t === "dark" ? "none" : "block";
+      els.iconSun.style.display = t === "dark" ? "block" : "none";
+    }
+
+    els.themeToggle.addEventListener("click", () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    /* Helpers */
+    function getTodayYYYYMMDD() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}${m}${day}`;
+    }
+
+    function sanitizeSegment(str) {
+      return String(str || "")
+        .trim()
+        .replace(/[\\/:*?"<>|#%?]/g, "")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    function showAlert(el, type, msg) {
+      el.className = `alert ${type} show`;
+      el.textContent = msg;
+    }
+
+    function hideAlert(el) {
+      el.className = "alert";
+      el.textContent = "";
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const idx = result.indexOf(",");
+          resolve(idx >= 0 ? result.slice(idx + 1) : result);
+        };
+        reader.onerror = () => reject(new Error(`無法讀取檔案：${file.name}`));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* Auth Config */
+    function loadAuth() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        if (!raw) return;
+        const cfg = JSON.parse(raw);
+        if (cfg.owner) els.ghOwner.value = cfg.owner;
+        if (cfg.repo) els.ghRepo.value = cfg.repo;
+        if (cfg.branch) els.ghBranch.value = cfg.branch;
+        if (cfg.token) {
+          els.ghToken.value = cfg.token;
+          els.authBadge.textContent = `已連線 (${cfg.owner}/${cfg.repo})`;
+          els.authBadge.className = "badge ok";
+          els.authDetails.open = false;
+        }
+      } catch (_) {}
+    }
+
+    function getAuthConfig() {
+      return {
+        owner: els.ghOwner.value.trim(),
+        repo: els.ghRepo.value.trim(),
+        branch: els.ghBranch.value.trim() || "main",
+        token: els.ghToken.value.trim(),
+      };
+    }
+
+    els.toggleTokenVis.addEventListener("click", () => {
+      const isPass = els.ghToken.type === "password";
+      els.ghToken.type = isPass ? "text" : "password";
+      els.toggleTokenVis.textContent = isPass ? "隱藏" : "顯示";
+    });
+
+    async function ghFetch(path, options = {}, tokenOverride = null) {
+      const cfg = getAuthConfig();
+      const token = tokenOverride || cfg.token;
+      const res = await fetch(`https://api.github.com${path}`, {
+        ...options,
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${token}`,
+          "X-GitHub-Api-Version": "2022-11-28",
+          ...(options.body ? { "Content-Type": "application/json" } : {}),
+          ...(options.headers || {}),
+        },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        let hint = data.message || `HTTP ${res.status}`;
+        if (res.status === 401) hint = "Token 無效或已過期，請重新檢查。";
+        else if (res.status === 403) hint = "Token 權限不足，請確認已開啟此 Repo 的 Contents (Read and write) 權限。";
+        else if (res.status === 404) hint = "找不到指定的 Repo 或分支，或 Token 未授權此 Repo。";
+        else if (res.status === 422) hint = "遠端分支已變更或檔案路徑格式異常，請重新嘗試。";
+        throw new Error(`${hint} (${res.status})`);
+      }
+      return data;
+    }
+
+    els.btnSaveAuth.addEventListener("click", async () => {
+      const cfg = getAuthConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        showAlert(els.authStatus, "error", "請完整填寫 Owner、Repo 與 Token。");
+        return;
+      }
+      els.btnSaveAuth.disabled = true;
+      showAlert(els.authStatus, "info", "正在驗證 GitHub 連線與權限...");
+      try {
+        const repoData = await ghFetch(`/repos/${cfg.owner}/${cfg.repo}`, {}, cfg.token);
+        await ghFetch(`/repos/${cfg.owner}/${cfg.repo}/git/ref/heads/${cfg.branch}`, {}, cfg.token);
+        localStorage.setItem(AUTH_KEY, JSON.stringify(cfg));
+        const hasPush = repoData.permissions ? repoData.permissions.push : true;
+        if (!hasPush) {
+          showAlert(els.authStatus, "warn", "已讀取到 Repo，但此 Token 似乎缺少寫入權限（Contents: Read and write）。");
+          els.authBadge.textContent = "權限不足";
+          els.authBadge.className = "badge warn";
+        } else {
+          showAlert(els.authStatus, "ok", `連線成功！已綁定 ${cfg.owner}/${cfg.repo} (${cfg.branch})。`);
+          els.authBadge.textContent = `已連線 (${cfg.owner}/${cfg.repo})`;
+          els.authBadge.className = "badge ok";
+          setTimeout(() => { els.authDetails.open = false; }, 900);
+        }
+      } catch (err) {
+        showAlert(els.authStatus, "error", `連線失敗：${err.message}`);
+        els.authBadge.textContent = "連線失敗";
+        els.authBadge.className = "badge warn";
+      } finally {
+        els.btnSaveAuth.disabled = false;
+      }
+    });
+
+    els.btnClearAuth.addEventListener("click", () => {
+      localStorage.removeItem(AUTH_KEY);
+      els.ghToken.value = "";
+      els.authBadge.textContent = "尚未設定 Token";
+      els.authBadge.className = "badge warn";
+      showAlert(els.authStatus, "info", "已清除本機儲存的 Token。");
+    });
+
+    /* Load Categories from manifest.json */
+    async function loadCategories() {
+      let cats = DEFAULT_CATS;
+      try {
+        const res = await fetch(`./manifest.json?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.categories) && data.categories.length > 0) {
+            cats = data.categories;
+          }
+        }
+      } catch (_) {}
+
+      els.catSelect.innerHTML = [
+        ...cats.map((c) => `<option value="${c.id}">${c.name}（${c.id}）</option>`),
+        `<option value="__NEW__">+ 新增分類資料夾...</option>`,
+      ].join("");
+      updatePathPreview();
+    }
+
+    els.catSelect.addEventListener("change", () => {
+      const isNew = els.catSelect.value === "__NEW__";
+      els.newCatField.style.display = isNew ? "block" : "none";
+      if (isNew) els.newCatInput.focus();
+      updatePathPreview();
+    });
+
+    els.newCatInput.addEventListener("input", updatePathPreview);
+    els.postDate.addEventListener("input", updatePathPreview);
+    els.postSlug.addEventListener("input", updatePathPreview);
+
+    /* HTML Parsing & Checking */
+    function parseHtmlMeta(htmlText) {
+      if (!htmlText.trim()) {
+        hideAlert(els.htmlCheckAlert);
+        return;
+      }
+
+      const doc = new DOMParser().parseFromString(htmlText, "text/html");
+      const title = (doc.querySelector("title")?.textContent || "").trim();
+      const metaDate = (doc.querySelector('meta[name="post:date"]')?.getAttribute("content") || "").replace(/\D/g, "").slice(0, 8);
+
+      if (metaDate.length === 8) {
+        els.postDate.value = metaDate;
+      }
+      if (title && !els.postSlug.dataset.userEdited) {
+        els.postSlug.value = sanitizeSegment(title).slice(0, 28);
+      }
+
+      // Check if input looks like valid HTML
+      const looksHtml = /<(?:!doctype|html|head|body|article|section|div|h1)/i.test(htmlText);
+      if (!looksHtml) {
+        showAlert(els.htmlCheckAlert, "warn", "這段內容看起來不像完整的 HTML 網頁（未偵測到 HTML 標籤），請確認是否貼錯成 Markdown 文字。");
+      } else {
+        hideAlert(els.htmlCheckAlert);
+      }
+
+      updatePathPreview();
+      checkCardReferences();
+    }
+
+    els.postSlug.addEventListener("input", () => {
+      els.postSlug.dataset.userEdited = els.postSlug.value.trim() ? "1" : "";
+    });
+
+    els.htmlContent.addEventListener("input", () => {
+      parseHtmlMeta(els.htmlContent.value);
+    });
+
+    els.htmlFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      els.postSlug.dataset.userEdited = "";
+      els.htmlContent.value = text;
+      parseHtmlMeta(text);
+      e.target.value = "";
+    });
+
+    els.btnPasteHtml.addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!text) return;
+        els.postSlug.dataset.userEdited = "";
+        els.htmlContent.value = text;
+        parseHtmlMeta(text);
+      } catch (_) {
+        showAlert(els.htmlCheckAlert, "info", "瀏覽器未授權讀取剪貼簿，請直接點擊輸入框長按貼上。");
+      }
+    });
+
+    els.btnClearHtml.addEventListener("click", () => {
+      els.htmlContent.value = "";
+      els.postSlug.value = "";
+      els.postSlug.dataset.userEdited = "";
+      hideAlert(els.htmlCheckAlert);
+      updatePathPreview();
+      checkCardReferences();
+    });
+
+    function getTargetCategory() {
+      if (els.catSelect.value === "__NEW__") {
+        return sanitizeSegment(els.newCatInput.value);
+      }
+      return els.catSelect.value;
+    }
+
+    function getTargetRelDir() {
+      const cat = getTargetCategory();
+      const date = els.postDate.value.replace(/\D/g, "").slice(0, 8);
+      const slug = sanitizeSegment(els.postSlug.value);
+      if (!cat || date.length !== 8 || !slug) return "";
+      return `posts/${cat}/${date}-${slug}`;
+    }
+
+    function updatePathPreview() {
+      const relDir = getTargetRelDir();
+      if (!relDir) {
+        els.pathPreview.innerHTML = `目標路徑：<strong>請確認分類、8 碼日期（YYYYMMDD）與文章簡稱</strong>`;
+        return;
+      }
+      const cardNote = selectedCards.length > 0
+        ? `<br>圖卡目錄：<strong>${relDir}/cards/</strong>（共 ${selectedCards.length} 張）`
+        : "";
+      els.pathPreview.innerHTML = `文章路徑：<strong>${relDir}/index.html</strong>${cardNote}`;
+    }
+
+    /* Knowledge Cards Handling */
+    function checkCardReferences() {
+      const html = els.htmlContent.value;
+      const matches = [...html.matchAll(/(?:\.\/)?cards\/([^"'<>?#\s]+)/gi)].map((m) => decodeURIComponent(m[1]));
+      const uniqueRefs = [...new Set(matches)];
+
+      if (uniqueRefs.length === 0) {
+        const huge = selectedCards.filter((c) => c.file.size > 3 * 1024 * 1024);
+        if (huge.length > 0) {
+          showAlert(els.cardCheckAlert, "warn", `有 ${huge.length} 張圖片超過 3 MB，建議確認是否已轉為 1200×1600 JPG 以節省 Repo 空間。`);
+        } else {
+          hideAlert(els.cardCheckAlert);
+        }
+        return;
+      }
+
+      const uploadedNames = new Set(selectedCards.map((c) => c.filename.trim()));
+      const missing = uniqueRefs.filter((r) => !uploadedNames.has(r));
+      if (missing.length > 0) {
+        showAlert(els.cardCheckAlert, "warn", `HTML 內文引用了 ${missing.length} 張尚未選取或檔名不符的圖卡：${missing.join("、")}。請確認下方檔名與 HTML 一致。`);
+      } else {
+        showAlert(els.cardCheckAlert, "ok", `HTML 內文引用的 ${uniqueRefs.length} 張圖卡檔名已全數對齊。`);
+      }
+    }
+
+    function renderCards() {
+      els.cardsCountLabel.textContent = `${selectedCards.length} 張`;
+      els.cardsCountLabel.style.display = selectedCards.length > 0 ? "inline-block" : "none";
+
+      els.cardsList.innerHTML = selectedCards.map((c) => `
+        <div class="card-preview" data-cid="${c.id}">
+          <img src="${c.previewUrl}" alt="">
+          <button class="card-remove" type="button" data-remove-cid="${c.id}" aria-label="移除">&times;</button>
+          <div class="card-meta">
+            <input type="text" value="${c.filename.replace(/"/g, "&quot;")}" data-rename-cid="${c.id}" aria-label="圖卡檔名">
+            <span class="card-size">${(c.file.size / 1024).toFixed(0)} KB</span>
+          </div>
+        </div>
+      `).join("");
+
+      els.cardsList.querySelectorAll("[data-remove-cid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-remove-cid");
+          const idx = selectedCards.findIndex((c) => c.id === id);
+          if (idx >= 0) {
+            URL.revokeObjectURL(selectedCards[idx].previewUrl);
+            selectedCards.splice(idx, 1);
+            renderCards();
+            updatePathPreview();
+            checkCardReferences();
+          }
+        });
+      });
+
+      els.cardsList.querySelectorAll("[data-rename-cid]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const id = inp.getAttribute("data-rename-cid");
+          const item = selectedCards.find((c) => c.id === id);
+          if (item) {
+            item.filename = sanitizeSegment(inp.value) || item.file.name;
+            checkCardReferences();
+          }
+        });
+      });
+
+      updatePathPreview();
+      checkCardReferences();
+    }
+
+    els.cardsInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      files.forEach((file) => {
+        selectedCards.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          file,
+          filename: sanitizeSegment(file.name) || file.name,
+          previewUrl: URL.createObjectURL(file),
+        });
+      });
+      e.target.value = "";
+      renderCards();
+    });
+
+    /* Publish via GitHub Git Data API (Single Atomic Commit) */
+    function setProgress(pct, text) {
+      els.progressWrap.classList.add("show");
+      els.progressFill.style.width = `${pct}%`;
+      els.progressText.textContent = text;
+    }
+
+    els.btnPublish.addEventListener("click", async () => {
+      hideAlert(els.publishError);
+      els.successBox.classList.remove("show");
+
+      const cfg = getAuthConfig();
+      if (!cfg.token) {
+        els.authDetails.open = true;
+        showAlert(els.publishError, "error", "尚未設定 GitHub Token，請先完成步驟 1 的連線設定。");
+        return;
+      }
+
+      const relDir = getTargetRelDir();
+      if (!relDir) {
+        showAlert(els.publishError, "error", "請確認已填寫分類、8 碼日期（YYYYMMDD）與文章資料夾簡稱。");
+        return;
+      }
+
+      const htmlText = els.htmlContent.value.trim();
+      if (!htmlText) {
+        showAlert(els.publishError, "error", "請貼上或選取文章的 HTML 內容。");
+        return;
+      }
+
+      // Deduplicate card filenames
+      const seenNames = new Set();
+      for (const c of selectedCards) {
+        const clean = sanitizeSegment(c.filename);
+        if (!clean) {
+          showAlert(els.publishError, "error", "有圖卡的檔名為空，請填寫合法檔名。");
+          return;
+        }
+        if (seenNames.has(clean)) {
+          showAlert(els.publishError, "error", `圖卡檔名重複：${clean}，請修改後再發布。`);
+          return;
+        }
+        seenNames.add(clean);
+        c.filename = clean;
+      }
+
+      els.btnPublish.disabled = true;
+      const totalFiles = 1 + selectedCards.length;
+
+      try {
+        setProgress(8, `連線至 ${cfg.owner}/${cfg.repo} (${cfg.branch})...`);
+        const refData = await ghFetch(`/repos/${cfg.owner}/${cfg.repo}/git/ref/heads/${cfg.branch}`);
+        const latestCommitSha = refData.object.sha;
+
+        const commitData = await ghFetch(`/repos/${cfg.owner}/${cfg.repo}/git/commits/${latestCommitSha}`);
+        const baseTreeSha = commitData.tree.sha;
+
+        const treeEntries = [];
+
+        // 1. Upload index.html blob
+        setProgress(18, `上傳文章 HTML (1/${totalFiles})...`);
+        const htmlBlob = await ghFetch(`/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
+          method: "POST",
+          body: JSON.stringify({
+            content: utf8ToBase64(htmlText),
+            encoding: "base64",
+          }),
+        });
+        treeEntries.push({
+          path: `${relDir}/index.html`,
+          mode: "100644",
+          type: "blob",
+          sha: htmlBlob.sha,
+        });
+
+        // 2. Upload card image blobs
+        for (let i = 0; i < selectedCards.length; i++) {
+          const card = selectedCards[i];
+          const pct = Math.round(18 + ((i + 1) / totalFiles) * 60);
+          setProgress(pct, `上傳圖卡 ${card.filename} (${i + 2}/${totalFiles})...`);
+          const b64 = await fileToBase64(card.file);
+          const imgBlob = await ghFetch(`/repos/${cfg.owner}/${cfg.repo}/git/blobs`, {
+            method: "POST",
+            body: JSON.stringify({
+              content: b64,
+              encoding: "base64",
+            }),
+          });
+          treeEntries.push({
+            path: `${relDir}/cards/${card.filename}`,
+            mode: "100644",
+            type: "blob",
+            sha: imgBlob.sha,
+          });
+        }
+
+        // 3. Create tree
+        setProgress(84, "建立檔案樹狀結構...");
+        const newTree = await ghFetch(`/repos/${cfg.owner}/${cfg.repo}/git/trees`, {
+          method: "POST",
+          body: JSON.stringify({
+            base_tree: baseTreeSha,
+            tree: treeEntries,
+          }),
+        });
+
+        // 4. Create commit
+        setProgress(92, "建立單次 Commit...");
+        const defaultMsg = `publish: ${relDir.replace(/^posts\//, "")}${selectedCards.length ? ` (+${selectedCards.length} cards)` : ""}`;
+        const message = els.commitMsg.value.trim() || defaultMsg;
+        const newCommit = await ghFetch(`/repos/${cfg.owner}/${cfg.repo}/git/commits`, {
+          method: "POST",
+          body: JSON.stringify({
+            message,
+            tree: newTree.sha,
+            parents: [latestCommitSha],
+          }),
+        });
+
+        // 5. Update branch ref
+        setProgress(97, "推送至遠端分支...");
+        await ghFetch(`/repos/${cfg.owner}/${cfg.repo}/git/refs/heads/${cfg.branch}`, {
+          method: "PATCH",
+          body: JSON.stringify({ sha: newCommit.sha }),
+        });
+
+        setProgress(100, "推送完成！");
+
+        const encodedPostId = relDir.split("/").map(encodeURIComponent).join("/");
+        const shareUrl = `https://${cfg.owner}.github.io/${cfg.repo}/#post/${encodedPostId}`;
+        els.successUrl.textContent = shareUrl;
+        els.btnViewActions.href = `https://github.com/${cfg.owner}/${cfg.repo}/actions`;
+        els.btnOpenPost.href = `./#post/${encodedPostId}`;
+        els.successBox.classList.add("show");
+      } catch (err) {
+        showAlert(els.publishError, "error", `發布失敗：${err.message}`);
+        els.progressWrap.classList.remove("show");
+      } finally {
+        els.btnPublish.disabled = false;
+      }
+    });
+
+    els.btnCopyShare.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(els.successUrl.textContent);
+        els.btnCopyShare.textContent = "已複製！";
+        setTimeout(() => { els.btnCopyShare.textContent = "複製分享連結"; }, 1800);
+      } catch (_) {}
+    });
+
+    els.btnResetForm.addEventListener("click", () => {
+      els.htmlContent.value = "";
+      els.postSlug.value = "";
+      els.postSlug.dataset.userEdited = "";
+      els.postDate.value = getTodayYYYYMMDD();
+      els.commitMsg.value = "";
+      selectedCards.forEach((c) => URL.revokeObjectURL(c.previewUrl));
+      selectedCards = [];
+      renderCards();
+      hideAlert(els.htmlCheckAlert);
+      hideAlert(els.cardCheckAlert);
+      hideAlert(els.publishError);
+      els.progressWrap.classList.remove("show");
+      els.successBox.classList.remove("show");
+      updatePathPreview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* Init */
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    els.postDate.value = getTodayYYYYMMDD();
+    loadAuth();
+    loadCategories();
+  </script>
+</body>
+</html>

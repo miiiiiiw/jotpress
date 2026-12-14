@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jotpress — 個人知識與圖卡庫</title>
+  <style>
+    :root {
+      --bg-app: #ffffff;
+      --bg-sidebar: #f7f7f5;
+      --bg-surface: #ffffff;
+      --bg-hover: #efefec;
+      --bg-active: #e7e7e2;
+      --bg-pill: #f0f0ec;
+      --border: #e6e6e2;
+      --border-strong: #d4d4ce;
+      --text-primary: #1f1f1d;
+      --text-secondary: #5e5e59;
+      --text-muted: #8c8c85;
+      --accent: #2f5d50;
+      --accent-soft: #e8f1ee;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.14);
+      --sidebar-width: 292px;
+      --header-height: 52px;
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #161615;
+      --bg-sidebar: #1c1c1a;
+      --bg-surface: #222220;
+      --bg-hover: #282825;
+      --bg-active: #32322e;
+      --bg-pill: #2a2a27;
+      --border: #2c2c29;
+      --border-strong: #3d3d38;
+      --text-primary: #ecece7;
+      --text-secondary: #a8a8a0;
+      --text-muted: #76766e;
+      --accent: #6ab09a;
+      --accent-soft: rgba(106, 176, 154, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Layout */
+    .app {
+      display: flex;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      z-index: 40;
+      transition: transform 0.22s ease;
+    }
+
+    .sidebar-header {
+      height: var(--header-height);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 650;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .icon-btn.bordered {
+      border-color: var(--border);
+      background: var(--bg-surface);
+    }
+
+    .icon-btn.bordered:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Mode Switcher (Posts / Card Wall) */
+    .sidebar-controls {
+      padding: 12px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .view-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      background: var(--bg-hover);
+      border-radius: 7px;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 550;
+      padding: 6px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .view-tab.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-badge {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 28px 0 31px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 4px;
+      display: none;
+    }
+
+    .search-clear.visible { display: block; }
+
+    /* Folder Tree */
+    .tree-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 8px 20px;
+    }
+
+    .cat-group {
+      margin-bottom: 6px;
+    }
+
+    .cat-header {
+      width: 100%;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .cat-header:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .cat-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .cat-chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.15s;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .cat-group.collapsed .cat-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .cat-group.collapsed .cat-list {
+      display: none;
+    }
+
+    .cat-count {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      background: var(--bg-pill);
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+
+    .cat-list {
+      list-style: none;
+      padding: 2px 0 4px 10px;
+    }
+
+    .cat-empty {
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .post-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      margin: 2px 0;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.12s;
+    }
+
+    .post-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .post-item.active {
+      background: var(--bg-active);
+    }
+
+    .post-item-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .post-item.active .post-item-title {
+      font-weight: 600;
+    }
+
+    .post-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .card-pill {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .sidebar-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Main Workspace */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--bg-app);
+    }
+
+    .topbar {
+      height: var(--header-height);
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      background: var(--bg-app);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .breadcrumb-cat {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .breadcrumb-sep {
+      color: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .breadcrumb-title {
+      color: var(--text-primary);
+      font-weight: 550;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Reader View */
+    .content-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: var(--bg-app);
+      display: none;
+    }
+
+    .post-frame.visible {
+      display: block;
+    }
+
+    /* Empty / Home State */
+    .state-panel {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px 28px;
+      display: none;
+    }
+
+    .state-panel.visible {
+      display: block;
+    }
+
+    .home-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .home-title {
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .home-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .post-cards-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .post-summary-card {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .post-summary-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .psc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .psc-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .psc-summary {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+    }
+
+    /* Card Wall */
+    .cards-wall-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .wall-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .wall-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .knowledge-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .knowledge-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .kc-thumb-wrap {
+      aspect-ratio: 3 / 4;
+      background: var(--bg-sidebar);
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .kc-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .kc-body {
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .kc-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .kc-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .kc-btn {
+      flex: 1;
+      height: 29px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .kc-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .kc-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .kc-btn.primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+
+    .empty-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      background: var(--bg-sidebar);
+    }
+
+    .empty-box h3 {
+      font-size: 15px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .empty-box p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .empty-box code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg-pill);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 14, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 92vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      background: #fff;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f3f3ee;
+      font-size: 13px;
+    }
+
+    .lightbox-bar .kc-btn {
+      flex: none;
+      padding: 0 12px;
+      height: 32px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 9px 14px;
+      border-radius: 7px;
+      background: var(--text-primary);
+      color: var(--bg-app);
+      font-size: 13px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Overlay */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      z-index: 30;
+    }
+
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(84vw, 310px);
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .topbar {
+        padding: 0 10px;
+      }
+
+      .hide-mobile {
+        display: none;
+      }
+
+      .state-panel {
+        padding: 24px 16px;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div id="brandHome" class="brand" title="回到首頁總覽">
+          <span class="brand-dot"></span>
+          <span>Jotpress</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:2px;">
+          <a href="./upload.html" class="icon-btn" title="發布新文章 / 圖卡" aria-label="發布新文章">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </a>
+          <button id="themeToggle" class="icon-btn" title="切換淺色 / 深色模式" aria-label="切換深淺模式">
+          <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-controls">
+        <div class="view-tabs" role="tablist">
+          <button id="tabPosts" class="view-tab active" role="tab" aria-selected="true">
+            <span>文章</span>
+            <span id="postCountBadge" class="tab-badge">0</span>
+          </button>
+          <button id="tabCards" class="view-tab" role="tab" aria-selected="false">
+            <span>圖卡牆</span>
+            <span id="cardCountBadge" class="tab-badge">0</span>
+          </button>
+        </div>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="搜尋標題、標籤、摘要..." autocomplete="off">
+          <button id="searchClear" class="search-clear" title="清除搜尋" aria-label="清除搜尋">&times;</button>
+        </div>
+      </div>
+
+      <nav id="treeContainer" class="tree-scroll" aria-label="文章資料夾目錄"></nav>
+
+      <div class="sidebar-footer">
+        <span id="footerStats">載入索引中...</span>
+        <span id="footerUpdated"></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="開啟目錄">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="breadcrumb">
+            <span id="bcCategory" class="breadcrumb-cat">總覽</span>
+            <span id="bcSep" class="breadcrumb-sep" style="display:none">/</span>
+            <span id="bcTitle" class="breadcrumb-title"></span>
+          </div>
+        </div>
+
+        <div id="postActions" class="topbar-actions" style="display:none">
+          <button id="btnCopyLink" class="icon-btn bordered" title="複製本篇直連網址">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <span class="hide-mobile">複製連結</span>
+          </button>
+          <a id="btnOpenRaw" class="icon-btn bordered" href="#" target="_blank" rel="noopener" title="開新視窗純淨閱讀">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            <span class="hide-mobile">純淨頁</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="content-stage">
+        <iframe id="postFrame" class="post-frame" title="文章內容"></iframe>
+
+        <section id="homePanel" class="state-panel">
+          <div class="home-wrap">
+            <h1 class="home-title">Jotpress</h1>
+            <p class="home-desc">由左側資料夾選擇文章閱讀，或切換至「圖卡牆」檢索並下載原圖。</p>
+            <div class="section-label">最新文章</div>
+            <div id="recentPosts" class="post-cards-list"></div>
+          </div>
+        </section>
+
+        <section id="cardsPanel" class="state-panel">
+          <div class="cards-wall-wrap">
+            <div class="wall-toolbar">
+              <div>
+                <h1 class="home-title" style="margin-bottom:4px;">知識圖卡牆</h1>
+                <p style="font-size:13px;color:var(--text-secondary);">自動彙整所有文章 <code>cards/</code> 資料夾中的圖卡，點擊可放大檢視或下載原圖。</p>
+              </div>
+              <div id="wallFilters" class="wall-filters"></div>
+            </div>
+            <div id="cardsGridContainer"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <a id="lightboxDownload" class="kc-btn primary" href="#" download>下載原圖</a>
+        <button id="lightboxGoPost" class="kc-btn" type="button">閱讀原文</button>
+        <button id="lightboxClose" class="kc-btn" type="button">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const THEME_KEY = "jotpress-theme";
+    let manifest = { categories: [], posts: [], cards: [], stats: { categories: 0, posts: 0, cards: 0 } };
+    let currentView = "posts"; // "posts" | "cards"
+    let currentPostId = null;
+    let searchQuery = "";
+    let wallCategory = "ALL";
+    const collapsedCats = new Set();
+
+    const els = {
+      sidebar: document.getElementById("sidebar"),
+      backdrop: document.getElementById("backdrop"),
+      mobileMenuBtn: document.getElementById("mobileMenuBtn"),
+      brandHome: document.getElementById("brandHome"),
+      themeToggle: document.getElementById("themeToggle"),
+      iconMoon: document.getElementById("iconMoon"),
+      iconSun: document.getElementById("iconSun"),
+      tabPosts: document.getElementById("tabPosts"),
+      tabCards: document.getElementById("tabCards"),
+      postCountBadge: document.getElementById("postCountBadge"),
+      cardCountBadge: document.getElementById("cardCountBadge"),
+      searchInput: document.getElementById("searchInput"),
+      searchClear: document.getElementById("searchClear"),
+      treeContainer: document.getElementById("treeContainer"),
+      footerStats: document.getElementById("footerStats"),
+      footerUpdated: document.getElementById("footerUpdated"),
+      bcCategory: document.getElementById("bcCategory"),
+      bcSep: document.getElementById("bcSep"),
+      bcTitle: document.getElementById("bcTitle"),
+      postActions: document.getElementById("postActions"),
+      btnCopyLink: document.getElementById("btnCopyLink"),
+      btnOpenRaw: document.getElementById("btnOpenRaw"),
+      postFrame: document.getElementById("postFrame"),
+      homePanel: document.getElementById("homePanel"),
+      recentPosts: document.getElementById("recentPosts"),
+      cardsPanel: document.getElementById("cardsPanel"),
+      wallFilters: document.getElementById("wallFilters"),
+      cardsGridContainer: document.getElementById("cardsGridContainer"),
+      lightbox: document.getElementById("lightbox"),
+      lightboxImg: document.getElementById("lightboxImg"),
+      lightboxCaption: document.getElementById("lightboxCaption"),
+      lightboxDownload: document.getElementById("lightboxDownload"),
+      lightboxGoPost: document.getElementById("lightboxGoPost"),
+      lightboxClose: document.getElementById("lightboxClose"),
+      toast: document.getElementById("toast"),
+    };
+
+    /* Theme Management (defaults to light) */
+    function applyTheme(theme) {
+      const normalized = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", normalized);
+      localStorage.setItem(THEME_KEY, normalized);
+      els.iconMoon.style.display = normalized === "dark" ? "none" : "block";
+      els.iconSun.style.display = normalized === "dark" ? "block" : "none";
+      syncIframeTheme(normalized);
+    }
+
+    function syncIframeTheme(theme) {
+      try {
+        if (els.postFrame.contentWindow) {
+          els.postFrame.contentWindow.postMessage({ type: "jotpress-theme", theme }, "*");
+        }
+      } catch (_) {}
+    }
+
+    els.themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    els.postFrame.addEventListener("load", () => {
+      syncIframeTheme(document.documentElement.getAttribute("data-theme") || "light");
+    });
+
+    /* Utilities */
+    function formatDate(yyyymmdd) {
+      if (!yyyymmdd || yyyymmdd.length !== 8) return yyyymmdd || "";
+      return `${yyyymmdd.slice(0, 4)}.${yyyymmdd.slice(4, 6)}.${yyyymmdd.slice(6, 8)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => els.toast.classList.remove("show"), 2000);
+    }
+
+    function openSidebarMobile(open) {
+      els.sidebar.classList.toggle("open", open);
+      els.backdrop.classList.toggle("open", open);
+    }
+
+    els.mobileMenuBtn.addEventListener("click", () => openSidebarMobile(true));
+    els.backdrop.addEventListener("click", () => openSidebarMobile(false));
+
+    /* Search Filtering */
+    function matchesPost(post, q) {
+      if (!q) return true;
+      const haystack = [
+        post.title,
+        post.summary,
+        post.category,
+        post.date,
+        post.type,
+        ...(post.tags || []),
+      ].join(" ").toLowerCase();
+      return haystack.includes(q);
+    }
+
+    function matchesCard(card, q) {
+      if (!q) return true;
+      const haystack = [
+        card.title,
+        card.postTitle,
+        card.category,
+        card.date,
+        ...(card.tags || []),
+      ].join(" ").toLowerCase();
+      return haystack.includes(q);
+    }
+
+    /* Render Sidebar Folder Tree */
+    function renderTree() {
+      const q = searchQuery.trim().toLowerCase();
+      const filteredPosts = manifest.posts.filter((p) => matchesPost(p, q));
+
+      const grouped = new Map();
+      manifest.categories.forEach((c) => grouped.set(c.id, []));
+      filteredPosts.forEach((p) => {
+        if (!grouped.has(p.categoryId)) grouped.set(p.categoryId, []);
+        grouped.get(p.categoryId).push(p);
+      });
+
+      if (q && filteredPosts.length === 0) {
+        els.treeContainer.innerHTML = `<div class="cat-empty" style="padding:18px 12px;">找不到符合「${escapeHtml(searchQuery)}」的文章。</div>`;
+        return;
+      }
+
+      const html = manifest.categories.map((cat) => {
+        const items = grouped.get(cat.id) || [];
+        if (q && items.length === 0) return "";
+        const isCollapsed = !q && collapsedCats.has(cat.id);
+
+        const listHtml = items.length
+          ? items.map((p) => `
+              <li>
+                <button class="post-item ${p.id === currentPostId && currentView === "posts" ? "active" : ""}" data-post-id="${escapeHtml(p.id)}">
+                  <span class="post-item-title">${escapeHtml(p.title)}</span>
+                  <span class="post-item-meta">
+                    <span>${formatDate(p.date)}</span>
+                    ${p.cardCount > 0 ? `<span class="card-pill">${p.cardCount} 張圖卡</span>` : ""}
+                  </span>
+                </button>
+              </li>
+            `).join("")
+          : `<li class="cat-empty">尚無文章</li>`;
+
+        return `
+          <div class="cat-group ${isCollapsed ? "collapsed" : ""}" data-cat-id="${escapeHtml(cat.id)}">
+            <button class="cat-header" type="button" data-toggle-cat="${escapeHtml(cat.id)}">
+              <span class="cat-left">
+                <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+                <span>${escapeHtml(cat.name)}</span>
+              </span>
+              <span class="cat-count">${items.length}</span>
+            </button>
+            <ul class="cat-list">${listHtml}</ul>
+          </div>
+        `;
+      }).join("");
+
+      els.treeContainer.innerHTML = html;
+
+      els.treeContainer.querySelectorAll("[data-toggle-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cid = btn.getAttribute("data-toggle-cat");
+          if (collapsedCats.has(cid)) collapsedCats.delete(cid);
+          else collapsedCats.add(cid);
+          renderTree();
+        });
+      });
+
+      els.treeContainer.querySelectorAll("[data-post-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pid = btn.getAttribute("data-post-id");
+          navigateToPost(pid);
+          openSidebarMobile(false);
+        });
+      });
+    }
+
+    /* Render Home Recent List */
+    function renderHome() {
+      const q = searchQuery.trim().toLowerCase();
+      const posts = manifest.posts.filter((p) => matchesPost(p, q));
+
+      if (!posts.length) {
+        els.recentPosts.innerHTML = `<div class="empty-box"><h3>尚未發佈任何文章</h3><p>將包含 <code>index.html</code> 的文章資料夾放進 <code>posts/分類名稱/YYYYMMDD-標題/</code> 並推送至 GitHub，即會自動出現在這裡。</p></div>`;
+        return;
+      }
+
+      els.recentPosts.innerHTML = posts.map((p) => `
+        <article class="post-summary-card" data-open-post="${escapeHtml(p.id)}">
+          <div class="psc-top">
+            <span>${escapeHtml(p.category)}${p.type ? " · " + escapeHtml(p.type) : ""}</span>
+            <span style="font-family:var(--font-mono);">${formatDate(p.date)}</span>
+          </div>
+          <div class="psc-title">${escapeHtml(p.title)}</div>
+          ${p.summary ? `<div class="psc-summary">${escapeHtml(p.summary)}</div>` : ""}
+          <div class="tag-row">
+            ${p.cardCount > 0 ? `<span class="card-pill">含 ${p.cardCount} 張知識圖卡</span>` : ""}
+            ${(p.tags || []).map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      els.recentPosts.querySelectorAll("[data-open-post]").forEach((card) => {
+        card.addEventListener("click", () => navigateToPost(card.getAttribute("data-open-post")));
+      });
+    }
+
+    /* Render Card Wall */
+    function renderCardWall() {
+      const q = searchQuery.trim().toLowerCase();
+      const catCounts = new Map();
+      manifest.cards.forEach((c) => {
+        catCounts.set(c.categoryId, (catCounts.get(c.categoryId) || 0) + 1);
+      });
+
+      const filterChips = [
+        `<button class="filter-chip ${wallCategory === "ALL" ? "active" : ""}" data-wall-cat="ALL">全部 (${manifest.cards.length})</button>`,
+        ...manifest.categories
+          .filter((c) => catCounts.get(c.id) > 0)
+          .map((c) => `<button class="filter-chip ${wallCategory === c.id ? "active" : ""}" data-wall-cat="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${catCounts.get(c.id)})</button>`),
+      ];
+      els.wallFilters.innerHTML = filterChips.join("");
+
+      els.wallFilters.querySelectorAll("[data-wall-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          wallCategory = btn.getAttribute("data-wall-cat");
+          renderCardWall();
+        });
+      });
+
+      const filtered = manifest.cards.filter((c) => {
+        const catOk = wallCategory === "ALL" || c.categoryId === wallCategory;
+        return catOk && matchesCard(c, q);
+      });
+
+      if (!filtered.length) {
+        const emptyMsg = manifest.cards.length === 0
+          ? `<h3>尚無知識圖卡</h3><p>後續使用 <code>cardinal</code> 產出 1200&times;1600 JPG 圖卡後，放進文章資料夾底下的 <code>cards/</code> 子目錄並推送，系統會自動彙整顯示於此，支援放大檢視與單張原圖下載。</p>`
+          : `<h3>沒有符合篩選條件的圖卡</h3><p>請嘗試清除搜尋關鍵字或切換其他分類。</p>`;
+        els.cardsGridContainer.innerHTML = `<div class="empty-box">${emptyMsg}</div>`;
+        return;
+      }
+
+      els.cardsGridContainer.innerHTML = `
+        <div class="cards-grid">
+          ${filtered.map((c, i) => `
+            <div class="knowledge-card">
+              <div class="kc-thumb-wrap" data-lb-index="${i}">
+                <img class="kc-thumb" src="${escapeHtml(c.url)}" alt="${escapeHtml(c.title)}" loading="lazy">
+              </div>
+              <div class="kc-body">
+                <div class="kc-title" title="${escapeHtml(c.title)}">${escapeHtml(c.title)}</div>
+                <div class="kc-sub" title="${escapeHtml(c.postTitle)}">${formatDate(c.date)} · ${escapeHtml(c.category)}</div>
+                <div class="kc-actions">
+                  <a class="kc-btn primary" href="${escapeHtml(c.url)}" download="${escapeHtml(c.filename)}">下載原圖</a>
+                  <button class="kc-btn" type="button" data-card-post="${escapeHtml(c.postId)}">原文</button>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      els.cardsGridContainer.querySelectorAll("[data-lb-index]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const card = filtered[Number(el.getAttribute("data-lb-index"))];
+          openLightbox(card);
+        });
+      });
+
+      els.cardsGridContainer.querySelectorAll("[data-card-post]").forEach((btn) => {
+        btn.addEventListener("click", () => navigateToPost(btn.getAttribute("data-card-post")));
+      });
+    }
+
+    /* Lightbox */
+    let activeLightboxPostId = null;
+    function openLightbox(card) {
+      activeLightboxPostId = card.postId;
+      els.lightboxImg.src = card.url;
+      els.lightboxImg.alt = card.title;
+      els.lightboxCaption.textContent = `${card.title}（${card.postTitle}）`;
+      els.lightboxDownload.href = card.url;
+      els.lightboxDownload.setAttribute("download", card.filename);
+      els.lightbox.classList.add("open");
+    }
+
+    function closeLightbox() {
+      els.lightbox.classList.remove("open");
+      els.lightboxImg.src = "";
+    }
+
+    els.lightboxClose.addEventListener("click", closeLightbox);
+    els.lightbox.addEventListener("click", (e) => {
+      if (e.target === els.lightbox) closeLightbox();
+    });
+    els.lightboxGoPost.addEventListener("click", () => {
+      closeLightbox();
+      if (activeLightboxPostId) navigateToPost(activeLightboxPostId);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    /* View & Routing */
+    function updateTabUI() {
+      els.tabPosts.classList.toggle("active", currentView === "posts");
+      els.tabCards.classList.toggle("active", currentView === "cards");
+      els.tabPosts.setAttribute("aria-selected", String(currentView === "posts"));
+      els.tabCards.setAttribute("aria-selected", String(currentView === "cards"));
+    }
+
+    function showHomeView() {
+      currentView = "posts";
+      currentPostId = null;
+      updateTabUI();
+      els.postFrame.classList.remove("visible");
+      els.cardsPanel.classList.remove("visible");
+      els.homePanel.classList.add("visible");
+      els.postActions.style.display = "none";
+      els.bcCategory.textContent = "總覽";
+      els.bcSep.style.display = "none";
+      els.bcTitle.textContent = "";
+      document.title = "Jotpress — 個人知識與圖卡庫";
+      renderHome();
+      renderTree();
+    }
+
+    function showPostView(post) {
+      currentView = "posts";
+      currentPostId = post.id;
+      updateTabUI();
+      els.homePanel.classList.remove("visible");
+      els.cardsPanel.classList.remove("visible");
+      els.postFrame.classList.add("visible");
+      els.postFrame.src = post.url;
+      els.postActions.style.display = "flex";
+      els.btnOpenRaw.href = post.url;
+      els.bcCategory.textContent = post.category;
+      els.bcSep.style.display = "inline";
+      els.bcTitle.textContent = post.title;
+      document.title = `${post.title} — Jotpress`;
+      renderTree();
+    }
+
+    function showCardsView() {
+      currentView = "cards";
+      updateTabUI();
+      els.postFrame.classList.remove("visible");
+      els.homePanel.classList.remove("visible");
+      els.cardsPanel.classList.add("visible");
+      els.postActions.style.display = "none";
+      els.bcCategory.textContent = "圖卡牆";
+      els.bcSep.style.display = "none";
+      els.bcTitle.textContent = "";
+      document.title = "圖卡牆 — Jotpress";
+      renderCardWall();
+      renderTree();
+    }
+
+    function navigateToPost(postId) {
+      const encoded = postId.split("/").map(encodeURIComponent).join("/");
+      location.hash = `#post/${encoded}`;
+    }
+
+    function handleHashRoute() {
+      const hash = location.hash || "";
+      if (hash === "#cards") {
+        showCardsView();
+        return;
+      }
+      if (hash.startsWith("#post/")) {
+        const targetId = hash.slice(6).split("/").map(decodeURIComponent).join("/");
+        const found = manifest.posts.find((p) => p.id === targetId);
+        if (found) {
+          showPostView(found);
+          return;
+        }
+      }
+      // Default: open newest post if exists, otherwise show home
+      if (manifest.posts.length > 0 && hash === "") {
+        showPostView(manifest.posts[0]);
+      } else {
+        showHomeView();
+      }
+    }
+
+    window.addEventListener("hashchange", handleHashRoute);
+
+    els.brandHome.addEventListener("click", () => {
+      location.hash = "#home";
+      showHomeView();
+      openSidebarMobile(false);
+    });
+
+    els.tabPosts.addEventListener("click", () => {
+      if (currentPostId) {
+        navigateToPost(currentPostId);
+      } else if (manifest.posts.length > 0) {
+        navigateToPost(manifest.posts[0].id);
+      } else {
+        location.hash = "#home";
+        showHomeView();
+      }
+      openSidebarMobile(false);
+    });
+
+    els.tabCards.addEventListener("click", () => {
+      location.hash = "#cards";
+      openSidebarMobile(false);
+    });
+
+    els.searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      els.searchClear.classList.toggle("visible", searchQuery.length > 0);
+      renderTree();
+      if (currentView === "cards") renderCardWall();
+      if (els.homePanel.classList.contains("visible")) renderHome();
+    });
+
+    els.searchClear.addEventListener("click", () => {
+      searchQuery = "";
+      els.searchInput.value = "";
+      els.searchClear.classList.remove("visible");
+      renderTree();
+      if (currentView === "cards") renderCardWall();
+      if (els.homePanel.classList.contains("visible")) renderHome();
+      els.searchInput.focus();
+    });
+
+    els.btnCopyLink.addEventListener("click", async () => {
+      if (!currentPostId) return;
+      const encoded = currentPostId.split("/").map(encodeURIComponent).join("/");
+      const shareUrl = `${location.origin}${location.pathname}#post/${encoded}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("已複製本篇分享連結");
+      } catch (_) {
+        showToast("請直接複製瀏覽器網址列");
+      }
+    });
+
+    /* Init */
+    async function init() {
+      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      applyTheme(savedTheme);
+
+      try {
+        const res = await fetch(`./manifest.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        manifest = await res.json();
+      } catch (err) {
+        els.footerStats.textContent = "索引讀取失敗";
+        els.treeContainer.innerHTML = `<div class="cat-empty" style="padding:16px;">無法載入 manifest.json（若在本機直接雙擊 HTML 開啟，請透過本機伺服器或 GitHub Pages 瀏覽）。</div>`;
+        showHomeView();
+        return;
+      }
+
+      els.postCountBadge.textContent = manifest.posts.length;
+      els.cardCountBadge.textContent = manifest.cards.length;
+      els.footerStats.textContent = `${manifest.posts.length} 篇文章 · ${manifest.cards.length} 張圖卡`;
+      if (manifest.generatedAt) {
+        els.footerUpdated.textContent = manifest.generatedAt.slice(0, 10);
+      }
+
+      renderTree();
+      handleHashRoute();
+    }
+
+    init();
+  </script>
+</body>
+</html>
