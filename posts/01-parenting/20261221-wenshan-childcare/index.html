@@ -2115,7 +2115,7 @@
     <section class="section" id="sec-list">
       <div class="section-head">
         <h2><span class="section-kicker">DIRECTORY</span> 園所詳細清單（依學齡段分區）</h2>
-        <span style="font-size:12.5px; color:var(--text-muted);">點「地圖定位」自動對焦地圖 · 點「★」加入口袋名單</span>
+        <span style="font-size:12.5px; color:var(--text-muted);">★ 收藏自動置頂 · 點「地圖定位」自動對焦地圖</span>
       </div>
       <div class="stage-jump-bar" id="stageJumpBar"></div>
       <div id="cardsSections"></div>
@@ -2698,6 +2698,9 @@
         });
 
         list.sort((a, b) => {
+          const favA = appState.favs.includes(a.id) ? 1 : 0;
+          const favB = appState.favs.includes(b.id) ? 1 : 0;
+          if (favA !== favB) return favB - favA;
           if (filterState.sort === "dist") return a.distM - b.distM;
           if (filterState.sort === "cat") {
             const diff = CAT_MAP[a.cat].order - CAT_MAP[b.cat].order;
@@ -3249,16 +3252,21 @@
 
       window.__toggleFav = function (id) {
         const idx = appState.favs.indexOf(id);
+        let added = false;
         if (idx >= 0) {
           appState.favs.splice(idx, 1);
           showToast(`已移出口袋名單：${INST_MAP[id].name}`);
         } else {
           appState.favs.push(id);
-          showToast(`已加入口袋名單：${INST_MAP[id].name}`);
+          added = true;
+          showToast(`★ 已收藏並置頂：${INST_MAP[id].name}`);
         }
         saveState();
         renderAllDirectory();
         renderFavList();
+        if (added) {
+          highlightCard(id);
+        }
       };
 
       function updateStageButtons() {
