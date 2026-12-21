@@ -1789,6 +1789,39 @@
     .fav-item {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px;
       padding: 13px 14px; display: flex; flex-direction: column; gap: 9px;
+      transition: border-color 0.15s ease;
+    }
+    .fav-item:hover { border-color: var(--border-strong); }
+    .fav-focus-hit { cursor: pointer; }
+    .fav-focus-hit:hover .fav-name { color: var(--accent); }
+    .quick-reset-btn {
+      display: none;
+      align-items: center;
+      gap: 3px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .quick-reset-btn.show { display: inline-flex; }
+    .quick-reset-btn:hover { background: var(--accent); color: #ffffff; }
+    html[data-theme="dark"] .quick-reset-btn:hover { color: #12211c; }
+    .cl-ext {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 5px;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
     }
     .fav-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .fav-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 4px; }
@@ -2200,7 +2233,10 @@
           <div class="explore-list-pane" id="exploreListPane">
             <div class="list-head-bar">
               <span>符合 <strong id="matchCount" style="color:var(--text); font-family:var(--font-mono);">33</strong> / 33 家 · 點卡片定位地圖 · ★ 置頂</span>
-              <button class="btn btn-sm" id="btnToggleAllStages" type="button">全部收合</button>
+              <div style="display:inline-flex; align-items:center; gap:6px; flex-shrink:0;">
+                <button class="quick-reset-btn" id="btnListQuickReset" type="button">✕ 重設篩選</button>
+                <button class="btn btn-sm" id="btnToggleAllStages" type="button">全部收合</button>
+              </div>
             </div>
             <div id="cardsSections"></div>
           </div>
@@ -2210,6 +2246,7 @@
             <div class="map-float-top">
               <div class="map-float-chip">
                 <span>顯示 <strong id="mapPinCount">33</strong> 點</span>
+                <button class="quick-reset-btn" id="btnMapQuickReset" type="button" style="height:22px;padding:0 7px;margin-left:2px;">✕ 重設</button>
               </div>
               <div class="map-float-btns">
                 <button class="map-mini-btn" id="btnToggleRings" type="button">⭕ 500m</button>
@@ -2893,11 +2930,11 @@
           source: "臺北市社會局小家園收費基準（2026/07 新制）"
         },
         "quasi-infant": {
-          summary: "月費上限 $22,500（免註冊費）· 補助後第 1 胎上限 $2,500",
+          summary: "月費上限 $22,500（免註冊費）· 第 1 胎月費淨 $1,500",
           flowShort: "先繳後撥",
           flowLabel: "先全額繳費 → 撥入戶頭",
           flowType: "reimburse",
-          tuition: "文山區日間月費上限 22,500 元（免註冊費，部分另計副食品或雜費）；2026/07 起最高補助 21,000 元，第 1 胎淨自付上限 2,500 元，第 2 胎起 0 元。",
+          tuition: "文山區日間月費上限 22,500 元（免註冊費，部分另計副食品／雜費）；2026/07 起中央 13,000＋北市 8,000＝21,000 元，第 1 胎月費淨自付 1,500 元（含雜費或全市高標約 1,500–2,500 元），第 2 胎起 0 元。",
           billing: "按月先全額繳付給中心；送托 15 日內由機構送件，補助次月底前撥入戶頭（建議預留 1–2 個月週轉金）。",
           aftercare: "北市準公延托上限：17:30–18:30 約 65 元／半hr（包月約 550–1,100 元）、18:30–19:00 約 85 元／半hr、逾 19:00 約 95 元／半hr。",
           source: "臺北市準公共托嬰簽約與延托基準（2026/07 新制）"
@@ -2955,8 +2992,35 @@
       };
 
       const INST_FEE_OVERRIDES = {
+        i1: { phone: "(02) 2236-1388" },
+        i2: { phone: "(02) 2939-6608" },
+        i3: { phone: "(02) 2937-4896" },
+        i4: { phone: "(02) 8663-5692" },
+        i5: { phone: "(02) 8931-5966" },
+        i6: { phone: "(02) 2230-2627" },
+        i7: { phone: "(02) 2930-0388" },
+        i8: { phone: "(02) 2236-0298" },
+        i9: { phone: "(02) 2931-1099" },
+        i10: { phone: "(02) 2930-3666" },
+        i11: { phone: "(02) 2938-6090" },
+        i12: { phone: "(02) 2937-6901" },
+        i13: { phone: "(02) 2236-0369" },
+        i14: { phone: "(02) 2937-6902" },
+        k1: { phone: "(02) 2932-9431 轉 65" },
+        k2: { phone: "(02) 2932-3131 轉 115" },
+        k3: { phone: "(02) 2239-3070 轉 170" },
+        k4: { phone: "(02) 8932-1312" },
+        k5: { phone: "(02) 2939-5526" },
+        k6: { phone: "(02) 2930-4824" },
+        k7: { phone: "(02) 8931-0180" },
+        k8: { phone: "(02) 2930-6640" },
+        k9: { phone: "(02) 2939-0558" },
+        k10: { phone: "(02) 2935-5633" },
+        k11: { phone: "(02) 8661-2696" },
         k12: { phone: "(02) 2930-1241" },
+        k13: { phone: "(02) 2935-1301" },
         k14: { phone: "(02) 2931-1714" },
+        k15: { phone: "(02) 8661-3011" },
         k16: { phone: "(02) 2236-2817" },
         k17: {
           phone: "(02) 2930-1345",
@@ -2975,6 +3039,7 @@
           source: "全國教保資訊網與公開核備收費資料（實查）"
         },
         k19: {
+          phone: "(02) 2932-3118 轉 514",
           summary: "核定月均約 $22,393–23,578 · 每學期整筆繳納（實查）",
           tuition: "公開核定平均月費（含註冊學雜與餐點）：3 歲班約 23,578 元、4 歲班約 22,393 元、5 歲班約 22,882 元（補助前）；雙語／校服／才藝營隊另計。",
           billing: "採每學期開學前整筆繳納（先全額支付）；再申請中央育兒津貼／5 歲補助與符合稅率資格之北市補助事後撥入戶頭。",
@@ -2987,7 +3052,9 @@
         return { ...CAT_FEE_DEFAULTS[inst.cat], ...(INST_FEE_OVERRIDES[inst.id] || {}) };
       }
       function telHref(phone) {
-        return `tel:${String(phone || "").replace(/[^0-9+]/g, "")}`;
+        const m = String(phone || "").match(/\(?0\d\)?[\s-]*\d{3,4}[\s-]*\d{4}/);
+        const main = m ? m[0].replace(/[^0-9]/g, "") : String(phone || "").replace(/[^0-9+]/g, "");
+        return `tel:${main}`;
       }
 
       /* Official penalty audit snapshot (as of 2026/12):
@@ -3106,22 +3173,22 @@
           title: "階段一｜孕期至寶寶出生滿月",
           items: [
             { id: "c1", text: "確認設籍文山區興泰里，出生後儘速報戶口取得身分證字號" },
-            { id: "c2", text: "選定「1 家大公托＋1 家小家園」送出北市公托線上候補登記" },
-            { id: "c3", text: "提早 6–12 個月預約 2–3 家核心準公托／私托參觀卡位" }
+            { id: "c2", text: "選定「1 家大公托＋1 家小家園」送出北市公托線上候補登記", linkLabel: "臺北育兒網 ↗", linkUrl: "https://welfare.gov.taipei/Kids/" },
+            { id: "c3", text: "提早 6–12 個月預約 2–3 家核心準公托／私托參觀卡位", linkLabel: "托育媒合平臺 ↗", linkUrl: "https://ncwisweb.sfaa.gov.tw/home/index" }
           ]
         },
         {
           title: "階段二｜送托前 3–6 個月",
           items: [
-            { id: "c4", text: "追蹤每年 7 月下旬公托年度候補抽籤、8 月公告與 9 月遞補" },
-            { id: "c5", text: "簽約核實準公合約效期、延托費、副食品與腸病毒停托退費" },
+            { id: "c4", text: "追蹤每年 7 月下旬公托年度候補抽籤、8 月公告與 9 月遞補", linkLabel: "臺北育兒網 ↗", linkUrl: "https://welfare.gov.taipei/Kids/" },
+            { id: "c5", text: "簽約核實準公合約效期、延托費、副食品與裁罰改善情形", linkLabel: "CRC 違規專區 ↗", linkUrl: "https://crc.sfaa.gov.tw/" },
             { id: "c6", text: "完成預防接種並排妥 1–2 週入托適應期輪流請假分工" }
           ]
         },
         {
           title: "階段三｜滿 1.5–2 歲銜接期",
           items: [
-            { id: "c7", text: "每年冬季查核「全國教保資訊網」隔年 2 歲專班開班名單" },
+            { id: "c7", text: "每年冬季查核「全國教保資訊網」隔年 2 歲專班開班名單", linkLabel: "全國教保資訊網 ↗", linkUrl: "https://www.ece.moe.edu.tw" },
             { id: "c8", text: "實地參觀候選幼兒園，核實 16:00 後延托與寒暑假方案" },
             { id: "c9", text: "若以準公幼或私幼作保底，提前向園方預約報名卡位" }
           ]
@@ -3129,9 +3196,9 @@
         {
           title: "階段四｜每年 5 月抽籤與入園",
           items: [
-            { id: "c10", text: "5 月下旬登入「招生 e 點通」同時登記 1 家公幼＋1 家非營利" },
+            { id: "c10", text: "5 月下旬登入「招生 e 點通」同時登記 1 家公幼＋1 家非營利", linkLabel: "招生 e 點通 ↗", linkUrl: "https://kid-online.tp.edu.tw" },
             { id: "c11", text: "正取擇一報到，同步辦理原托嬰退托或延托空窗銜接" },
-            { id: "c12", text: "確認當年度中央育兒津貼、北市「寶貝我愛你」或 5 歲補助" }
+            { id: "c12", text: "確認當年度中央育兒津貼、北市「寶貝我愛你」或 5 歲補助", linkLabel: "助您好孕入口 ↗", linkUrl: "https://born.taipei/" }
           ]
         }
       ];
@@ -3247,9 +3314,7 @@
         }
       }
       function updateMobileSwitchCounts(count) {
-        const mc = document.getElementById("mvMapCount");
         const lc = document.getElementById("mvListCount");
-        if (mc) mc.textContent = count;
         if (lc) lc.textContent = count;
       }
       document.querySelectorAll("#mobileViewSwitch .mv-btn").forEach((b) => {
@@ -3488,18 +3553,25 @@
       }
 
       window.__quickCatFilter = function (catId) {
-        if (filterState.cats.has(catId)) filterState.cats.delete(catId);
-        else {
-          filterState.cats.clear();
-          filterState.cats.add(catId);
-        }
         const stage = CAT_MAP[catId].stage;
+        if (filterState.stage !== "all" && filterState.stage !== stage) {
+          filterState.stage = "all";
+          syncStageButtons();
+        }
+        if (filterState.cats.has(catId)) filterState.cats.delete(catId);
+        else filterState.cats.add(catId);
         stageOpenState[stage] = true;
         renderExplore();
       };
       window.__quickFlagFilter = function (flag) {
         filterState[flag] = !filterState[flag];
-        if (flag === "onlyPenalty" && filterState.onlyPenalty) filterState.hidePenalty = false;
+        if (flag === "onlyPenalty" && filterState.onlyPenalty) {
+          filterState.hidePenalty = false;
+          if (filterState.stage === "infant") { filterState.stage = "all"; syncStageButtons(); }
+        }
+        if (flag === "only2yr" && filterState.only2yr && filterState.stage === "infant") {
+          filterState.stage = "all"; syncStageButtons();
+        }
         stageOpenState.kinder = true;
         renderExplore();
       };
@@ -3517,7 +3589,7 @@
         if (infants.length > 0) {
           blocks.push(`
             <div class="stage-group ${stageOpenState.infant ? "" : "collapsed"}" id="group-infant">
-              <div class="stage-banner" role="button" tabindex="0" onclick="window.__toggleStage('infant')">
+              <div class="stage-banner" role="button" tabindex="0" aria-expanded="${stageOpenState.infant}" onclick="window.__toggleStage('infant')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__toggleStage('infant');}">
                 <div class="stage-banner-top">
                   <div>
                     <span class="stage-eyebrow"><span class="stage-marker-dot"></span>Stage 01 · 0–2 歲</span>
@@ -3534,7 +3606,7 @@
         if (kinders.length > 0) {
           blocks.push(`
             <div class="stage-group ${stageOpenState.kinder ? "" : "collapsed"}" id="group-kinder">
-              <div class="stage-banner" role="button" tabindex="0" onclick="window.__toggleStage('kinder')">
+              <div class="stage-banner" role="button" tabindex="0" aria-expanded="${stageOpenState.kinder}" onclick="window.__toggleStage('kinder')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__toggleStage('kinder');}">
                 <div class="stage-banner-top">
                   <div>
                     <span class="stage-eyebrow"><span class="stage-marker-sq"></span>Stage 02 · 2–6 歲</span>
@@ -3581,11 +3653,16 @@
         document.getElementById("sortSelect").value = filterState.sort;
 
         const activeCount = filterState.cats.size + (filterState.only2yr ? 1 : 0) + (filterState.onlyCore ? 1 : 0) + (filterState.onlyFav ? 1 : 0) + (filterState.hidePenalty ? 1 : 0) + (filterState.onlyPenalty ? 1 : 0) + (filterState.sort !== "dist" ? 1 : 0);
+        const hasAnyFilter = activeCount > 0 || filterState.stage !== "all" || filterState.query.trim().length > 0;
         const trig = document.getElementById("btnOpenFilter");
         const badge = document.getElementById("filterActiveCount");
         trig.classList.toggle("has-active", activeCount > 0);
         badge.style.display = activeCount > 0 ? "inline" : "none";
         badge.textContent = `(${activeCount})`;
+        const lr = document.getElementById("btnListQuickReset");
+        const mr = document.getElementById("btnMapQuickReset");
+        if (lr) lr.classList.toggle("show", hasAnyFilter);
+        if (mr) mr.classList.toggle("show", hasAnyFilter);
       }
 
       function renderExplore() {
@@ -3600,7 +3677,11 @@
       window.__toggleStage = function (s) {
         stageOpenState[s] = !stageOpenState[s];
         const grp = document.getElementById(`group-${s}`);
-        if (grp) grp.classList.toggle("collapsed", !stageOpenState[s]);
+        if (grp) {
+          grp.classList.toggle("collapsed", !stageOpenState[s]);
+          const bn = grp.querySelector(".stage-banner");
+          if (bn) bn.setAttribute("aria-expanded", String(stageOpenState[s]));
+        }
         document.getElementById("btnToggleAllStages").textContent = (stageOpenState.infant && stageOpenState.kinder) ? "全部收合" : "全部展開";
       };
       document.getElementById("btnToggleAllStages").addEventListener("click", () => {
@@ -3608,7 +3689,11 @@
         stageOpenState.infant = open; stageOpenState.kinder = open;
         ["infant", "kinder"].forEach((s) => {
           const g = document.getElementById(`group-${s}`);
-          if (g) g.classList.toggle("collapsed", !open);
+          if (g) {
+            g.classList.toggle("collapsed", !open);
+            const bn = g.querySelector(".stage-banner");
+            if (bn) bn.setAttribute("aria-expanded", String(open));
+          }
         });
         document.getElementById("btnToggleAllStages").textContent = open ? "全部收合" : "全部展開";
       });
@@ -3698,7 +3783,7 @@
         o = Number(o);
         if (t === "public-infant") return o === 1 ? 1500 : 0;
         if (t === "home-infant") return o === 1 ? 1500 : 0;
-        if (t === "quasi-infant") return o === 1 ? 2500 : 0;
+        if (t === "quasi-infant") return o === 1 ? 1500 : 0;
         if (t === "priv-infant") return Math.max(0, 21000 - (o === 1 ? 5000 : o === 2 ? 6000 : 7000));
         return o === 1 ? 3500 : o === 2 ? 1500 : 500;
       }
@@ -3721,10 +3806,12 @@
         const kStartM = ymM({ y: kStartY, m: 8 }), elM = ymM({ y: el, m: 8 });
         const infM = Math.max(0, kStartM - em), totKM = Math.max(12, elM - kStartM);
         const infCostM = estInfant(p.step1, p.birthOrder);
-        let kt1 = p.step3, kt2 = p.step3, km1 = totKM, km2 = 0;
-        if (p.step4 === "to-public") {
+        const alreadyPublic = p.step3 === "public-kinder" || p.step3 === "nonprofit-kinder";
+        let kt1 = p.step3, kt2 = p.step3, km1 = totKM, km2 = 0, switchedToPublic = false;
+        if (p.step4 === "to-public" && !alreadyPublic) {
           const swM = ymM({ y: p.step2 === "age2" ? sm : md, m: 8 });
           km1 = Math.max(0, swM - kStartM); km2 = Math.max(0, elM - swM); kt2 = "nonprofit-kinder";
+          switchedToPublic = km2 > 0;
         } else if (p.step4 === "to-bilingual") {
           const swM = ymM({ y: bg, m: 8 });
           km1 = Math.max(0, swM - kStartM); km2 = Math.max(0, elM - swM); kt2 = "priv-kinder";
@@ -3732,7 +3819,7 @@
         const kc1 = estKinder(kt1, p.birthOrder, p.taxBracket, false);
         const kc2 = estKinder(kt2, p.birthOrder, p.taxBracket, p.step4 === "to-bilingual");
         const totInf = infM * infCostM, totK = km1 * kc1 + km2 * kc2;
-        return { b, e, afterCutoff, enrollAge: Math.max(2, em - bm), a2, sm, md, bg, el, kStartY, infM, totKM, infCostM, kc1, kc2, km2, totInf, totK, total: totInf + totK };
+        return { b, e, afterCutoff, enrollAge: Math.max(2, em - bm), a2, sm, md, bg, el, kStartY, infM, totKM, infCostM, kc1, kc2, km2, switchedToPublic, alreadyPublic, totInf, totK, total: totInf + totK };
       }
 
       const ROADMAP_STEPS = [
@@ -3744,7 +3831,7 @@
           options: [
             { value: "public-infant", label: "大公托", sub: "文山／興華 · 第 1 胎淨 $1,500" },
             { value: "home-infant", label: "小家園", sub: "興隆／萬芳 · 12 人類家庭 · $1,500" },
-            { value: "quasi-infant", label: "準公托", sub: "愛兒福／育德 · 第 1 胎 $1,500–2,500" },
+            { value: "quasi-infant", label: "準公托", sub: "愛兒福／育德 · 第 1 胎月費淨 $1,500（雜費另計）" },
             { value: "priv-infant", label: "一般私托", sub: "嘉樂等 · 領中央津貼 $5,000 起" },
             { value: "home-care", label: "自顧／保母", sub: "自行照顧或準公共保母" }
           ]
@@ -3895,7 +3982,7 @@
           </div>
         `;
 
-        const curRouteSub = rm.step4 === "to-public"
+        const curRouteSub = m.switchedToPublic
           ? `${STEP_LABELS[rm.step1]} → ${STEP_LABELS[rm.step3]} → 公幼/非營`
           : rm.step4 === "to-bilingual"
             ? `${STEP_LABELS[rm.step1]} → ${STEP_LABELS[rm.step3]} → 雙語私幼`
@@ -3931,11 +4018,11 @@
         }
         tl.push({ date: `${m.kStartY} 年 05 月下旬`, title: `幼兒園抽籤死線（${rm.step2 === "age2" ? "2 歲專班" : "小班"}）`, desc: `上「招生 e 點通」同時登記 1 公幼＋1 非營利；並留 1 家準公／私幼保底。`, warn: true });
         tl.push({ date: `${m.kStartY} 年 08 月`, title: `進入 ${STEP_LABELS[rm.step3]}`, desc: `月自付預估 ${fmtMoney(m.kc1)}，同步辦理原托嬰退托。` });
-        if (rm.step4 === "to-public") {
+        if (m.switchedToPublic) {
           const swY = rm.step2 === "age2" ? m.sm : m.md;
           tl.push({ date: `${swY} 年 05–08 月`, title: "中途轉抽公幼／非營利", desc: `3–5 歲名額較充裕，成功轉入後月自付降至 ${fmtMoney(m.kc2)}。` });
         } else if (rm.step4 === "to-bilingual") {
-          tl.push({ date: `${m.bg} 年 03–08 月`, title: "大班轉雙語私幼衝刺銜接", desc: `提早半年洽詢插班名額，月自付估計 ${fmtMoney(m.kc2)}。`, warn: true });
+          tl.push({ date: `${m.bg} 年 03–08 月`, title: rm.step3 === "priv-kinder" ? "大班銜接／升級雙語私幼" : "大班轉雙語私幼衝刺銜接", desc: `提早半年洽詢插班名額，月自付估計 ${fmtMoney(m.kc2)}。`, warn: true });
         }
         tl.push({ date: `${m.el} 年 09 月`, title: `升讀國小一年級（${m.el - 1911} 學年度）`, desc: "完成 0–6 歲托育長跑，提前確認興隆／興德國小學區設籍規範。" });
 
@@ -3950,9 +4037,12 @@
 
         const alerts = [];
         if (rm.step1 === "public-infant" || rm.step1 === "home-infant") alerts.push({ lv: "warn", t: "公托中籤率偏低 · 必備準公托 Plan B", b: "建議同步預約愛兒福（95m）與育德興隆（845m）排隊保底。" });
+        if (rm.step1 === "quasi-infant" || rm.step3 === "quasi-kinder") alerts.push({ lv: "info", t: "留意 2027 年 7 月準公共換約效期", b: "現行 113–115 學年度準公共合約將於 2027 年 7 月底屆滿，送托與入園前務必向園方確認新一期續約資格。" });
         if (rm.step2 === "age3" && m.afterCutoff) alerts.push({ lv: "danger", t: "跨 9/1 切點＋直進小班 · 照護空窗警告", b: `滿 3 歲時（${m.b.y + 3}/${String(m.b.m).padStart(2, "0")}）小班尚未開學，托嬰延托上限為未滿 3 歲，建議改選滿 2 歲轉幼幼班或私幼銜接。` });
         if (rm.step2 === "age2" && (rm.step3 === "public-kinder" || rm.step3 === "nonprofit-kinder")) alerts.push({ lv: "warn", t: "公共 2 歲專班僧多粥少", b: "周邊公共 2 歲專班僅 5 家，建議鎖定興泰里「和楓園幼兒園（125m）」當備案。" });
-        if (rm.step3 === "public-kinder") alerts.push({ lv: "warn", t: "雙薪警訊：公幼 16:00 放學與寒暑假", b: "雙薪無後援家庭建議優先評估「景美非營利（227m）」或「興岩非營利（518m）」。" });
+        if (rm.step3 === "public-kinder") alerts.push({ lv: "warn", t: "雙薪警訊：公幼 16:00 放學與寒暑假", b: "雙薪無後援家庭建議優先評估「景美非營利（227m）」或「興岩非營利（518m）」；另留意興華附幼 2025/08 曾有不當對待裁罰。" });
+        if (rm.step4 === "to-public" && m.alreadyPublic) alerts.push({ lv: "info", t: "初期已屬公共化體系，無需中小班再轉抽", b: `你目前初期已選擇「${STEP_LABELS[rm.step3]}」，系統已自動維持原費率試算，不會重複疊加轉銜成本。` });
+        if (rm.step3 === "priv-kinder" || rm.step4 === "to-bilingual") alerts.push({ lv: "info", t: "私幼查核提醒：參觀前先核對裁罰紀錄", b: "文山區周邊何嘉仁興隆（師生比／備查）與靜心附幼（超收／交通車）近期有公開裁罰，可於「探索」頁篩查明細。" });
         if ((rm.step3 === "priv-kinder" || rm.step4 === "to-bilingual") && rm.taxBracket === "over20") alerts.push({ lv: "info", t: "稅率 20% 以上：不適用北市私幼補助", b: "仍享中央育兒津貼 5,000 元起（無排富），但不適用「寶貝我愛你」。" });
         if (alerts.length === 0) alerts.push({ lv: "info", t: "整體路徑風險可控", b: "建議依時間軸提前 6 個月安排參觀並保留至少 1 家備案。" });
         document.getElementById("roadmapAlerts").innerHTML = alerts.map((a) => `<div class="alert-item ${a.lv}"><strong>${a.t}</strong>${a.b}</div>`).join("");
@@ -3997,7 +4087,7 @@
           return `
             <article class="fav-item" data-fav-id="${inst.id}">
               <div class="fav-head">
-                <div style="min-width:0;">
+                <div class="fav-focus-hit" style="min-width:0;" onclick="window.__focusInst('${inst.id}')" title="點擊於地圖上定位此園所">
                   <div class="fav-title-line">
                     ${sw}
                     ${inst.has2yr ? `<span class="badge badge-2yr">設 2 歲專班</span>` : ""}
@@ -4006,14 +4096,18 @@
                   </div>
                   <h4 class="fav-name">${escapeHtml(inst.name)}</h4>
                 </div>
-                <button class="btn btn-sm" type="button" onclick="window.__toggleFav('${inst.id}')">移除</button>
+                <div class="inst-top-tools">
+                  ${fee.phone ? `<a class="card-tool-link card-tool-icon" href="${telHref(fee.phone)}" title="致電 ${escapeHtml(fee.phone)}" aria-label="致電 ${escapeHtml(inst.name)}">📞</a>` : ""}
+                  <a class="card-tool-link" href="${mapsUrl(inst)}" target="_blank" rel="noopener" title="開啟 Google Maps 導航">導航 ↗</a>
+                  <button class="btn btn-sm" style="height:28px;padding:0 9px;border-radius:999px;" type="button" onclick="window.__toggleFav('${inst.id}')">移除</button>
+                </div>
               </div>
-              <div class="fav-meta-row">
+              <div class="fav-meta-row fav-focus-hit" onclick="window.__focusInst('${inst.id}')" title="點擊於地圖上定位此園所">
                 <span>直線 ${inst.distM}m · 步行約 ${inst.walkMin} 分</span>
                 <span>${cap}</span>
-                ${fee.phone ? `<a href="${telHref(fee.phone)}" style="color:var(--accent);font-weight:600;text-decoration:none;">📞 ${escapeHtml(fee.phone)}</a>` : ""}
+                ${fee.phone ? `<span>${escapeHtml(fee.phone)}</span>` : ""}
               </div>
-              <div class="fav-addr">
+              <div class="fav-addr fav-focus-hit" onclick="window.__focusInst('${inst.id}')" title="點擊於地圖上定位此園所">
                 <div>${escapeHtml(inst.address)}</div>
                 <div style="color:var(--text-muted);">收托：${escapeHtml(inst.hours)}</div>
               </div>
@@ -4031,11 +4125,6 @@
               </div>
               ${penSection}
               <div class="fav-feat-line">特色：${escapeHtml(inst.features)}</div>
-              <div class="fav-actions">
-                <button class="btn btn-soft btn-sm" type="button" onclick="window.__focusInst('${inst.id}')">地圖定位</button>
-                <a class="btn btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">Google 導航</a>
-                ${fee.phone ? `<a class="btn btn-sm" href="${telHref(fee.phone)}">📞 致電洽詢</a>` : ""}
-              </div>
               <div>
                 <label class="fav-note-label" for="favNote-${inst.id}">📝 我的參觀筆記</label>
                 <textarea class="fav-note-input" id="favNote-${inst.id}" data-note-id="${inst.id}" placeholder="記錄預約日期、實際報價、老師互動、排隊順位與參觀感受…">${escapeHtml(appState.notes[inst.id] || "")}</textarea>
@@ -4068,7 +4157,10 @@
         const c = document.getElementById("checklistContainer");
         c.innerHTML = CHECKLIST_PHASES.map((p) => `
           <div class="cl-phase-title">${escapeHtml(p.title)}</div>
-          ${p.items.map((it) => `<label class="cl-item ${appState.checks[it.id] ? "done" : ""}" data-lid="${it.id}"><input type="checkbox" data-cid="${it.id}" ${appState.checks[it.id] ? "checked" : ""}><span>${escapeHtml(it.text)}</span></label>`).join("")}
+          ${p.items.map((it) => {
+            const ext = it.linkUrl ? `<a class="cl-ext" href="${it.linkUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escapeHtml(it.linkLabel)}</a>` : "";
+            return `<label class="cl-item ${appState.checks[it.id] ? "done" : ""}" data-lid="${it.id}"><input type="checkbox" data-cid="${it.id}" ${appState.checks[it.id] ? "checked" : ""}><span>${escapeHtml(it.text)}${ext}</span></label>`;
+          }).join("")}
         `).join("");
         updateChecklistProgress();
         c.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
@@ -4135,6 +4227,8 @@
         renderExplore();
       }
       document.getElementById("btnResetFilters").addEventListener("click", resetFilters);
+      document.getElementById("btnListQuickReset").addEventListener("click", resetFilters);
+      document.getElementById("btnMapQuickReset").addEventListener("click", resetFilters);
 
       document.getElementById("btnToggleRings").addEventListener("click", function () {
         if (!map || !ringsLayer) return;
@@ -4210,8 +4304,27 @@
         });
       });
 
+      function fallbackCopy(txt, msg) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg);
+        } catch (err) {
+          showToast("複製失敗，請手動長按複製。");
+        }
+        document.body.removeChild(ta);
+      }
       function copyText(txt, msg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast(msg));
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
+        } else {
+          fallbackCopy(txt, msg);
+        }
       }
       document.getElementById("btnCopyLine").addEventListener("click", () => {
         if (!appState.favs.length) { showToast("口袋名單目前為空"); return; }
