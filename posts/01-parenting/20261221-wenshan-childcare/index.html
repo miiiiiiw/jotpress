@@ -1604,6 +1604,11 @@
     }
     .profile-pill strong { color: var(--text); font-weight: 650; }
     .profile-dot { color: var(--border-strong); user-select: none; }
+    .profile-toggle-btn {
+      min-width: 82px;
+      justify-content: center;
+      white-space: nowrap;
+    }
     details.profile-bar:not([open]) .pb-close { display: none; }
     details.profile-bar[open] .pb-open { display: none; }
     details.profile-bar[open] .fee-chev { transform: rotate(180deg); }
@@ -2777,7 +2782,7 @@
         <details class="profile-bar" id="profileBar">
           <summary class="profile-bar-head">
             <div class="profile-summary-main" id="profileSummary"></div>
-            <span class="fee-cue-btn"><span class="pb-open">調整條件</span><span class="pb-close">完成</span><span class="fee-chev" aria-hidden="true">▾</span></span>
+            <span class="fee-cue-btn profile-toggle-btn"><span class="pb-open">調整條件</span><span class="pb-close">完成調整</span><span class="fee-chev" aria-hidden="true">▾</span></span>
           </summary>
           <div class="profile-bar-body">
             <div class="field">
