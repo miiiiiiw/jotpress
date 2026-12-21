@@ -748,6 +748,93 @@
     .fav-btn:hover, .fav-btn.active { background: var(--bg-subtle); border-color: var(--border); color: #d99b18; }
     .inst-metrics { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono); }
     .inst-info { font-size: 12.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 2px; }
+    .fee-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .fee-strip-main {
+      min-width: 0;
+      font-weight: 550;
+    }
+    .fee-chip {
+      flex-shrink: 0;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .fee-chip.deduct {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .fee-chip.reimburse {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    details.fee-details {
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+    }
+    details.fee-details summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 2px 0;
+      user-select: none;
+    }
+    details.fee-details summary::-webkit-details-marker { display: none; }
+    details.fee-details summary:hover { color: var(--accent); }
+    details.fee-details summary .fee-chev {
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+    }
+    details.fee-details[open] summary .fee-chev { transform: rotate(180deg); }
+    .fee-dl {
+      margin: 7px 0 2px;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 5px 8px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .fee-dl dt {
+      color: var(--text-muted);
+      font-weight: 600;
+      margin: 0;
+    }
+    .fee-dl dd {
+      margin: 0;
+      color: var(--text);
+    }
+    .fee-dl a.tel-link {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .fee-dl a.tel-link:hover { text-decoration: underline; }
+    .fee-source {
+      margin-top: 6px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
     .inst-feat { font-size: 12.5px; color: var(--text-secondary); background: var(--bg-subtle); border-radius: 7px; padding: 8px 10px; line-height: 1.55; }
     .inst-note-preview { font-size: 12px; color: var(--warn-text); background: var(--warn-bg); border-radius: 6px; padding: 5px 9px; }
     .inst-actions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 8px; border-top: 1px solid var(--border); }
@@ -1007,15 +1094,43 @@
     .qa-item strong { display: block; color: var(--accent); margin-bottom: 3px; }
 
     .fav-item {
-      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px;
-      padding: 11px 12px; display: flex; flex-direction: column; gap: 7px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px;
+      padding: 13px 14px; display: flex; flex-direction: column; gap: 9px;
     }
-    .fav-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .fav-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .fav-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 4px; }
+    .fav-name { font-size: 14.5px; font-weight: 700; margin: 0; line-height: 1.35; color: var(--text); }
+    .fav-meta-row {
+      display: flex; flex-wrap: wrap; gap: 6px 12px;
+      font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);
+    }
+    .fav-addr { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+    .fav-fee-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .fav-fee-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 6px; margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px; font-weight: 650; color: var(--text);
+    }
+    .fav-feat-line {
+      font-size: 12px; color: var(--text-secondary); line-height: 1.5;
+    }
+    .fav-actions {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .fav-note-label {
+      font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; display: block;
+    }
     .fav-note-input {
       width: 100%; min-height: 54px; padding: 8px 10px; border: 1px solid var(--border);
-      border-radius: 7px; background: var(--bg-card); font-size: 12.5px; resize: vertical; outline: none;
+      border-radius: 7px; background: var(--bg-subtle); font-size: 12.5px; resize: vertical; outline: none;
     }
-    .fav-note-input:focus { border-color: var(--accent); }
+    .fav-note-input:focus { border-color: var(--accent); background: var(--bg-card); }
     .cl-track { flex: 1; height: 7px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
     .cl-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
     .cl-phase-title { font-size: 12px; font-weight: 700; color: var(--accent); margin: 10px 0 5px; }
@@ -1999,6 +2114,125 @@
       });
       const INST_MAP = Object.fromEntries(INSTITUTIONS.map((x) => [x.id, x]));
 
+      const CAT_FEE_DEFAULTS = {
+        "public-infant": {
+          summary: "月費 $11,000（免註冊費）· 補助後第 1 胎 $0–1,000",
+          flowShort: "先繳後撥",
+          flowLabel: "先全額繳費 → 撥入戶頭",
+          flowType: "reimburse",
+          tuition: "北市統一月費 11,000 元（含餐點副食品，免註冊費）；第 1 胎雙重補助後淨自付約 0–1,000 元，第 2 胎起淨自付 0 元。",
+          billing: "按月先全額繳交給中心；送托日起 15 日內送件，社會局於次月底前撥入家長帳戶。",
+          aftercare: "日間托育約 07:30–17:30；延托與逾時費依各中心社會局核定鐘點另計。",
+          source: "臺北市社會局公托收費基準（2026/07 新制）"
+        },
+        "home-infant": {
+          summary: "月費 $14,500（免註冊費）· 補助後第 1 胎上限 $1,500",
+          flowShort: "先繳後撥",
+          flowLabel: "先全額繳費 → 撥入戶頭",
+          flowType: "reimburse",
+          tuition: "北市統一月費 14,500 元（含餐點副食品，免註冊費）；2026/07 起北市補助調高至 6,000 元，第 1 胎淨自付上限 1,500 元，第 2 胎起 0 元。",
+          billing: "按月先全額繳交給家園；送托 15 日內申請，社會局次月底前撥款至家長帳戶。",
+          aftercare: "日間約 07:30–17:30（部分至 17:30 截止）；雙薪家庭參觀時請確認延托彈性與計費。",
+          source: "臺北市社會局小家園收費基準（2026/07 新制）"
+        },
+        "quasi-infant": {
+          summary: "月費上限 $22,500（免註冊費）· 補助後第 1 胎上限 $2,500",
+          flowShort: "先繳後撥",
+          flowLabel: "先全額繳費 → 撥入戶頭",
+          flowType: "reimburse",
+          tuition: "文山區日間月費上限 22,500 元（免註冊費，部分另計副食品或雜費）；2026/07 起最高補助 21,000 元，第 1 胎淨自付上限 2,500 元，第 2 胎起 0 元。",
+          billing: "按月先全額繳付給中心；送托 15 日內由機構送件，補助次月底前撥入戶頭（建議預留 1–2 個月週轉金）。",
+          aftercare: "北市準公延托上限：17:30–18:30 約 65 元／半hr（包月約 550–1,100 元）、18:30–19:00 約 85 元／半hr、逾 19:00 約 95 元／半hr。",
+          source: "臺北市準公共托嬰簽約與延托基準（2026/07 新制）"
+        },
+        "priv-infant": {
+          summary: "全額約 $18,000–25,000/月 · 中央津貼 $5,000 起",
+          flowShort: "先繳後撥",
+          flowLabel: "先全額繳費 → 撥入戶頭",
+          flowType: "reimburse",
+          tuition: "未簽約準公者依園方核備收費（月費約 18,000–25,000 元，部分另計副食品／雜費）；中央育兒津貼第 1 胎 5,000、第 2 胎 6,000、第 3 胎 7,000 元。",
+          billing: "按月或分期先全額繳付給園方；育兒津貼由政府按月撥入家長帳戶。",
+          aftercare: "延托時段、逾時計費及當年度是否加入準公共，須於預約參觀時逐項確認。",
+          source: "衛福部育兒津貼基準（個別費率依參觀簡章）"
+        },
+        "public-kinder": {
+          summary: "第 1 胎月繳上限 $1,000 · 免註冊費 · 平日延托 $35/hr",
+          flowShort: "直扣免墊",
+          flowLabel: "帳單直扣（免代墊）",
+          flowType: "deduct",
+          tuition: "第 1 胎月繳上限 1,000 元，第 2 胎起真免繳費（免註冊費，含學雜、材料、活動與餐點）；保險、交通與延托另計。",
+          billing: "園方繳費單直接扣抵差額，家長免申請、免代墊，差額由教育局直撥園方。",
+          aftercare: "平日 16:00–18:00 定額 35 元／hr（臨托 50 元／hr）；18:00–18:30 北市加碼 20 元／半hr；寒暑假加托固定 2,000 元／月（或 120 元／日）。",
+          source: "臺北市公立幼兒園及延長照顧定額收費標準"
+        },
+        "nonprofit-kinder": {
+          summary: "第 1 胎月繳上限 $2,000 · 免註冊費 · 無寒暑假",
+          flowShort: "直扣免墊",
+          flowLabel: "帳單直扣（免代墊）",
+          flowType: "deduct",
+          tuition: "第 1 胎月繳上限 2,000 元、第 2 胎 1,000 元、第 3 胎起真免繳費（免註冊費，含學雜餐點）；保險與延托另計。",
+          billing: "按月於園方繳費單直接扣抵差額，免代墊、免申請，差額由政府直撥法人機構。",
+          aftercare: "無寒暑假，核心收托多至 17:00；17:00 後延長照顧定額 35 元／hr（臨托 50 元／hr），停托日加托 100 元／日。",
+          source: "臺北市非營利幼兒園收費與延長照顧標準"
+        },
+        "quasi-kinder": {
+          summary: "第 1 胎月繳上限 $3,000 · 無寒暑假 · 延托依園方報備",
+          flowShort: "直扣免墊",
+          flowLabel: "帳單直扣（免代墊）",
+          flowType: "deduct",
+          tuition: "第 1 胎月繳上限 3,000 元、第 2 胎 2,000 元、第 3 胎 1,000 元（免註冊費差額，含學雜餐點）；保險、娃娃車與延托依園方核備另計。",
+          billing: "按月由園方帳單直接扣抵至上限，家長免代墊；留意 113–115 學年度 3 學年換約效期。",
+          aftercare: "無寒暑假；課後延托（多為 17:00／18:00 後）費率與是否開辦依各園向教育局報備標準，參觀時確認。",
+          source: "教育部準公共幼兒園收費規範（細項依園方簡章）"
+        },
+        "priv-kinder": {
+          summary: "依學期註冊＋月費計收 · 補助事後撥入戶頭",
+          flowShort: "先繳後撥",
+          flowLabel: "先全額繳費 → 撥入戶頭",
+          flowType: "reimburse",
+          tuition: "每學期（6 個月）收註冊學雜費＋每月代辦費；符合資格可領中央 5,000 元／月起，稅率未達 20% 疊加北市「寶貝我愛你」最高 26,000 元／學期。",
+          billing: "先全額繳交給園方；中央津貼按月、北市「寶貝我愛你」按學期撥入家長帳戶。",
+          aftercare: "無寒暑假；課後延托、娃娃車與才藝費依園方核備標準另計，參觀時索取完整學期收費表。",
+          source: "臺北市私立幼兒園補助規範（細項依各園簡章）"
+        }
+      };
+
+      const INST_FEE_OVERRIDES = {
+        k12: { phone: "(02) 2930-1241" },
+        k14: { phone: "(02) 2931-1714" },
+        k16: { phone: "(02) 2236-2817" },
+        k17: {
+          phone: "(02) 2930-1345",
+          summary: "均攤月費約 $13,000–14,500 · 延托約 $2,200/月（實查）",
+          tuition: "學費約 15,000–27,000 元＋雜費約 3,600–15,600 元／學期；月代辦費（材料 2,800＋活動 1,140＋午餐 2,000＋點心 1,200），均攤月費約 13,000–14,500 元（補助前）。",
+          billing: "學雜費按學期繳納、代辦費按月繳納（先全額繳付）；再領中央津貼 5,000 元起／月，稅率未達 20% 疊加北市「寶貝我愛你」最高 26,000 元／學期。",
+          aftercare: "平日收托 07:30–18:30（無寒暑假）；核定課後延托約 2,200 元／月，設幼幼班。",
+          source: "全國教保資訊網核備收費公開資料（實查）"
+        },
+        k18: {
+          phone: "(02) 2931-0584",
+          summary: "均攤月費約 $18,000–20,500 · 延托約 $2,300/月（實查）",
+          tuition: "全日班每學期總額約 10–11 萬元（含註冊學費、雜費與月代辦費），均攤月費約 18,000–20,500 元（補助前）；教材與外師分級依班別另計。",
+          billing: "註冊費按學期整筆繳納、月費按月繳納（先全額繳付）；符合資格後由中央按月、北市「寶貝我愛你」按學期撥款入戶頭。",
+          aftercare: "無寒暑假；課後延托約 2,300 元／月；娃娃車單趟約 1,800 元／雙趟約 2,500 元／月（依當期簡章）。",
+          source: "全國教保資訊網與公開核備收費資料（實查）"
+        },
+        k19: {
+          summary: "核定月均約 $22,393–23,578 · 每學期整筆繳納（實查）",
+          tuition: "公開核定平均月費（含註冊學雜與餐點）：3 歲班約 23,578 元、4 歲班約 22,393 元、5 歲班約 22,882 元（補助前）；雙語／校服／才藝營隊另計。",
+          billing: "採每學期開學前整筆繳納（先全額支付）；再申請中央育兒津貼／5 歲補助與符合稅率資格之北市補助事後撥入戶頭。",
+          aftercare: "核心時段 08:00–18:00；課後延托、交通校車與寒暑假營隊依校方當期簡章另計。",
+          source: "全國教保資訊網公開核定月均收費（實查）"
+        }
+      };
+
+      function getFeeInfo(inst) {
+        return { ...CAT_FEE_DEFAULTS[inst.cat], ...(INST_FEE_OVERRIDES[inst.id] || {}) };
+      }
+      function telHref(phone) {
+        return `tel:${String(phone || "").replace(/[^0-9+]/g, "")}`;
+      }
+
       const CHECKLIST_PHASES = [
         {
           title: "階段一｜孕期至寶寶出生滿月",
@@ -2168,7 +2402,8 @@
           if (filterState.onlyFav && !appState.favs.includes(inst.id)) return false;
           if (q) {
             const note = (appState.notes[inst.id] || "").toLowerCase();
-            const hay = `${inst.name} ${inst.address} ${inst.features} ${CAT_MAP[inst.cat].label} ${note}`.toLowerCase();
+            const fee = getFeeInfo(inst);
+            const hay = `${inst.name} ${inst.address} ${inst.features} ${CAT_MAP[inst.cat].label} ${fee.summary} ${fee.aftercare} ${note}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -2218,6 +2453,7 @@
       }
       function buildPopupHtml(inst) {
         const cat = CAT_MAP[inst.cat];
+        const fee = getFeeInfo(inst);
         const isFav = appState.favs.includes(inst.id);
         const cap = inst.capacity ? `核定 ${inst.capacity} 人` : "人數待確認";
         const badge = inst.stage === "infant"
@@ -2230,6 +2466,7 @@
             <div class="popup-title">${escapeHtml(inst.name)}</div>
             <div class="popup-meta">直線 ${inst.distM}m（步行約 ${inst.walkMin} 分） · ${cap}</div>
             <div class="popup-meta">${escapeHtml(inst.address)}</div>
+            <div class="popup-meta" style="color:var(--text);font-weight:600;margin-top:3px;">${escapeHtml(fee.summary)}</div>
             <div class="popup-feat">${escapeHtml(inst.features)}</div>
             <div class="popup-actions">
               <a class="btn btn-primary btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">🧭 導航</a>
@@ -2286,6 +2523,7 @@
 
       function renderCardHtml(inst) {
         const cat = CAT_MAP[inst.cat];
+        const fee = getFeeInfo(inst);
         const isFav = appState.favs.includes(inst.id);
         const note = (appState.notes[inst.id] || "").trim();
         const cap = inst.capacity ? `核定 ${inst.capacity} 人` : "人數未登載";
@@ -2315,11 +2553,26 @@
               <div>${escapeHtml(inst.address)}</div>
               <div style="color:var(--text-muted); font-size:12px;">收托：${escapeHtml(inst.hours)}</div>
             </div>
+            <div class="fee-strip">
+              <span class="fee-strip-main">${escapeHtml(fee.summary)}</span>
+              <span class="fee-chip ${fee.flowType}">${escapeHtml(fee.flowShort)}</span>
+            </div>
+            <details class="fee-details">
+              <summary><span>收費明細與延托資訊</span><span class="fee-chev">▾</span></summary>
+              <dl class="fee-dl">
+                <dt>月費／註冊</dt><dd>${escapeHtml(fee.tuition)}</dd>
+                <dt>收費與金流</dt><dd>${escapeHtml(fee.billing)}</dd>
+                <dt>延托／寒暑</dt><dd>${escapeHtml(fee.aftercare)}</dd>
+                ${fee.phone ? `<dt>洽詢電話</dt><dd><a class="tel-link" href="${telHref(fee.phone)}">${escapeHtml(fee.phone)}</a></dd>` : ""}
+              </dl>
+              <div class="fee-source">依據：${escapeHtml(fee.source)}</div>
+            </details>
             <div class="inst-feat">${escapeHtml(inst.features)}</div>
             ${note ? `<div class="inst-note-preview">參觀備忘：${escapeHtml(note)}</div>` : ""}
             <div class="inst-actions">
               <button type="button" class="btn btn-soft btn-sm" onclick="window.__focusInst('${inst.id}')">地圖定位</button>
               <a class="btn btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">Google 導航</a>
+              ${fee.phone ? `<a class="btn btn-sm" href="${telHref(fee.phone)}">📞 致電</a>` : ""}
             </div>
           </article>
         `;
@@ -2644,20 +2897,56 @@
         const inf = objs.filter((i) => i.stage === "infant"), kin = objs.filter((i) => i.stage === "kinder");
         const mk = (inst) => {
           const cat = CAT_MAP[inst.cat];
+          const fee = getFeeInfo(inst);
+          const cap = inst.capacity ? `核定 ${inst.capacity} 人` : "人數未登載";
           const sw = inst.stage === "infant"
             ? `<span class="badge badge-cat badge-infant" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-dot"></span>${cat.label}</span>`
             : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-sq"></span>${cat.label}</span>`;
           return `
-            <div class="fav-item">
+            <article class="fav-item" data-fav-id="${inst.id}">
               <div class="fav-head">
-                <div style="min-width:0;">${sw} <strong style="font-size:13.5px; margin-left:4px;">${escapeHtml(inst.name)}</strong> <span style="font-size:11.5px; color:var(--text-muted); font-family:var(--font-mono);">${inst.distM}m</span></div>
-                <div style="display:flex; gap:5px; flex-shrink:0;">
-                  <button class="btn btn-sm" type="button" onclick="window.__focusInst('${inst.id}')">地圖</button>
-                  <button class="btn btn-sm" type="button" onclick="window.__toggleFav('${inst.id}')">移除</button>
+                <div style="min-width:0;">
+                  <div class="fav-title-line">
+                    ${sw}
+                    ${inst.has2yr ? `<span class="badge badge-2yr">設 2 歲專班</span>` : ""}
+                    ${inst.core ? `<span class="badge badge-core">核心圈</span>` : ""}
+                  </div>
+                  <h4 class="fav-name">${escapeHtml(inst.name)}</h4>
                 </div>
+                <button class="btn btn-sm" type="button" onclick="window.__toggleFav('${inst.id}')">移除</button>
               </div>
-              <textarea class="fav-note-input" data-note-id="${inst.id}" placeholder="記錄預約日期、月費、延托與參觀感受…">${escapeHtml(appState.notes[inst.id] || "")}</textarea>
-            </div>
+              <div class="fav-meta-row">
+                <span>直線 ${inst.distM}m · 步行約 ${inst.walkMin} 分</span>
+                <span>${cap}</span>
+                ${fee.phone ? `<a href="${telHref(fee.phone)}" style="color:var(--accent);font-weight:600;text-decoration:none;">📞 ${escapeHtml(fee.phone)}</a>` : ""}
+              </div>
+              <div class="fav-addr">
+                <div>${escapeHtml(inst.address)}</div>
+                <div style="color:var(--text-muted);">收托：${escapeHtml(inst.hours)}</div>
+              </div>
+              <div class="fav-fee-box">
+                <div class="fav-fee-head">
+                  <span>收費與延托重點</span>
+                  <span class="fee-chip ${fee.flowType}">${escapeHtml(fee.flowLabel)}</span>
+                </div>
+                <dl class="fee-dl" style="margin-top:0;">
+                  <dt>月費／註冊</dt><dd>${escapeHtml(fee.tuition)}</dd>
+                  <dt>收費與金流</dt><dd>${escapeHtml(fee.billing)}</dd>
+                  <dt>延托／寒暑</dt><dd>${escapeHtml(fee.aftercare)}</dd>
+                </dl>
+                <div class="fee-source">依據：${escapeHtml(fee.source)}</div>
+              </div>
+              <div class="fav-feat-line">特色：${escapeHtml(inst.features)}</div>
+              <div class="fav-actions">
+                <button class="btn btn-soft btn-sm" type="button" onclick="window.__focusInst('${inst.id}')">地圖定位</button>
+                <a class="btn btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">Google 導航</a>
+                ${fee.phone ? `<a class="btn btn-sm" href="${telHref(fee.phone)}">📞 致電洽詢</a>` : ""}
+              </div>
+              <div>
+                <label class="fav-note-label" for="favNote-${inst.id}">📝 我的參觀筆記</label>
+                <textarea class="fav-note-input" id="favNote-${inst.id}" data-note-id="${inst.id}" placeholder="記錄預約日期、實際報價、老師互動、排隊順位與參觀感受…">${escapeHtml(appState.notes[inst.id] || "")}</textarea>
+              </div>
+            </article>
           `;
         };
         const html = [];
@@ -2824,8 +3113,13 @@
           if (!arr.length) return;
           lines.push("", t);
           arr.forEach((inst, i) => {
-            lines.push(`${i + 1}. [${CAT_MAP[inst.cat].label}] ${inst.name}（${inst.distM}m）`);
+            const fee = getFeeInfo(inst);
+            lines.push(`${i + 1}. [${CAT_MAP[inst.cat].label}] ${inst.name}（${inst.distM}m，步行約 ${inst.walkMin} 分）`);
             lines.push(`   地址：${inst.address}`);
+            if (fee.phone) lines.push(`   電話：${fee.phone}`);
+            lines.push(`   收托：${inst.hours}`);
+            lines.push(`   費用：${fee.summary}（${fee.flowLabel}）`);
+            lines.push(`   延托：${fee.aftercare}`);
             if ((appState.notes[inst.id] || "").trim()) lines.push(`   備忘：${appState.notes[inst.id].trim()}`);
             lines.push(`   地圖：${mapsUrl(inst)}`);
           });
