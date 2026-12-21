@@ -1322,23 +1322,6 @@
       gap: 4px;
       line-height: 1.55;
     }
-    .fee-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 10px;
-      border-radius: 7px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text);
-      line-height: 1.45;
-    }
-    .fee-strip-main {
-      min-width: 0;
-      font-weight: 550;
-    }
     .fee-chip {
       flex-shrink: 0;
       padding: 1px 6px;
@@ -1355,32 +1338,87 @@
       background: var(--warn-bg);
       color: var(--warn-text);
     }
-    details.fee-details {
-      border-top: 1px dashed var(--border);
-      padding-top: 7px;
+    details.fee-box {
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
     }
-    details.fee-details summary {
+    details.fee-box:hover,
+    details.fee-box[open] {
+      border-color: var(--border-strong);
+    }
+    summary.fee-box-head {
       list-style: none;
       cursor: pointer;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      user-select: none;
+    }
+    summary.fee-box-head::-webkit-details-marker { display: none; }
+    .fee-box-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      padding: 2px 0;
-      user-select: none;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.45;
     }
-    details.fee-details summary::-webkit-details-marker { display: none; }
-    details.fee-details summary:hover { color: var(--accent); }
-    details.fee-details summary .fee-chev {
-      font-size: 11px;
+    .fee-strip-main {
+      min-width: 0;
+      font-weight: 600;
+    }
+    .fee-box-cue {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .fee-cue-hint {
+      font-size: 11.5px;
       color: var(--text-muted);
+    }
+    .fee-cue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 650;
+      line-height: 1.35;
+      flex-shrink: 0;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    summary.fee-box-head:hover .fee-cue-btn {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    details.fee-box:not([open]) .cue-close { display: none; }
+    details.fee-box[open] .cue-open { display: none; }
+    .fee-chev {
+      display: inline-block;
+      font-size: 11px;
+      line-height: 1;
       transition: transform 0.16s ease;
     }
-    details.fee-details[open] summary .fee-chev { transform: rotate(180deg); }
+    details.fee-box[open] .fee-chev { transform: rotate(180deg); }
+    .fee-box-body {
+      padding: 9px 11px 10px;
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-card) 72%, var(--bg-subtle));
+    }
     .fee-dl {
-      margin: 7px 0 2px;
+      margin: 0;
       display: grid;
       grid-template-columns: 68px 1fr;
       gap: 5px 10px;
@@ -3662,19 +3700,26 @@
               <div>${escapeHtml(inst.address)}</div>
               <div style="color:var(--text-muted); font-size:12.5px;">收托時段：${escapeHtml(inst.hours)}</div>
             </div>
-            <div class="fee-strip">
-              <span class="fee-strip-main">${escapeHtml(fee.summary)}</span>
-              <span class="fee-chip ${fee.flowType}">${escapeHtml(fee.flowShort)}</span>
-            </div>
-            <details class="fee-details">
-              <summary><span>收費明細與延托資訊</span><span class="fee-chev">▾</span></summary>
-              <dl class="fee-dl">
-                <dt>月費／註冊</dt><dd>${escapeHtml(fee.tuition)}</dd>
-                <dt>收費與金流</dt><dd>${escapeHtml(fee.billing)}</dd>
-                <dt>延托／寒暑</dt><dd>${escapeHtml(fee.aftercare)}</dd>
-                ${fee.phone ? `<dt>洽詢電話</dt><dd><a class="tel-link" href="${telHref(fee.phone)}">${escapeHtml(fee.phone)}</a></dd>` : ""}
-              </dl>
-              <div class="fee-source">依據：${escapeHtml(fee.source)}</div>
+            <details class="fee-box">
+              <summary class="fee-box-head">
+                <div class="fee-box-top">
+                  <span class="fee-strip-main">${escapeHtml(fee.summary)}</span>
+                  <span class="fee-chip ${fee.flowType}">${escapeHtml(fee.flowShort)}</span>
+                </div>
+                <div class="fee-box-cue">
+                  <span class="fee-cue-hint">月費・註冊・延托與金流明細</span>
+                  <span class="fee-cue-btn"><span class="cue-open">展開明細</span><span class="cue-close">收合明細</span><span class="fee-chev" aria-hidden="true">▾</span></span>
+                </div>
+              </summary>
+              <div class="fee-box-body">
+                <dl class="fee-dl">
+                  <dt>月費／註冊</dt><dd>${escapeHtml(fee.tuition)}</dd>
+                  <dt>收費與金流</dt><dd>${escapeHtml(fee.billing)}</dd>
+                  <dt>延托／寒暑</dt><dd>${escapeHtml(fee.aftercare)}</dd>
+                  ${fee.phone ? `<dt>洽詢電話</dt><dd><a class="tel-link" href="${telHref(fee.phone)}">${escapeHtml(fee.phone)}</a></dd>` : ""}
+                </dl>
+                <div class="fee-source">依據：${escapeHtml(fee.source)}</div>
+              </div>
             </details>
             <div class="inst-feat">${escapeHtml(inst.features)}</div>
             ${note ? `<div class="inst-note-preview">參觀備忘：${escapeHtml(note)}</div>` : ""}
