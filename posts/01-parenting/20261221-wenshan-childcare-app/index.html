@@ -1121,16 +1121,21 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, opacity 0.15s;
     }
     .rstep-node:hover {
       border-color: var(--border-strong);
       background: var(--bg-hover);
+      opacity: 1 !important;
+    }
+    .route-pipeline.has-editing .rstep-node:not(.editing) {
+      opacity: 0.56;
+      background: var(--bg-card);
     }
     .rstep-node.editing {
       border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+      background: var(--accent);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 26%, transparent);
     }
     .rstep-top {
       display: flex;
@@ -1141,7 +1146,8 @@
       color: var(--text-muted);
       font-family: var(--font-mono);
     }
-    .rstep-node.editing .rstep-top { color: var(--accent); font-weight: 650; }
+    .rstep-node.editing .rstep-top { color: rgba(255, 255, 255, 0.82); font-weight: 600; }
+    html[data-theme="dark"] .rstep-node.editing .rstep-top { color: rgba(18, 33, 28, 0.78); }
     .rstep-val {
       font-size: 13px;
       font-weight: 700;
@@ -1151,7 +1157,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .rstep-node.editing .rstep-val { color: var(--accent); }
+    .rstep-node.editing .rstep-val { color: #ffffff; }
+    html[data-theme="dark"] .rstep-node.editing .rstep-val { color: #12211c; }
     .rstep-chev {
       font-size: 10px;
       transition: transform 0.16s ease;
@@ -1160,8 +1167,12 @@
 
     .route-drawer {
       display: none;
-      border-top: 1px dashed var(--border);
-      padding-top: 11px;
+      margin-top: 2px;
+      padding: 12px 12px 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      box-shadow: inset 3px 0 0 var(--accent);
       flex-direction: column;
       gap: 9px;
     }
@@ -1171,45 +1182,90 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
     }
     .route-drawer-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--text);
     }
+    .rd-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    html[data-theme="dark"] .rd-step-badge { color: #12211c; }
     .route-drawer-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-top: 1px;
+      margin-top: 3px;
     }
     .route-options {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 7px;
+      gap: 6px;
     }
     .ropt-btn {
       text-align: left;
       padding: 8px 10px;
-      border-radius: 9px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg-subtle);
+      background: var(--bg-card);
       cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      align-items: flex-start;
+      gap: 9px;
       transition: all 0.14s ease;
     }
     .ropt-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); }
     .ropt-btn.active {
       border-color: var(--accent);
-      background: var(--accent-soft);
+      background: color-mix(in srgb, var(--accent-soft) 65%, var(--bg-card));
+    }
+    .ropt-radio {
+      flex-shrink: 0;
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      border-radius: 50%;
+      border: 1.6px solid var(--border-strong);
+      background: var(--bg-card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      color: transparent;
+      transition: all 0.14s ease;
+    }
+    .ropt-btn.active .ropt-radio {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .ropt-btn.active .ropt-radio { color: #12211c; }
+    .ropt-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
     }
     .ropt-title {
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 650;
       color: var(--text);
     }
-    .ropt-btn.active .ropt-title { color: var(--accent); }
+    .ropt-btn.active .ropt-title { color: var(--accent); font-weight: 700; }
     .ropt-sub {
       font-size: 11px;
       color: var(--text-secondary);
@@ -3306,6 +3362,7 @@
       function renderRoutePipeline() {
         const rm = appState.roadmap;
         const pipe = document.getElementById("routePipeline");
+        pipe.classList.toggle("has-editing", Boolean(activeRouteStep));
         pipe.innerHTML = ROADMAP_STEPS.map((st) => {
           const curOpt = st.options.find((o) => o.value === rm[st.key]) || st.options[0];
           const isEd = activeRouteStep === st.key;
@@ -3337,20 +3394,23 @@
         drawer.innerHTML = `
           <div class="route-drawer-head">
             <div>
-              <div class="route-drawer-title">${st.num} · ${st.label}</div>
+              <div class="route-drawer-title"><span class="rd-step-badge">${st.num}</span><span>${st.label}選項</span></div>
               <div class="route-drawer-sub">${st.prompt}</div>
             </div>
             <div style="display:flex; gap:6px; flex-shrink:0;">
               ${nextSt
-                ? `<button class="btn btn-soft btn-sm" type="button" id="btnNextRouteStep">下一站：${nextSt.label} →</button>`
-                : `<button class="btn btn-soft btn-sm" type="button" id="btnDoneRouteStep">完成 ✓</button>`}
+                ? `<button class="btn btn-sm" style="background:var(--bg-card);" type="button" id="btnNextRouteStep">下一站：${nextSt.label} →</button>`
+                : `<button class="btn btn-primary btn-sm" type="button" id="btnDoneRouteStep">完成 ✓</button>`}
             </div>
           </div>
           <div class="route-options">
             ${st.options.map((o) => `
               <button type="button" class="ropt-btn ${rm[st.key] === o.value ? "active" : ""}" data-val="${o.value}">
-                <span class="ropt-title">${escapeHtml(o.label)}</span>
-                <span class="ropt-sub">${escapeHtml(o.sub)}</span>
+                <span class="ropt-radio" aria-hidden="true">✓</span>
+                <span class="ropt-text">
+                  <span class="ropt-title">${escapeHtml(o.label)}</span>
+                  <span class="ropt-sub">${escapeHtml(o.sub)}</span>
+                </span>
               </button>
             `).join("")}
           </div>
