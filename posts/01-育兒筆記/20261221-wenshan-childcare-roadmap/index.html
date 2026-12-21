@@ -40,15 +40,20 @@
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      /* 8 Category Colors (High-contrast map pins) */
+      /* 8 Category Colors: Cool palette (Infant 0-2) vs Warm palette (Kinder 2-6) */
+      --stage-infant: #0f766e;
+      --stage-infant-soft: #e6f4f1;
+      --stage-kinder: #c2410c;
+      --stage-kinder-soft: #fef0e6;
+
       --cat-public-infant: #0f766e;
-      --cat-home-infant: #059669;
-      --cat-quasi-infant: #1d4ed8;
-      --cat-priv-infant: #7c3aed;
+      --cat-home-infant: #0891b2;
+      --cat-quasi-infant: #2563eb;
+      --cat-priv-infant: #6d28d9;
       --cat-public-kinder: #c2410c;
       --cat-nonprofit-kinder: #b45309;
-      --cat-quasi-kinder: #0369a1;
-      --cat-priv-kinder: #be185d;
+      --cat-quasi-kinder: #e11d48;
+      --cat-priv-kinder: #9d174d;
     }
 
     html[data-theme="light"] {
@@ -82,14 +87,19 @@
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
       --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
 
-      --cat-public-infant: #4fb89b;
-      --cat-home-infant: #52c4b4;
-      --cat-quasi-infant: #63a4e8;
-      --cat-priv-infant: #a88be6;
-      --cat-public-kinder: #e88958;
-      --cat-nonprofit-kinder: #e0ae53;
-      --cat-quasi-kinder: #5bb8d9;
-      --cat-priv-kinder: #e372b2;
+      --stage-infant: #34d399;
+      --stage-infant-soft: rgba(52, 211, 153, 0.14);
+      --stage-kinder: #fb923c;
+      --stage-kinder-soft: rgba(251, 146, 60, 0.14);
+
+      --cat-public-infant: #34d399;
+      --cat-home-infant: #22d3ee;
+      --cat-quasi-infant: #60a5fa;
+      --cat-priv-infant: #a78bfa;
+      --cat-public-kinder: #fb923c;
+      --cat-nonprofit-kinder: #fbbf24;
+      --cat-quasi-kinder: #fb7185;
+      --cat-priv-kinder: #f472b6;
     }
 
     * { box-sizing: border-box; }
@@ -475,8 +485,32 @@
     .cat-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 10px 14px;
       flex: 1;
+      align-items: center;
+    }
+    .cat-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .cat-group.group-infant {
+      border-left: 3px solid var(--stage-infant);
+    }
+    .cat-group.group-kinder {
+      border-left: 3px solid var(--stage-kinder);
+    }
+    .cat-group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 2px;
+      white-space: nowrap;
     }
     .cat-pill {
       display: inline-flex;
@@ -492,6 +526,9 @@
       transition: all 0.14s ease;
       user-select: none;
     }
+    .cat-pill.pill-kinder {
+      border-radius: 6px;
+    }
     .cat-pill:hover {
       border-color: var(--border-strong);
       color: var(--text);
@@ -501,6 +538,17 @@
       height: 9px;
       border-radius: 50%;
       flex-shrink: 0;
+    }
+    .cat-square {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      border: 2px solid var(--cat-color);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .cat-square {
+      background: #1b1b19;
     }
     .cat-pill.active {
       border-color: var(--cat-color);
@@ -618,7 +666,9 @@
       filter: invert(93%) hue-rotate(180deg) saturate(0.7) brightness(90%) contrast(88%);
     }
 
-    /* High-visibility custom map pins */
+    /* High-visibility custom map pins:
+       Infant (0-2): Solid cool-toned rounded pill + 👶
+       Kinder (2-6): White-fill crisp square badge with warm 2.5px border + left warm 🎒 strip */
     .custom-pin-icon, .home-pin-icon {
       background: transparent !important;
       border: none !important;
@@ -630,39 +680,65 @@
       align-items: center;
       transform-origin: bottom center;
       transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.34));
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.36));
     }
     .pin-wrap:hover {
       transform: scale(1.16) translateY(-2px);
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.42));
+      filter: drop-shadow(0 6px 11px rgba(0, 0, 0, 0.44));
       z-index: 999;
     }
     .pin-body {
       position: relative;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
       font-weight: 800;
       font-size: 11px;
       letter-spacing: -0.02em;
       line-height: 1;
-      border: 2.5px solid #ffffff;
       user-select: none;
+      white-space: nowrap;
     }
-    /* Infant (0-2): Rounded pill / teardrop badge */
+    /* Infant (0-2): Solid cool rounded capsule */
     .pin-wrap.stage-infant .pin-body {
-      min-width: 34px;
       height: 26px;
-      padding: 0 6px;
+      padding: 0 8px 0 6px;
+      gap: 3px;
       border-radius: 999px;
+      background: var(--pin-color);
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
     }
-    /* Kinder (2-6): Crisp rounded square badge */
+    .pin-wrap.stage-infant .pin-ico {
+      font-size: 11px;
+      line-height: 1;
+    }
+    /* Kinder (2-6): High-contrast white card with bold warm frame + left color cap */
     .pin-wrap.stage-kinder .pin-body {
-      min-width: 34px;
-      height: 25px;
-      padding: 0 5px;
+      height: 26px;
+      padding: 0;
       border-radius: 6px;
+      background: #ffffff;
+      color: #1f1f1d;
+      border: 2.5px solid var(--pin-color);
+      overflow: visible;
+    }
+    .pin-kinder-cap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 0 4px;
+      background: var(--pin-color);
+      color: #ffffff;
+      font-size: 10.5px;
+      border-radius: 3px 0 0 3px;
+    }
+    .pin-kinder-txt {
+      padding: 0 6px 0 5px;
+      color: var(--pin-color);
+      font-weight: 850;
+      font-size: 11px;
     }
     .pin-wrap.is-fav .pin-body {
       box-shadow: 0 0 0 2.5px #f59e0b;
@@ -676,7 +752,7 @@
       margin-top: -1px;
       position: relative;
     }
-    .pin-tip::before {
+    .pin-wrap.stage-infant .pin-tip::before {
       content: "";
       position: absolute;
       left: -8px;
@@ -686,11 +762,21 @@
       border-top: 10px solid #ffffff;
       z-index: -1;
     }
+    .pin-wrap.stage-kinder .pin-tip::before {
+      content: "";
+      position: absolute;
+      left: -7.5px;
+      top: -8.5px;
+      border-left: 7.5px solid transparent;
+      border-right: 7.5px solid transparent;
+      border-top: 9.5px solid #ffffff;
+      z-index: -1;
+    }
     .pin-badge-2y {
       position: absolute;
-      top: -7px;
-      right: -8px;
-      background: #16a34a;
+      top: -8px;
+      right: -9px;
+      background: #15803d;
       color: #ffffff;
       font-family: var(--font-mono);
       font-size: 9px;
@@ -704,7 +790,7 @@
     .pin-badge-star {
       position: absolute;
       top: -8px;
-      left: -7px;
+      left: -8px;
       background: #f59e0b;
       color: #ffffff;
       font-size: 9px;
@@ -717,6 +803,55 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Visual Map Legend Samples */
+    .legend-samples {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+    .legend-sample-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .legend-pill-infant {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #0f766e;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+    }
+    .legend-pill-kinder {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 5px;
+      background: #ffffff;
+      border: 2px solid #c2410c;
+      font-size: 11px;
+      font-weight: 800;
+      color: #c2410c;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+    }
+    .legend-pill-kinder span:first-child {
+      background: #c2410c;
+      color: #ffffff;
+      padding: 1px 4px;
+      font-size: 10px;
+    }
+    .legend-pill-kinder span:last-child {
+      padding: 1px 5px;
     }
 
     /* Prominent Home Center Marker */
@@ -865,12 +1000,95 @@
       gap: 8px;
     }
 
+    /* Stage-separated Directory Sections */
+    .stage-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .stage-jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+    .stage-jump-pill:hover {
+      text-decoration: none;
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .stage-jump-pill.infant-pill {
+      border-left: 3.5px solid var(--stage-infant);
+    }
+    .stage-jump-pill.kinder-pill {
+      border-left: 3.5px solid var(--stage-kinder);
+    }
+    .stage-group {
+      margin-bottom: 28px;
+      scroll-margin-top: 70px;
+    }
+    .stage-group:last-child {
+      margin-bottom: 0;
+    }
+    .stage-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .stage-banner.banner-infant {
+      background: var(--stage-infant-soft);
+      border-left: 4.5px solid var(--stage-infant);
+    }
+    .stage-banner.banner-kinder {
+      background: var(--stage-kinder-soft);
+      border-left: 4.5px solid var(--stage-kinder);
+    }
+    .stage-banner-title {
+      font-size: 16.5px;
+      font-weight: 750;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .stage-banner-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .stage-banner-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
     /* Institution Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-top: 16px;
     }
     .inst-card {
       background: var(--bg-card);
@@ -882,6 +1100,12 @@
       gap: 8px;
       transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
       position: relative;
+    }
+    .inst-card.card-infant {
+      border-top: 3px solid var(--stage-infant);
+    }
+    .inst-card.card-kinder {
+      border-top: 3px solid var(--stage-kinder);
     }
     .inst-card:hover {
       border-color: var(--border-strong);
@@ -916,8 +1140,19 @@
     .badge-cat {
       color: #fff;
     }
-    html[data-theme="dark"] .badge-cat {
-      color: #141413;
+    .badge-cat.badge-infant {
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+    .badge-cat.badge-kinder {
+      background: var(--bg-card) !important;
+      color: var(--badge-color) !important;
+      border: 1.5px solid var(--badge-color);
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    html[data-theme="dark"] .badge-cat.badge-infant {
+      color: #111312;
     }
     .badge-2yr {
       background: var(--accent-soft);
@@ -1770,19 +2005,30 @@
           <p style="margin:6px 0 0; font-size:13px;">下方 33 家園所篩選清單、Google Maps 導航連結、0–6 歲路徑探索器與口袋名單皆可正常離線使用。</p>
         </div>
         <div class="map-legend">
-          <span>💡 <strong>圓角膠囊</strong>＝0–2 歲托嬰 · <strong>方形徽章</strong>＝2–6 歲幼兒園 · <strong>2Y</strong>＝設 2 歲專班 · <strong>★</strong>＝已收藏 · 懸停可快看名稱與距離</span>
+          <div class="legend-samples">
+            <span class="legend-sample-item">
+              <span class="legend-pill-infant">👶 公托</span>
+              <strong>0–2 歲托嬰</strong>（實心冷色圓標）
+            </span>
+            <span class="legend-sample-item">
+              <span class="legend-pill-kinder"><span>🎒</span><span>公幼</span></span>
+              <strong>2–6 歲幼兒園</strong>（白底暖框方牌）
+            </span>
+            <span class="legend-sample-item"><strong>2Y</strong>＝2 歲專班 · <strong>★</strong>＝口袋名單</span>
+          </div>
           <span>共構微偏移：興岩大樓、興隆國小、興華國小</span>
         </div>
       </div>
     </section>
 
-    <!-- INSTITUTION CARDS LIST -->
+    <!-- INSTITUTION CARDS LIST (SEPARATED BY STAGE) -->
     <section class="section" id="sec-list">
       <div class="section-head">
-        <h2><span class="section-kicker">DIRECTORY</span> 園所詳細清單</h2>
+        <h2><span class="section-kicker">DIRECTORY</span> 園所詳細清單（依學齡段分區）</h2>
         <span style="font-size:12.5px; color:var(--text-muted);">點「地圖定位」自動對焦地圖 · 點「★」加入口袋名單</span>
       </div>
-      <div class="cards-grid" id="cardsGrid"></div>
+      <div class="stage-jump-bar" id="stageJumpBar"></div>
+      <div id="cardsSections"></div>
     </section>
 
     <!-- MODULE B: INTERACTIVE ROADMAP -->
@@ -2141,13 +2387,13 @@
 
       const CATEGORIES = [
         { id: "public-infant", label: "大公托", short: "公托", stage: "infant", colorVar: "--cat-public-infant", hex: "#0f766e" },
-        { id: "home-infant", label: "小家園", short: "家園", stage: "infant", colorVar: "--cat-home-infant", hex: "#059669" },
-        { id: "quasi-infant", label: "準公托", short: "準托", stage: "infant", colorVar: "--cat-quasi-infant", hex: "#1d4ed8" },
-        { id: "priv-infant", label: "私托", short: "私托", stage: "infant", colorVar: "--cat-priv-infant", hex: "#7c3aed" },
+        { id: "home-infant", label: "小家園", short: "家園", stage: "infant", colorVar: "--cat-home-infant", hex: "#0891b2" },
+        { id: "quasi-infant", label: "準公托", short: "準托", stage: "infant", colorVar: "--cat-quasi-infant", hex: "#2563eb" },
+        { id: "priv-infant", label: "私托", short: "私托", stage: "infant", colorVar: "--cat-priv-infant", hex: "#6d28d9" },
         { id: "public-kinder", label: "公幼", short: "公幼", stage: "kinder", colorVar: "--cat-public-kinder", hex: "#c2410c" },
         { id: "nonprofit-kinder", label: "非營利", short: "非營", stage: "kinder", colorVar: "--cat-nonprofit-kinder", hex: "#b45309" },
-        { id: "quasi-kinder", label: "準公幼", short: "準幼", stage: "kinder", colorVar: "--cat-quasi-kinder", hex: "#0369a1" },
-        { id: "priv-kinder", label: "一般私幼", short: "私幼", stage: "kinder", colorVar: "--cat-priv-kinder", hex: "#be185d" }
+        { id: "quasi-kinder", label: "準公幼", short: "準幼", stage: "kinder", colorVar: "--cat-quasi-kinder", hex: "#e11d48" },
+        { id: "priv-kinder", label: "一般私幼", short: "私幼", stage: "kinder", colorVar: "--cat-priv-kinder", hex: "#9d174d" }
       ];
       const CAT_MAP = Object.fromEntries(CATEGORIES.map((c, idx) => [c.id, { ...c, order: idx }]));
 
@@ -2389,21 +2635,26 @@
       function createPinIcon(inst, cat, isFav) {
         const badge2y = inst.has2yr ? `<span class="pin-badge-2y">2Y</span>` : "";
         const badgeStar = isFav ? `<span class="pin-badge-star">★</span>` : "";
+        const innerHtml = inst.stage === "infant"
+          ? `<div class="pin-body">
+               <span class="pin-ico">👶</span><span>${cat.short}</span>
+               ${badgeStar}${badge2y}
+             </div>`
+          : `<div class="pin-body">
+               <span class="pin-kinder-cap">🎒</span><span class="pin-kinder-txt">${cat.short}</span>
+               ${badgeStar}${badge2y}
+             </div>`;
         const html = `
           <div class="pin-wrap stage-${inst.stage} ${isFav ? "is-fav" : ""}" style="--pin-color:${cat.hex};">
-            <div class="pin-body" style="background:${cat.hex};">
-              ${cat.short}
-              ${badgeStar}
-              ${badge2y}
-            </div>
+            ${innerHtml}
             <div class="pin-tip"></div>
           </div>
         `;
         return L.divIcon({
           html,
           className: "custom-pin-icon",
-          iconSize: [38, 34],
-          iconAnchor: [19, 33],
+          iconSize: [56, 34],
+          iconAnchor: [28, 33],
           popupAnchor: [0, -32],
           tooltipAnchor: [0, -30]
         });
@@ -2438,9 +2689,12 @@
         const colocBtn = colocPartner
           ? `<button class="btn btn-sm" type="button" onclick="window.__focusInst('${colocPartner.id}')">🏢 看同棟：${escapeHtml(colocPartner.name.replace(/^臺北市(私立)?/, ""))}</button>`
           : "";
+        const badgeHtml = inst.stage === "infant"
+          ? `<span class="badge badge-cat badge-infant" style="background:${cat.hex};">👶 ${cat.label}（0–2歲）</span>`
+          : `<span class="badge badge-cat badge-kinder" style="--badge-color:${cat.hex};">🎒 ${cat.label}（2–6歲）</span>`;
         return `
           <div>
-            <span class="badge badge-cat" style="background:${cat.hex};">${cat.label}</span>
+            ${badgeHtml}
             ${inst.has2yr ? `<span class="badge badge-2yr">設 2 歲專班</span>` : ""}
             <div class="popup-title">${escapeHtml(inst.name)}</div>
             <div class="popup-meta">📏 直線 ${inst.distM}m（步行約 ${inst.walkMin} 分） · 👥 ${capText}</div>
@@ -2589,20 +2843,30 @@
        * ========================================================= */
       function renderCategoryPills() {
         const container = document.getElementById("catPills");
-        container.innerHTML = CATEGORIES.map((c) => {
-          const count = INSTITUTIONS.filter((i) => i.cat === c.id).length;
-          const inStage = filterState.stage === "all" || filterState.stage === c.stage;
-          const isActive = filterState.cats.has(c.id);
-          return `
-            <button type="button"
-              class="cat-pill ${isActive ? "active" : ""} ${!inStage ? "dimmed" : ""}"
-              style="--cat-color: var(${c.colorVar});"
-              data-cat="${c.id}">
-              <span class="cat-dot" style="background: var(${c.colorVar});"></span>
-              <span>${c.label}</span>
-              <span class="cat-count">${count}</span>
-            </button>
-          `;
+        const groups = [
+          { stage: "infant", title: "👶 0–2 歲托嬰", cls: "group-infant" },
+          { stage: "kinder", title: "🎒 2–6 歲幼兒園", cls: "group-kinder" }
+        ];
+        container.innerHTML = groups.map((g) => {
+          const pillsHtml = CATEGORIES.filter((c) => c.stage === g.stage).map((c) => {
+            const count = INSTITUTIONS.filter((i) => i.cat === c.id).length;
+            const inStage = filterState.stage === "all" || filterState.stage === c.stage;
+            const isActive = filterState.cats.has(c.id);
+            const marker = c.stage === "infant"
+              ? `<span class="cat-dot" style="background: var(${c.colorVar});"></span>`
+              : `<span class="cat-square" style="--cat-color: var(${c.colorVar});"></span>`;
+            return `
+              <button type="button"
+                class="cat-pill ${c.stage === "kinder" ? "pill-kinder" : ""} ${isActive ? "active" : ""} ${!inStage ? "dimmed" : ""}"
+                style="--cat-color: var(${c.colorVar});"
+                data-cat="${c.id}">
+                ${marker}
+                <span>${c.label}</span>
+                <span class="cat-count">${count}</span>
+              </button>
+            `;
+          }).join("");
+          return `<div class="cat-group ${g.cls}"><span class="cat-group-title">${g.title}</span>${pillsHtml}</div>`;
         }).join("");
 
         container.querySelectorAll(".cat-pill").forEach((btn) => {
@@ -2623,56 +2887,114 @@
         });
       }
 
+      function renderInstCardHtml(inst) {
+        const cat = CAT_MAP[inst.cat];
+        const isFav = appState.favs.includes(inst.id);
+        const note = (appState.notes[inst.id] || "").trim();
+        const capLabel = inst.capacity ? `核定 ${inst.capacity} 人` : "人數未登載";
+        const colocHtml = inst.colocatedWith
+          ? `<button type="button" class="badge badge-coloc" onclick="window.__focusInst('${inst.colocatedWith}')">🏢 ${escapeHtml(inst.colocLabel)}</button>`
+          : "";
+        const catBadgeHtml = inst.stage === "infant"
+          ? `<span class="badge badge-cat badge-infant" style="background: var(${cat.colorVar});">👶 ${cat.label}</span>`
+          : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});">🎒 ${cat.label}</span>`;
+        return `
+          <article class="inst-card card-${inst.stage}" data-id="${inst.id}">
+            <div class="inst-card-top">
+              <div>
+                <div class="inst-badges">
+                  ${catBadgeHtml}
+                  ${inst.has2yr ? `<span class="badge badge-2yr">✨ 確認設 2 歲專班</span>` : ""}
+                  ${inst.core ? `<span class="badge badge-core">核心圈</span>` : ""}
+                  ${colocHtml}
+                </div>
+                <h3 class="inst-name">${escapeHtml(inst.name)}</h3>
+              </div>
+              <button type="button" class="fav-btn ${isFav ? "active" : ""}" aria-label="加入或移除口袋名單" onclick="window.__toggleFav('${inst.id}')">${isFav ? "★" : "☆"}</button>
+            </div>
+            <div class="inst-metrics">
+              <span>📏 ${inst.distM}m（步行約 ${inst.walkMin} 分）</span>
+              <span>👥 ${capLabel}</span>
+            </div>
+            <div class="inst-info">
+              <div>📍 ${escapeHtml(inst.address)}</div>
+              <div>🕒 ${escapeHtml(inst.hours)}</div>
+            </div>
+            <div class="inst-feat">${escapeHtml(inst.features)}</div>
+            ${note ? `<div class="inst-note-preview">📝 參觀備忘：${escapeHtml(note)}</div>` : ""}
+            <div class="inst-actions">
+              <button type="button" class="btn btn-soft btn-sm" onclick="window.__focusInst('${inst.id}')">🎯 地圖定位</button>
+              <a class="btn btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">🧭 Google 導航</a>
+            </div>
+          </article>
+        `;
+      }
+
       function renderCards(list) {
-        const grid = document.getElementById("cardsGrid");
+        const sectionsEl = document.getElementById("cardsSections");
+        const jumpBar = document.getElementById("stageJumpBar");
         document.getElementById("matchCount").textContent = list.length;
         document.getElementById("tocCount").textContent = list.length;
 
+        const infants = list.filter((i) => i.stage === "infant");
+        const kinders = list.filter((i) => i.stage === "kinder");
+
+        const jumpPills = [];
+        if (infants.length > 0) {
+          jumpPills.push(`<a class="stage-jump-pill infant-pill" href="#group-infant">👶 0–2 歲托嬰中心 <span class="stage-banner-count">${infants.length} 家</span></a>`);
+        }
+        if (kinders.length > 0) {
+          jumpPills.push(`<a class="stage-jump-pill kinder-pill" href="#group-kinder">🎒 2–6 歲幼兒園 <span class="stage-banner-count">${kinders.length} 家</span></a>`);
+        }
+        jumpBar.innerHTML = jumpPills.join("");
+        jumpBar.style.display = jumpPills.length > 1 ? "flex" : "none";
+
         if (list.length === 0) {
-          grid.innerHTML = `<div class="empty-state">目前篩選條件下沒有符合的機構，試著放寬條件或點選「重設篩選」。</div>`;
+          sectionsEl.innerHTML = `<div class="empty-state">目前篩選條件下沒有符合的機構，試著放寬條件或點選「重設篩選」。</div>`;
           return;
         }
 
-        grid.innerHTML = list.map((inst) => {
-          const cat = CAT_MAP[inst.cat];
-          const isFav = appState.favs.includes(inst.id);
-          const note = (appState.notes[inst.id] || "").trim();
-          const capLabel = inst.capacity ? `核定 ${inst.capacity} 人` : "人數未登載";
-          const colocHtml = inst.colocatedWith
-            ? `<button type="button" class="badge badge-coloc" onclick="window.__focusInst('${inst.colocatedWith}')">🏢 ${escapeHtml(inst.colocLabel)}</button>`
-            : "";
-          return `
-            <article class="inst-card" data-id="${inst.id}">
-              <div class="inst-card-top">
+        const blocks = [];
+        if (infants.length > 0) {
+          blocks.push(`
+            <div class="stage-group" id="group-infant">
+              <div class="stage-banner banner-infant">
                 <div>
-                  <div class="inst-badges">
-                    <span class="badge badge-cat" style="background: var(${cat.colorVar});">${cat.label}</span>
-                    ${inst.has2yr ? `<span class="badge badge-2yr">👶 確認設 2 歲專班</span>` : ""}
-                    ${inst.core ? `<span class="badge badge-core">核心圈</span>` : ""}
-                    ${colocHtml}
-                  </div>
-                  <h3 class="inst-name">${escapeHtml(inst.name)}</h3>
+                  <h3 class="stage-banner-title">👶 0–2 歲托嬰中心 <span class="stage-banner-count">${infants.length} 家</span></h3>
+                  <div class="stage-banner-sub">大公托・小家園・準公托・一般私托｜報戶口即享公托登記資格，熱門準公托建議提早 6–12 個月預約</div>
                 </div>
-                <button type="button" class="fav-btn ${isFav ? "active" : ""}" aria-label="加入或移除口袋名單" onclick="window.__toggleFav('${inst.id}')">${isFav ? "★" : "☆"}</button>
+                <button type="button" class="btn btn-sm" onclick="window.__focusStageMap('infant')">🗺️ 地圖只看托嬰</button>
               </div>
-              <div class="inst-metrics">
-                <span>📏 ${inst.distM}m（步行約 ${inst.walkMin} 分）</span>
-                <span>👥 ${capLabel}</span>
+              <div class="cards-grid">${infants.map(renderInstCardHtml).join("")}</div>
+            </div>
+          `);
+        }
+        if (kinders.length > 0) {
+          blocks.push(`
+            <div class="stage-group" id="group-kinder">
+              <div class="stage-banner banner-kinder">
+                <div>
+                  <h3 class="stage-banner-title">🎒 2–6 歲幼兒園 <span class="stage-banner-count">${kinders.length} 家</span></h3>
+                  <div class="stage-banner-sub">公幼・非營利・準公幼・一般私幼｜每年 5 月「招生 e 點通」可同時報 1 家公幼 ＋ 1 家非營利</div>
+                </div>
+                <button type="button" class="btn btn-sm" onclick="window.__focusStageMap('kinder')">🗺️ 地圖只看幼兒園</button>
               </div>
-              <div class="inst-info">
-                <div>📍 ${escapeHtml(inst.address)}</div>
-                <div>🕒 ${escapeHtml(inst.hours)}</div>
-              </div>
-              <div class="inst-feat">${escapeHtml(inst.features)}</div>
-              ${note ? `<div class="inst-note-preview">📝 參觀備忘：${escapeHtml(note)}</div>` : ""}
-              <div class="inst-actions">
-                <button type="button" class="btn btn-soft btn-sm" onclick="window.__focusInst('${inst.id}')">🎯 地圖定位</button>
-                <a class="btn btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">🧭 Google 導航</a>
-              </div>
-            </article>
-          `;
-        }).join("");
+              <div class="cards-grid">${kinders.map(renderInstCardHtml).join("")}</div>
+            </div>
+          `);
+        }
+        sectionsEl.innerHTML = blocks.join("");
       }
+
+      window.__focusStageMap = function (stage) {
+        filterState.stage = stage;
+        [...filterState.cats].forEach((c) => {
+          if (CAT_MAP[c].stage !== stage) filterState.cats.delete(c);
+        });
+        updateStageButtons();
+        renderAllDirectory();
+        document.getElementById("sec-map").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
 
       function renderFavList() {
         const count = appState.favs.length;
@@ -2686,28 +3008,44 @@
           return;
         }
 
-        container.innerHTML = appState.favs.map((id) => {
-          const inst = INST_MAP[id];
-          if (!inst) return "";
+        const favObjs = appState.favs.map((id) => INST_MAP[id]).filter(Boolean);
+        const favInfants = favObjs.filter((i) => i.stage === "infant");
+        const favKinders = favObjs.filter((i) => i.stage === "kinder");
+
+        const renderFavCard = (inst) => {
           const cat = CAT_MAP[inst.cat];
-          const note = appState.notes[id] || "";
+          const note = appState.notes[inst.id] || "";
+          const badgeHtml = inst.stage === "infant"
+            ? `<span class="badge badge-cat badge-infant" style="background: var(${cat.colorVar});">👶 ${cat.label}</span>`
+            : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});">🎒 ${cat.label}</span>`;
           return `
             <div class="fav-item">
               <div class="fav-item-head">
                 <div>
-                  <span class="badge badge-cat" style="background: var(${cat.colorVar});">${cat.label}</span>
+                  ${badgeHtml}
                   <strong style="margin-left:6px; font-size:14px;">${escapeHtml(inst.name)}</strong>
                   <span style="font-size:12px; color:var(--text-muted); margin-left:6px; font-family:var(--font-mono);">${inst.distM}m</span>
                 </div>
                 <div style="display:flex; gap:5px;">
-                  <button type="button" class="btn btn-sm" onclick="window.__focusInst('${id}')">定位</button>
-                  <button type="button" class="btn btn-sm" onclick="window.__toggleFav('${id}')">移除</button>
+                  <button type="button" class="btn btn-sm" onclick="window.__focusInst('${inst.id}')">定位</button>
+                  <button type="button" class="btn btn-sm" onclick="window.__toggleFav('${inst.id}')">移除</button>
                 </div>
               </div>
-              <textarea class="fav-note-input" data-note-id="${id}" placeholder="記錄預約日期、月費明細、延托規定、排隊順位或老師互動感受…">${escapeHtml(note)}</textarea>
+              <textarea class="fav-note-input" data-note-id="${inst.id}" placeholder="記錄預約日期、月費明細、延托規定、排隊順位或老師互動感受…">${escapeHtml(note)}</textarea>
             </div>
           `;
-        }).join("");
+        };
+
+        const parts = [];
+        if (favInfants.length > 0) {
+          parts.push(`<div class="cl-phase-title" style="color:var(--stage-infant); margin-top:2px;">👶 0–2 歲托嬰中心（${favInfants.length} 家）</div>`);
+          parts.push(favInfants.map(renderFavCard).join(""));
+        }
+        if (favKinders.length > 0) {
+          parts.push(`<div class="cl-phase-title" style="color:var(--stage-kinder); margin-top:${favInfants.length ? "8px" : "2px"};">🎒 2–6 歲幼兒園（${favKinders.length} 家）</div>`);
+          parts.push(favKinders.map(renderFavCard).join(""));
+        }
+        container.innerHTML = parts.join("");
 
         container.querySelectorAll(".fav-note-input").forEach((ta) => {
           ta.addEventListener("input", () => {
@@ -3334,22 +3672,28 @@
           showToast("口袋名單目前為空，請先點選 ☆ 收藏機構。");
           return;
         }
+        const favObjs = appState.favs.map((id) => INST_MAP[id]).filter(Boolean);
+        const favInfants = favObjs.filter((i) => i.stage === "infant");
+        const favKinders = favObjs.filter((i) => i.stage === "kinder");
         const lines = [
           "【文山區興隆路二段 0–6 歲托育口袋名單】",
-          `中心點：${HOME.label}`,
-          ""
+          `中心點：${HOME.label}`
         ];
-        appState.favs.forEach((id, idx) => {
-          const inst = INST_MAP[id];
-          if (!inst) return;
-          const cat = CAT_MAP[inst.cat].label;
-          const note = (appState.notes[id] || "").trim();
-          lines.push(`${idx + 1}. [${cat}] ${inst.name}（直線 ${inst.distM}m）`);
-          lines.push(`   地址：${inst.address}`);
-          if (note) lines.push(`   備忘：${note}`);
-          lines.push(`   地圖：${mapsUrl(inst)}`);
-        });
-        copyText(lines.join("\n"), "已複製純文字口袋名單，可直接貼進 LINE！");
+        const appendGroup = (title, arr) => {
+          if (arr.length === 0) return;
+          lines.push("", title);
+          arr.forEach((inst, idx) => {
+            const cat = CAT_MAP[inst.cat].label;
+            const note = (appState.notes[inst.id] || "").trim();
+            lines.push(`${idx + 1}. [${cat}] ${inst.name}（直線 ${inst.distM}m）`);
+            lines.push(`   地址：${inst.address}`);
+            if (note) lines.push(`   備忘：${note}`);
+            lines.push(`   地圖：${mapsUrl(inst)}`);
+          });
+        };
+        appendGroup("── 👶 0–2 歲托嬰中心 ──", favInfants);
+        appendGroup("── 🎒 2–6 歲幼兒園 ──", favKinders);
+        copyText(lines.join("\n"), "已複製分齡口袋名單，可直接貼進 LINE！");
       });
 
       document.getElementById("btnShareLink").addEventListener("click", () => {
