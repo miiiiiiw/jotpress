@@ -971,14 +971,250 @@
       border-radius: var(--radius); padding: 16px;
     }
     .card-box h3 { font-size: 14.5px; font-weight: 700; margin: 0 0 10px; }
-    .preset-strip { display: flex; flex-wrap: wrap; gap: 7px; }
-    .preset-btn {
-      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--bg-subtle); color: var(--text-secondary); font-size: 12.5px;
-      font-weight: 550; cursor: pointer;
+    .preset-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
     }
+    .preset-strip::-webkit-scrollbar { display: none; }
+    .preset-btn {
+      flex-shrink: 0;
+      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--text-secondary); font-size: 12px;
+      font-weight: 550; cursor: pointer; white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .preset-btn:hover { border-color: var(--border-strong); color: var(--text); }
     .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 650; }
     html[data-theme="dark"] .preset-btn.active { color: #12211c; }
+
+    /* Compact 1-line Family Profile Collapsible Bar */
+    details.profile-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    details.profile-bar:hover,
+    details.profile-bar[open] {
+      border-color: var(--border-strong);
+    }
+    summary.profile-bar-head {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+    summary.profile-bar-head::-webkit-details-marker { display: none; }
+    .profile-summary-main {
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .profile-pill strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+    .profile-dot {
+      color: var(--border-strong);
+      user-select: none;
+    }
+    details.profile-bar:not([open]) .pb-close { display: none; }
+    details.profile-bar[open] .pb-open { display: none; }
+    details.profile-bar[open] .fee-chev { transform: rotate(180deg); }
+    .profile-bar-body {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .seg-choice {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .seg-opt {
+      flex: 1;
+      min-width: 72px;
+      min-height: 36px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 550;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .seg-opt:hover { border-color: var(--border-strong); color: var(--text); }
+    .seg-opt.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 4-Stop Interactive Route Pipeline */
+    .route-workbench {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .route-wb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .route-wb-title {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+    .route-wb-tip {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .route-pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rstep-node {
+      position: relative;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .rstep-node:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+    .rstep-node.editing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+    .rstep-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .rstep-node.editing .rstep-top { color: var(--accent); font-weight: 650; }
+    .rstep-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rstep-node.editing .rstep-val { color: var(--accent); }
+    .rstep-chev {
+      font-size: 10px;
+      transition: transform 0.16s ease;
+    }
+    .rstep-node.editing .rstep-chev { transform: rotate(180deg); }
+
+    .route-drawer {
+      display: none;
+      border-top: 1px dashed var(--border);
+      padding-top: 11px;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .route-drawer.open { display: flex; }
+    .route-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .route-drawer-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .route-drawer-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .route-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 7px;
+    }
+    .ropt-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .ropt-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+    .ropt-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .ropt-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ropt-btn.active .ropt-title { color: var(--accent); }
+    .ropt-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -1423,7 +1659,9 @@
 
     @media (max-width: 720px) {
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-2, .portal-grid { grid-template-columns: 1fr; }
+      .grid-2, .portal-grid, .profile-bar-body { grid-template-columns: 1fr; }
+      .route-pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .route-options { grid-template-columns: 1fr; }
       .bar-row { grid-template-columns: 112px 1fr 70px; font-size: 11.5px; }
     }
 
@@ -1702,20 +1940,12 @@
               <p class="section-sub">調整出生年月自動判讀 9 月 1 日學齡切點，自由組合 4 步驟即時對比 6 年總花費與照護風險。</p>
             </div>
 
-            <div class="card-box">
-              <h3>快速路線預設</h3>
-              <div class="preset-strip" id="presetStrip">
-                <button class="preset-btn active" type="button" data-preset="public">🌿 高 CP 公共流</button>
-                <button class="preset-btn" type="button" data-preset="steady">🛡️ 穩健保底流</button>
-                <button class="preset-btn" type="button" data-preset="dual">💼 雙薪無寒暑假</button>
-                <button class="preset-btn" type="button" data-preset="hybrid">🔄 私托銜接公幼</button>
-                <button class="preset-btn" type="button" data-preset="bilingual">✨ 全私立雙語流</button>
-              </div>
-            </div>
-
-            <div class="card-box">
-              <h3>家庭參數與 4 步驟組合</h3>
-              <div class="grid-4" style="margin-bottom:12px;">
+            <details class="profile-bar" id="profileBar">
+              <summary class="profile-bar-head">
+                <div class="profile-summary-main" id="profileSummary"></div>
+                <span class="fee-cue-btn"><span class="pb-open">調整條件</span><span class="pb-close">完成</span><span class="fee-chev" aria-hidden="true">▾</span></span>
+              </summary>
+              <div class="profile-bar-body">
                 <div class="field field-ym">
                   <label for="birthYear">預估出生年月</label>
                   <div class="ym-picker">
@@ -1733,58 +1963,37 @@
                   <span class="hint" id="enrollAgeHint">—</span>
                 </div>
                 <div class="field">
-                  <label for="birthOrder">胎次</label>
-                  <select class="select-box" id="birthOrder">
-                    <option value="1">第 1 胎</option>
-                    <option value="2">第 2 胎</option>
-                    <option value="3">第 3 胎以上</option>
-                  </select>
+                  <label>胎次（影響公托與幼兒園減免）</label>
+                  <div class="seg-choice" id="birthOrderSeg" role="radiogroup" aria-label="胎次">
+                    <button class="seg-opt" type="button" data-order="1">第 1 胎</button>
+                    <button class="seg-opt" type="button" data-order="2">第 2 胎</button>
+                    <button class="seg-opt" type="button" data-order="3">第 3 胎+</button>
+                  </div>
                 </div>
                 <div class="field">
-                  <label for="taxBracket">家戶綜所稅率</label>
-                  <select class="select-box" id="taxBracket">
-                    <option value="under20">未達 20%（享北市補助）</option>
-                    <option value="over20">20% 以上</option>
-                  </select>
+                  <label>家戶綜所稅率（影響北市私幼補助）</label>
+                  <div class="seg-choice" id="taxBracketSeg" role="radiogroup" aria-label="家戶綜所稅率">
+                    <button class="seg-opt" type="button" data-tax="under20">未達 20%（享北市補助）</button>
+                    <button class="seg-opt" type="button" data-tax="over20">20% 以上</button>
+                  </div>
                 </div>
               </div>
+            </details>
 
-              <div class="grid-4">
-                <div class="field">
-                  <label for="step1Infant">Step 1 · 0–2 歲托嬰</label>
-                  <select class="select-box" id="step1Infant">
-                    <option value="public-infant">大公托（文山／興華）</option>
-                    <option value="home-infant">小家園（興隆／萬芳）</option>
-                    <option value="quasi-infant">準公托（愛兒福／育德）</option>
-                    <option value="priv-infant">一般私托（嘉樂等）</option>
-                    <option value="home-care">自顧／準公保母</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="step2Timing">Step 2 · 銜接時機</label>
-                  <select class="select-box" id="step2Timing">
-                    <option value="age2">滿 2 歲轉幼幼班</option>
-                    <option value="age3">續留至近 3 歲進小班</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="step3Kinder">Step 3 · 初期幼兒園</label>
-                  <select class="select-box" id="step3Kinder">
-                    <option value="public-kinder">公立幼兒園</option>
-                    <option value="nonprofit-kinder">非營利（無寒暑假）</option>
-                    <option value="quasi-kinder">準公幼（無寒暑假）</option>
-                    <option value="priv-kinder">一般私立幼兒園</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="step4Switch">Step 4 · 中途轉銜</label>
-                  <select class="select-box" id="step4Switch">
-                    <option value="stay">維持原體系至畢業</option>
-                    <option value="to-public">中小班轉抽公幼／非營利</option>
-                    <option value="to-bilingual">大班轉雙語私幼</option>
-                  </select>
-                </div>
+            <div class="route-workbench">
+              <div class="route-wb-head">
+                <span class="route-wb-title">快速路線預設</span>
+                <span class="route-wb-tip">點下方任一站微調</span>
               </div>
+              <div class="preset-strip" id="presetStrip">
+                <button class="preset-btn active" type="button" data-preset="public">🌿 高 CP 公共流</button>
+                <button class="preset-btn" type="button" data-preset="steady">🛡️ 穩健保底流</button>
+                <button class="preset-btn" type="button" data-preset="dual">💼 雙薪無寒暑假</button>
+                <button class="preset-btn" type="button" data-preset="hybrid">🔄 私托銜接公幼</button>
+                <button class="preset-btn" type="button" data-preset="bilingual">✨ 全私立雙語流</button>
+              </div>
+              <div class="route-pipeline" id="routePipeline" role="group" aria-label="0至6歲四站路線步驟"></div>
+              <div class="route-drawer" id="routeDrawer"></div>
             </div>
 
             <div class="grid-4" id="roadmapKpis"></div>
@@ -3044,10 +3253,138 @@
         return { b, e, afterCutoff, enrollAge: Math.max(2, em - bm), a2, sm, md, bg, el, kStartY, infM, totKM, infCostM, kc1, kc2, km2, totInf, totK, total: totInf + totK };
       }
 
+      const ROADMAP_STEPS = [
+        {
+          key: "step1",
+          num: "01",
+          label: "0–2 歲托嬰",
+          prompt: "選擇 0–2 歲主要照顧體系（含 2026/07 北市加碼試算）",
+          options: [
+            { value: "public-infant", label: "大公托", sub: "文山／興華 · 第 1 胎淨 $1,500" },
+            { value: "home-infant", label: "小家園", sub: "興隆／萬芳 · 12 人類家庭 · $1,500" },
+            { value: "quasi-infant", label: "準公托", sub: "愛兒福／育德 · 第 1 胎 $1,500–2,500" },
+            { value: "priv-infant", label: "一般私托", sub: "嘉樂等 · 領中央津貼 $5,000 起" },
+            { value: "home-care", label: "自顧／保母", sub: "自行照顧或準公共保母" }
+          ]
+        },
+        {
+          key: "step2",
+          num: "02",
+          label: "銜接時機",
+          prompt: "決定何時從托嬰銜接進入幼兒園（系統自動檢核 9/1 切點）",
+          options: [
+            { value: "age2", label: "滿 2 歲轉幼幼班", sub: "提早卡位 2 歲專班，避免 3 歲斷層" },
+            { value: "age3", label: "近 3 歲直進小班", sub: "續留托嬰至近 3 歲，抽名額較多的小班" }
+          ]
+        },
+        {
+          key: "step3",
+          num: "03",
+          label: "初期幼兒園",
+          prompt: "選擇入園初期體系（公幼／非營利／準公幼皆為帳單直扣）",
+          options: [
+            { value: "public-kinder", label: "公立幼兒園", sub: "月繳上限 $1,000 · 16:00 放學有寒暑假" },
+            { value: "nonprofit-kinder", label: "非營利幼兒園", sub: "上限 $2,000 · 無寒暑假，雙薪首選" },
+            { value: "quasi-kinder", label: "準公共幼兒園", sub: "上限 $3,000 · 無寒暑假，直接向園方卡位" },
+            { value: "priv-kinder", label: "一般私立幼兒園", sub: "和楓園／何嘉仁／靜心 · 疊加北市補助" }
+          ]
+        },
+        {
+          key: "step4",
+          num: "04",
+          label: "中途轉銜",
+          prompt: "模擬中小班轉抽公共園或大班衝刺雙語的總花費變化",
+          options: [
+            { value: "stay", label: "維持原體系", sub: "一路讀到大班畢業，免重新適應" },
+            { value: "to-public", label: "中小班轉公幼／非營", sub: "3–5 歲名額充裕，中籤率高且更省" },
+            { value: "to-bilingual", label: "大班轉雙語私幼", sub: "大班最後一年衝刺雙語幼小銜接" }
+          ]
+        }
+      ];
+      let activeRouteStep = null;
+
+      function renderRoutePipeline() {
+        const rm = appState.roadmap;
+        const pipe = document.getElementById("routePipeline");
+        pipe.innerHTML = ROADMAP_STEPS.map((st) => {
+          const curOpt = st.options.find((o) => o.value === rm[st.key]) || st.options[0];
+          const isEd = activeRouteStep === st.key;
+          return `
+            <button type="button" class="rstep-node ${isEd ? "editing" : ""}" data-rstep="${st.key}" aria-expanded="${isEd}">
+              <span class="rstep-top"><span>${st.num} · ${st.label}</span><span class="rstep-chev">▾</span></span>
+              <span class="rstep-val">${escapeHtml(curOpt.label)}</span>
+            </button>
+          `;
+        }).join("");
+        pipe.querySelectorAll(".rstep-node").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const k = btn.dataset.rstep;
+            activeRouteStep = activeRouteStep === k ? null : k;
+            renderRoutePipeline();
+          });
+        });
+
+        const drawer = document.getElementById("routeDrawer");
+        if (!activeRouteStep) {
+          drawer.classList.remove("open");
+          drawer.innerHTML = "";
+          return;
+        }
+        const idx = ROADMAP_STEPS.findIndex((s) => s.key === activeRouteStep);
+        const st = ROADMAP_STEPS[idx];
+        const nextSt = ROADMAP_STEPS[idx + 1];
+        drawer.classList.add("open");
+        drawer.innerHTML = `
+          <div class="route-drawer-head">
+            <div>
+              <div class="route-drawer-title">${st.num} · ${st.label}</div>
+              <div class="route-drawer-sub">${st.prompt}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              ${nextSt
+                ? `<button class="btn btn-soft btn-sm" type="button" id="btnNextRouteStep">下一站：${nextSt.label} →</button>`
+                : `<button class="btn btn-soft btn-sm" type="button" id="btnDoneRouteStep">完成 ✓</button>`}
+            </div>
+          </div>
+          <div class="route-options">
+            ${st.options.map((o) => `
+              <button type="button" class="ropt-btn ${rm[st.key] === o.value ? "active" : ""}" data-val="${o.value}">
+                <span class="ropt-title">${escapeHtml(o.label)}</span>
+                <span class="ropt-sub">${escapeHtml(o.sub)}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+        drawer.querySelectorAll(".ropt-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            appState.roadmap[st.key] = b.dataset.val;
+            saveState();
+            syncRoadmapInputs();
+            renderRoadmap();
+          });
+        });
+        const nextBtn = document.getElementById("btnNextRouteStep");
+        if (nextBtn) nextBtn.addEventListener("click", () => { activeRouteStep = nextSt.key; renderRoutePipeline(); });
+        const doneBtn = document.getElementById("btnDoneRouteStep");
+        if (doneBtn) doneBtn.addEventListener("click", () => { activeRouteStep = null; renderRoutePipeline(); });
+      }
+
       function renderRoadmap() {
         const rm = appState.roadmap, m = computeModel(rm);
         document.getElementById("cutoffHint").textContent = m.afterCutoff ? `9/1 後晚一屆（${m.sm - 1911} 學年小班）` : `9/1 前應屆（${m.sm - 1911} 學年小班）`;
         document.getElementById("enrollAgeHint").textContent = `約 ${m.enrollAge} 個月大送托`;
+        const orderTxt = rm.birthOrder === "3" ? "第 3 胎+" : `第 ${rm.birthOrder} 胎`;
+        const taxTxt = rm.taxBracket === "under20" ? "稅率 <20%" : "稅率 ≥20%";
+        document.getElementById("profileSummary").innerHTML = `
+          <span class="profile-pill">👶 <strong>${m.b.y}/${String(m.b.m).padStart(2, "0")}</strong> 出生（${m.afterCutoff ? "晚一屆" : "應屆"}）</span>
+          <span class="profile-dot">·</span>
+          <span class="profile-pill"><strong>${m.enrollAge}</strong> 個月送托</span>
+          <span class="profile-dot">·</span>
+          <span class="profile-pill"><strong>${orderTxt}</strong></span>
+          <span class="profile-dot">·</span>
+          <span class="profile-pill">${taxTxt}</span>
+        `;
+        renderRoutePipeline();
 
         document.getElementById("roadmapKpis").innerHTML = `
           <div class="kpi-card">
@@ -3318,12 +3655,8 @@
         document.getElementById("birthMon").value = bm || "10";
         document.getElementById("enrollYear").value = ey || "2027";
         document.getElementById("enrollMon").value = em || "04";
-        document.getElementById("birthOrder").value = rm.birthOrder;
-        document.getElementById("taxBracket").value = rm.taxBracket;
-        document.getElementById("step1Infant").value = rm.step1;
-        document.getElementById("step2Timing").value = rm.step2;
-        document.getElementById("step3Kinder").value = rm.step3;
-        document.getElementById("step4Switch").value = rm.step4;
+        document.querySelectorAll("#birthOrderSeg .seg-opt").forEach((b) => b.classList.toggle("active", b.dataset.order === String(rm.birthOrder)));
+        document.querySelectorAll("#taxBracketSeg .seg-opt").forEach((b) => b.classList.toggle("active", b.dataset.tax === rm.taxBracket));
         document.querySelectorAll("#presetStrip .preset-btn").forEach((b) => {
           const p = PRESETS[b.dataset.preset];
           b.classList.toggle("active", !!(p && p.step1 === rm.step1 && p.step2 === rm.step2 && p.step3 === rm.step3 && p.step4 === rm.step4));
@@ -3347,9 +3680,16 @@
           saveState(); renderRoadmap();
         });
       });
-      [["birthOrder", "birthOrder"], ["taxBracket", "taxBracket"], ["step1Infant", "step1"], ["step2Timing", "step2"], ["step3Kinder", "step3"], ["step4Switch", "step4"]].forEach(([id, k]) => {
-        document.getElementById(id).addEventListener("change", (e) => {
-          appState.roadmap[k] = e.target.value; saveState(); syncRoadmapInputs(); renderRoadmap();
+      document.querySelectorAll("#birthOrderSeg .seg-opt").forEach((b) => {
+        b.addEventListener("click", () => {
+          appState.roadmap.birthOrder = b.dataset.order;
+          saveState(); syncRoadmapInputs(); renderRoadmap();
+        });
+      });
+      document.querySelectorAll("#taxBracketSeg .seg-opt").forEach((b) => {
+        b.addEventListener("click", () => {
+          appState.roadmap.taxBracket = b.dataset.tax;
+          saveState(); syncRoadmapInputs(); renderRoadmap();
         });
       });
 
