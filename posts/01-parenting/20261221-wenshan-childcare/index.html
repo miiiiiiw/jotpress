@@ -353,18 +353,26 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      padding: 5px 9px;
+      height: 30px;
+      padding: 0 10px;
       border-radius: 6px;
-      font-size: 12px;
-      font-weight: 550;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
     }
     .stage-seg button.active {
-      background: var(--bg-card);
-      color: var(--text);
+      background: var(--accent);
+      color: #ffffff;
       font-weight: 700;
       box-shadow: var(--shadow-sm);
+    }
+    html[data-theme="dark"] .stage-seg button.active {
+      color: #12211c;
     }
 
     .search-mini {
@@ -582,17 +590,28 @@
     .legend-samples { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .legend-pill-infant {
-      display: inline-flex; align-items: center; gap: 2px;
-      padding: 1px 7px; border-radius: 999px; background: #0f766e; color: #fff;
-      font-size: 10.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 3px;
+      height: 20px; padding: 0 7px; border-radius: 999px; background: #0f766e; color: #fff;
+      font-size: 10.5px; font-weight: 700; line-height: 1;
     }
     .legend-pill-kinder {
-      display: inline-flex; align-items: center; border-radius: 4px;
-      background: #fff; border: 1.8px solid #c2410c; color: #c2410c;
-      font-size: 10.5px; font-weight: 800; overflow: hidden;
+      display: inline-flex; align-items: stretch; height: 20px; border-radius: 5px;
+      background: #fff; box-shadow: inset 0 0 0 1.8px #c2410c; color: #c2410c;
+      font-size: 10.5px; font-weight: 800; line-height: 1; overflow: hidden;
     }
-    .legend-pill-kinder span:first-child { background: #c2410c; color: #fff; padding: 0 3px; font-size: 9.5px; }
-    .legend-pill-kinder span:last-child { padding: 0 4px; }
+    .legend-pill-kinder .legend-kinder-cap {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #c2410c; color: #fff; padding: 0 4.5px;
+    }
+    .legend-pill-kinder .legend-kinder-txt {
+      display: inline-flex; align-items: center; padding: 0 5.5px 0 4.5px;
+    }
+    .kinder-bag-svg {
+      width: 11px; height: 11px; display: block; flex-shrink: 0;
+    }
+    .pin-kinder-cap .kinder-bag-svg {
+      width: 12.5px; height: 12.5px;
+    }
 
     /* High-visibility Map Pins */
     .custom-pin-icon, .home-pin-icon { background: transparent !important; border: none !important; }
@@ -613,14 +632,17 @@
     }
     .pin-wrap.stage-kinder .pin-body {
       height: 25px; padding: 0; border-radius: 6px; background: #fff;
-      border: 2.2px solid var(--pin-color); overflow: visible;
+      box-shadow: inset 0 0 0 2.2px var(--pin-color); align-items: stretch; overflow: visible;
     }
     .pin-kinder-cap {
       display: inline-flex; align-items: center; justify-content: center;
-      height: 100%; padding: 0 4px; background: var(--pin-color); color: #fff;
-      font-size: 10px; border-radius: 3px 0 0 3px;
+      padding: 0 5px; background: var(--pin-color); color: #fff;
+      border-radius: 6px 0 0 6px;
     }
-    .pin-kinder-txt { padding: 0 6px 0 5px; color: var(--pin-color); font-weight: 850; font-size: 11px; }
+    .pin-kinder-txt {
+      display: inline-flex; align-items: center;
+      padding: 0 6.5px 0 5px; color: var(--pin-color); font-weight: 850; font-size: 11px;
+    }
     .pin-wrap.is-fav .pin-body { box-shadow: 0 0 0 2.5px #f59e0b; }
     .pin-tip {
       width: 0; height: 0;
@@ -2033,7 +2055,8 @@
         font-size: 13px;
       }
       .explore-subrow .stage-seg button {
-        padding: 5px 8px;
+        height: 30px;
+        padding: 0 8px;
         font-size: 12px;
       }
     }
@@ -2061,7 +2084,8 @@
         gap: 6px;
       }
       .explore-subrow .stage-seg button {
-        padding: 5px 7px;
+        height: 31px;
+        padding: 0 7px;
         font-size: 12px;
       }
       .mv-btn {
@@ -2123,7 +2147,8 @@
         gap: 5px;
       }
       .explore-subrow .stage-seg button {
-        padding: 4px 6px;
+        height: 29px;
+        padding: 0 6.5px;
         font-size: 11.5px;
       }
       .mv-btn {
@@ -2401,7 +2426,7 @@
             <div class="map-legend-strip">
               <div class="legend-samples">
                 <span class="legend-item"><span class="legend-pill-infant">👶 公托</span> 托嬰</span>
-                <span class="legend-item"><span class="legend-pill-kinder"><span>🎒</span><span>公幼</span></span> 幼兒園</span>
+                <span class="legend-item"><span class="legend-pill-kinder"><span class="legend-kinder-cap"><svg class="kinder-bag-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6V5a3 3 0 0 1 6 0v1"/><rect x="4" y="6" width="16" height="15" rx="4"/><path d="M8 14h8"/><rect x="8" y="14" width="8" height="4" rx="1"/></svg></span><span class="legend-kinder-txt">公幼</span></span> 幼兒園</span>
                 <span class="legend-item"><strong>2Y</strong> 2 歲專班 · <strong>★</strong> 收藏 · <strong style="color:#dc2626;">!</strong> 裁罰警示</span>
               </div>
             </div>
@@ -3492,6 +3517,7 @@
       function mapsUrl(inst) {
         return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(inst.name)}&query_place_id=${encodeURIComponent(inst.placeId)}`;
       }
+      const KINDER_BAG_SVG = `<svg class="kinder-bag-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6V5a3 3 0 0 1 6 0v1"/><rect x="4" y="6" width="16" height="15" rx="4"/><path d="M8 14h8"/><rect x="8" y="14" width="8" height="4" rx="1"/></svg>`;
       function createPinIcon(inst, cat, isFav) {
         const b2 = inst.has2yr ? `<span class="pin-badge-2y">2Y</span>` : "";
         const bs = isFav ? `<span class="pin-badge-star">★</span>` : "";
@@ -3501,7 +3527,7 @@
           : "";
         const inner = inst.stage === "infant"
           ? `<div class="pin-body"><span>👶</span><span>${cat.short}</span>${bs}${b2}${bp}</div>`
-          : `<div class="pin-body"><span class="pin-kinder-cap">🎒</span><span class="pin-kinder-txt">${cat.short}</span>${bs}${b2}${bp}</div>`;
+          : `<div class="pin-body"><span class="pin-kinder-cap">${KINDER_BAG_SVG}</span><span class="pin-kinder-txt">${cat.short}</span>${bs}${b2}${bp}</div>`;
         return L.divIcon({
           html: `<div class="pin-wrap stage-${inst.stage} ${isFav ? "is-fav" : ""}" style="--pin-color:${cat.hex};">${inner}<div class="pin-tip"></div></div>`,
           className: "custom-pin-icon",
