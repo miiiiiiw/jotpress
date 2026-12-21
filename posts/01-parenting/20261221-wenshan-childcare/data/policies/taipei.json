@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "1.0",
+  "city": "taipei",
+  "cityName": "臺北市",
+  "policyVersion": "2026/07 北市新制",
+  "updatedAt": "2026-12-21",
+  "calculator": {
+    "infant": {
+      "public-infant": [
+        1500,
+        0,
+        0
+      ],
+      "home-infant": [
+        1500,
+        0,
+        0
+      ],
+      "quasi-infant": [
+        1500,
+        0,
+        0
+      ],
+      "priv-infant": {
+        "gross": 21000,
+        "central": [
+          5000,
+          6000,
+          7000
+        ]
+      },
+      "home-care": [
+        3500,
+        1500,
+        500
+      ]
+    },
+    "kinder": {
+      "public-kinder": [
+        1000,
+        0,
+        0
+      ],
+      "nonprofit-kinder": [
+        2000,
+        1000,
+        0
+      ],
+      "quasi-kinder": [
+        3000,
+        2000,
+        1000
+      ],
+      "priv-kinder": {
+        "grossRegular": 19500,
+        "grossBilingual": 22000,
+        "central": [
+          5000,
+          6000,
+          7000
+        ],
+        "localUnder20Regular": 4333,
+        "localUnder20Bilingual": 2500
+      }
+    }
+  },
+  "feeDefaults": {
+    "public-infant": {
+      "summary": "月費 $11,000（免註冊費）· 補助後第 1 胎 $1,500",
+      "flowShort": "先繳後撥",
+      "flowLabel": "先全額繳費 → 撥入戶頭",
+      "flowType": "reimburse",
+      "tuition": "北市統一月費 11,000 元（含餐點副食品，免註冊費）；第 1 胎中央 7,000＋北市 2,500＝9,500 元，淨自付 1,500 元；第 2 胎起淨自付 0 元。",
+      "billing": "按月先全額繳交給中心；送托日起 15 日內送件，社會局於次月底前撥入家長帳戶。",
+      "aftercare": "日間托育約 07:30–17:30；延托與逾時費依各中心社會局核定鐘點另計。",
+      "source": "臺北市社會局公托收費基準（2026/07 新制）"
+    },
+    "home-infant": {
+      "summary": "月費 $14,500（免註冊費）· 補助後第 1 胎上限 $1,500",
+      "flowShort": "先繳後撥",
+      "flowLabel": "先全額繳費 → 撥入戶頭",
+      "flowType": "reimburse",
+      "tuition": "北市統一月費 14,500 元（含餐點副食品，免註冊費）；2026/07 起北市補助調高至 6,000 元，第 1 胎淨自付上限 1,500 元，第 2 胎起 0 元。",
+      "billing": "按月先全額繳交給家園；送托 15 日內申請，社會局次月底前撥款至家長帳戶。",
+      "aftercare": "日間約 07:30–17:30（部分至 17:30 截止）；雙薪家庭參觀時請確認延托彈性與計費。",
+      "source": "臺北市社會局小家園收費基準（2026/07 新制）"
+    },
+    "quasi-infant": {
+      "summary": "月費上限 $22,500（免註冊費）· 第 1 胎月費淨 $1,500",
+      "flowShort": "先繳後撥",
+      "flowLabel": "先全額繳費 → 撥入戶頭",
+      "flowType": "reimburse",
+      "tuition": "文山區日間月費上限 22,500 元（免註冊費，部分另計副食品／雜費）；2026/07 起中央 13,000＋北市 8,000＝21,000 元，第 1 胎月費淨自付 1,500 元（含雜費或全市高標約 1,500–2,500 元），第 2 胎起 0 元。",
+      "billing": "按月先全額繳付給中心；送托 15 日內由機構送件，補助次月底前撥入戶頭（建議預留 1–2 個月週轉金）。",
+      "aftercare": "北市準公延托上限：17:30–18:30 約 65 元／半hr（包月約 550–1,100 元）、18:30–19:00 約 85 元／半hr、逾 19:00 約 95 元／半hr。",
+      "source": "臺北市準公共托嬰簽約與延托基準（2026/07 新制）"
+    },
+    "priv-infant": {
+      "summary": "全額約 $18,000–25,000/月 · 中央津貼 $5,000 起",
+      "flowShort": "先繳後撥",
+      "flowLabel": "先全額繳費 → 撥入戶頭",
+      "flowType": "reimburse",
+      "tuition": "未簽約準公者依園方核備收費（月費約 18,000–25,000 元，部分另計副食品／雜費）；中央育兒津貼第 1 胎 5,000、第 2 胎 6,000、第 3 胎 7,000 元。",
+      "billing": "按月或分期先全額繳付給園方；育兒津貼由政府按月撥入家長帳戶。",
+      "aftercare": "延托時段、逾時計費及當年度是否加入準公共，須於預約參觀時逐項確認。",
+      "source": "衛福部育兒津貼基準（個別費率依參觀簡章）"
+    },
+    "public-kinder": {
+      "summary": "第 1 胎月繳上限 $1,000 · 免註冊費 · 平日延托 $35/hr",
+      "flowShort": "直扣免墊",
+      "flowLabel": "帳單直扣（免代墊）",
+      "flowType": "deduct",
+      "tuition": "第 1 胎月繳上限 1,000 元，第 2 胎起真免繳費（免註冊費，含學雜、材料、活動與餐點）；保險、交通與延托另計。",
+      "billing": "園方繳費單直接扣抵差額，家長免申請、免代墊，差額由教育局直撥園方。",
+      "aftercare": "平日 16:00–18:00 定額 35 元／hr（臨托 50 元／hr）；18:00–18:30 北市加碼 20 元／半hr；寒暑假加托固定 2,000 元／月（或 120 元／日）。",
+      "source": "臺北市公立幼兒園及延長照顧定額收費標準"
+    },
+    "nonprofit-kinder": {
+      "summary": "第 1 胎月繳上限 $2,000 · 免註冊費 · 無寒暑假",
+      "flowShort": "直扣免墊",
+      "flowLabel": "帳單直扣（免代墊）",
+      "flowType": "deduct",
+      "tuition": "第 1 胎月繳上限 2,000 元、第 2 胎 1,000 元、第 3 胎起真免繳費（免註冊費，含學雜餐點）；保險與延托另計。",
+      "billing": "按月於園方繳費單直接扣抵差額，免代墊、免申請，差額由政府直撥法人機構。",
+      "aftercare": "無寒暑假，核心收托多至 17:00；17:00 後延長照顧定額 35 元／hr（臨托 50 元／hr），停托日加托 100 元／日。",
+      "source": "臺北市非營利幼兒園收費與延長照顧標準"
+    },
+    "quasi-kinder": {
+      "summary": "第 1 胎月繳上限 $3,000 · 無寒暑假 · 延托依園方報備",
+      "flowShort": "直扣免墊",
+      "flowLabel": "帳單直扣（免代墊）",
+      "flowType": "deduct",
+      "tuition": "第 1 胎月繳上限 3,000 元、第 2 胎 2,000 元、第 3 胎 1,000 元（免註冊費差額，含學雜餐點）；保險、娃娃車與延托依園方核備另計。",
+      "billing": "按月由園方帳單直接扣抵至上限，家長免代墊；留意 113–115 學年度 3 學年換約效期。",
+      "aftercare": "無寒暑假；課後延托（多為 17:00／18:00 後）費率與是否開辦依各園向教育局報備標準，參觀時確認。",
+      "source": "教育部準公共幼兒園收費規範（細項依園方簡章）"
+    },
+    "priv-kinder": {
+      "summary": "依學期註冊＋月費計收 · 補助事後撥入戶頭",
+      "flowShort": "先繳後撥",
+      "flowLabel": "先全額繳費 → 撥入戶頭",
+      "flowType": "reimburse",
+      "tuition": "每學期（6 個月）收註冊學雜費＋每月代辦費；符合資格可領中央 5,000 元／月起，稅率未達 20% 疊加北市「寶貝我愛你」最高 26,000 元／學期。",
+      "billing": "先全額繳交給園方；中央津貼按月、北市「寶貝我愛你」按學期撥入家長帳戶。",
+      "aftercare": "無寒暑假；課後延托、娃娃車與才藝費依園方核備標準另計，參觀時索取完整學期收費表。",
+      "source": "臺北市私立幼兒園補助規範（細項依各園簡章）"
+    }
+  },
+  "subsidyTable": [
+    {
+      "stage": "infant",
+      "ageLabel": "0–2 歲",
+      "cat": "public-infant",
+      "tagLabel": "大公托",
+      "centralPrimary": "第 1 胎 <strong class=\"nw\">$7,000</strong>",
+      "centralSub": "第 2 胎 $8,000 · 第 3 胎 $9,000",
+      "localPrimary": "第 1 胎 <strong class=\"nw\">$2,500</strong>",
+      "localSub": "第 2 胎起 $3,000（友善托育）",
+      "netPrimary": "月費 $11,000 → 第 1 胎 <strong class=\"nw\">$1,500</strong>",
+      "netSub": "第 2 胎起 <strong class=\"nw\">$0</strong>（實質免月費）",
+      "flowType": "reimburse",
+      "flowLabel": "先全額繳費 → 撥入戶頭"
+    },
+    {
+      "stage": "infant",
+      "ageLabel": "0–2 歲",
+      "cat": "home-infant",
+      "tagLabel": "小家園",
+      "centralPrimary": "第 1 胎 <strong class=\"nw\">$7,000</strong>",
+      "centralSub": "第 2 胎 $8,000 · 第 3 胎 $9,000",
+      "localPrimary": "第 1 胎 <strong class=\"nw\">$6,000</strong>",
+      "localSub": "第 2 胎起 $8,000（2026/07 新制）",
+      "netPrimary": "月費 $14,500 → 第 1 胎 <strong class=\"nw\">$1,500</strong>",
+      "netSub": "第 2 胎起 <strong class=\"nw\">$0</strong>（以實繳為上限）",
+      "flowType": "reimburse",
+      "flowLabel": "先全額繳費 → 撥入戶頭"
+    },
+    {
+      "stage": "infant",
+      "ageLabel": "0–2 歲",
+      "cat": "quasi-infant",
+      "tagLabel": "準公托",
+      "centralPrimary": "第 1 胎 <strong class=\"nw\">$13,000</strong>",
+      "centralSub": "第 2 胎 $14,000 · 第 3 胎 $15,000",
+      "localPrimary": "第 1 胎 <strong class=\"nw\">$8,000</strong>",
+      "localSub": "第 2 胎起 $10,000（2026/07 新制）",
+      "netPrimary": "上限 $22,500 → 第 1 胎 <strong class=\"nw\">$1,500</strong>",
+      "netSub": "全市高標上限 $2,500 · 第 2 胎起 <strong class=\"nw\">$0</strong>",
+      "flowType": "reimburse",
+      "flowLabel": "先全額繳費 → 撥入戶頭"
+    },
+    {
+      "stage": "infant",
+      "ageLabel": "0–2 歲",
+      "cat": "priv-infant",
+      "tagLabel": "一般私托",
+      "centralPrimary": "第 1 胎 <strong class=\"nw\">$5,000</strong>",
+      "centralSub": "第 2 胎 $6,000 · 第 3 胎 $7,000（育兒津貼）",
+      "localPrimary": "<strong>無加碼（$0）</strong>",
+      "localSub": "未簽約準公不適用友善托育",
+      "netPrimary": "第 1 胎淨自付約 <strong class=\"nw\">$1.3–2 萬</strong>",
+      "netSub": "依各園核備月費扣除中央津貼",
+      "flowType": "reimburse",
+      "flowLabel": "先全額繳費 → 撥入戶頭"
+    },
+    {
+      "stage": "kinder",
+      "ageLabel": "2–6 歲",
+      "cat": "public-kinder",
+      "tagLabel": "公幼",
+      "centralPrimary": "<strong>學費差額直撥園方</strong>",
+      "centralSub": "中央＋地方共同補齊至家長上限",
+      "localPrimary": "<strong>無另發月費現金</strong>",
+      "localSub": "北市加碼 18:00–18:30 延托 $20/半hr",
+      "netPrimary": "第 1 胎上限 <strong class=\"nw\">$1,000</strong>",
+      "netSub": "第 2 胎起 <strong class=\"nw\">真免繳費（$0）</strong>",
+      "flowType": "deduct",
+      "flowLabel": "帳單直扣差額（免代墊）"
+    },
+    {
+      "stage": "kinder",
+      "ageLabel": "2–6 歲",
+      "cat": "nonprofit-kinder",
+      "tagLabel": "非營利",
+      "centralPrimary": "<strong>學費差額直撥法人</strong>",
+      "centralSub": "中央＋地方共同補齊至家長上限",
+      "localPrimary": "<strong>無另發月費現金</strong>",
+      "localSub": "無寒暑假 · 平日延托定額 $35/hr",
+      "netPrimary": "第 1 胎上限 <strong class=\"nw\">$2,000</strong>",
+      "netSub": "第 2 胎 $1,000 · 第 3 胎起 <strong class=\"nw\">$0</strong>",
+      "flowType": "deduct",
+      "flowLabel": "帳單直扣差額（免代墊）"
+    },
+    {
+      "stage": "kinder",
+      "ageLabel": "2–6 歲",
+      "cat": "quasi-kinder",
+      "tagLabel": "準公幼",
+      "centralPrimary": "<strong>學費差額直撥園方</strong>",
+      "centralSub": "教育部定額補齊至家長上限",
+      "localPrimary": "<strong>無另發月費現金</strong>",
+      "localSub": "無寒暑假 · 留意 3 學年合約效期",
+      "netPrimary": "第 1 胎上限 <strong class=\"nw\">$3,000</strong>",
+      "netSub": "第 2 胎 $2,000 · 第 3 胎 $1,000",
+      "flowType": "deduct",
+      "flowLabel": "帳單直扣差額（免代墊）"
+    },
+    {
+      "stage": "kinder",
+      "ageLabel": "2–6 歲",
+      "cat": "priv-kinder",
+      "tagLabel": "一般私幼",
+      "centralPrimary": "第 1 胎 <strong class=\"nw\">$5,000</strong>",
+      "centralSub": "第 2 胎 $6,000 · 第 3 胎 $7,000（免排富）",
+      "localPrimary": "稅率 &lt;20% 最高 <strong class=\"nw\">$26,000/學期</strong>",
+      "localSub": "2–4 歲寶貝我愛你（均約 $4,333/月）；5 歲改分級補助",
+      "netPrimary": "第 1 胎月均約 <strong class=\"nw\">$7,000–18,000</strong>",
+      "netSub": "依各園學期總額扣除中央＋北市",
+      "flowType": "reimburse",
+      "flowLabel": "先全額繳費 → 撥入戶頭"
+    }
+  ],
+  "checklistPhases": [
+    {
+      "title": "階段一｜孕期至寶寶出生滿月",
+      "items": [
+        {
+          "id": "c1",
+          "text": "確認設籍文山區興泰里，出生後儘速報戶口取得身分證字號"
+        },
+        {
+          "id": "c2",
+          "text": "選定「1 家大公托＋1 家小家園」送出北市公托線上候補登記",
+          "linkLabel": "臺北育兒網 ↗",
+          "linkUrl": "https://welfare.gov.taipei/Kids/"
+        },
+        {
+          "id": "c3",
+          "text": "提早 6–12 個月預約 2–3 家核心準公托／私托參觀卡位",
+          "linkLabel": "托育媒合平臺 ↗",
+          "linkUrl": "https://ncwisweb.sfaa.gov.tw/home/index"
+        }
+      ]
+    },
+    {
+      "title": "階段二｜送托前 3–6 個月",
+      "items": [
+        {
+          "id": "c4",
+          "text": "追蹤每年 7 月下旬公托年度候補抽籤、8 月公告與 9 月遞補",
+          "linkLabel": "臺北育兒網 ↗",
+          "linkUrl": "https://welfare.gov.taipei/Kids/"
+        },
+        {
+          "id": "c5",
+          "text": "簽約核實準公合約效期、延托費、副食品與裁罰改善情形",
+          "linkLabel": "CRC 違規專區 ↗",
+          "linkUrl": "https://crc.sfaa.gov.tw/"
+        },
+        {
+          "id": "c6",
+          "text": "完成預防接種並排妥 1–2 週入托適應期輪流請假分工"
+        }
+      ]
+    },
+    {
+      "title": "階段三｜滿 1.5–2 歲銜接期",
+      "items": [
+        {
+          "id": "c7",
+          "text": "每年冬季查核「全國教保資訊網」隔年 2 歲專班開班名單",
+          "linkLabel": "全國教保資訊網 ↗",
+          "linkUrl": "https://www.ece.moe.edu.tw"
+        },
+        {
+          "id": "c8",
+          "text": "實地參觀候選幼兒園，核實 16:00 後延托與寒暑假方案"
+        },
+        {
+          "id": "c9",
+          "text": "若以準公幼或私幼作保底，提前向園方預約報名卡位"
+        }
+      ]
+    },
+    {
+      "title": "階段四｜每年 5 月抽籤與入園",
+      "items": [
+        {
+          "id": "c10",
+          "text": "5 月下旬登入「招生 e 點通」同時登記 1 家公幼＋1 家非營利",
+          "linkLabel": "招生 e 點通 ↗",
+          "linkUrl": "https://kid-online.tp.edu.tw"
+        },
+        {
+          "id": "c11",
+          "text": "正取擇一報到，同步辦理原托嬰退托或延托空窗銜接"
+        },
+        {
+          "id": "c12",
+          "text": "確認當年度中央育兒津貼、北市「寶貝我愛你」或 5 歲補助",
+          "linkLabel": "助您好孕入口 ↗",
+          "linkUrl": "https://born.taipei/"
+        }
+      ]
+    }
+  ],
+  "presets": {
+    "public": {
+      "step1": "public-infant",
+      "step2": "age2",
+      "step3": "public-kinder",
+      "step4": "stay"
+    },
+    "steady": {
+      "step1": "quasi-infant",
+      "step2": "age3",
+      "step3": "nonprofit-kinder",
+      "step4": "stay"
+    },
+    "dual": {
+      "step1": "home-infant",
+      "step2": "age2",
+      "step3": "nonprofit-kinder",
+      "step4": "stay"
+    },
+    "hybrid": {
+      "step1": "quasi-infant",
+      "step2": "age2",
+      "step3": "priv-kinder",
+      "step4": "to-public"
+    },
+    "bilingual": {
+      "step1": "priv-infant",
+      "step2": "age2",
+      "step3": "priv-kinder",
+      "step4": "stay"
+    }
+  },
+  "roadmapSteps": [
+    {
+      "key": "step1",
+      "num": "01",
+      "label": "0–2 歲托嬰",
+      "prompt": "選擇 0–2 歲主要照顧體系（含 2026/07 北市加碼試算）",
+      "options": [
+        {
+          "value": "public-infant",
+          "label": "大公托",
+          "sub": "文山／興華 · 第 1 胎淨 $1,500"
+        },
+        {
+          "value": "home-infant",
+          "label": "小家園",
+          "sub": "興隆／萬芳 · 12 人類家庭 · $1,500"
+        },
+        {
+          "value": "quasi-infant",
+          "label": "準公托",
+          "sub": "愛兒福／育德 · 第 1 胎月費淨 $1,500（雜費另計）"
+        },
+        {
+          "value": "priv-infant",
+          "label": "一般私托",
+          "sub": "嘉樂等 · 領中央津貼 $5,000 起"
+        },
+        {
+          "value": "home-care",
+          "label": "自顧／保母",
+          "sub": "自行照顧或準公共保母"
+        }
+      ]
+    },
+    {
+      "key": "step2",
+      "num": "02",
+      "label": "銜接時機",
+      "prompt": "決定何時從托嬰銜接進入幼兒園（系統自動檢核 9/1 切點）",
+      "options": [
+        {
+          "value": "age2",
+          "label": "滿 2 歲轉幼幼班",
+          "sub": "提早卡位 2 歲專班，避免 3 歲斷層"
+        },
+        {
+          "value": "age3",
+          "label": "近 3 歲直進小班",
+          "sub": "續留托嬰至近 3 歲，抽名額較多的小班"
+        }
+      ]
+    },
+    {
+      "key": "step3",
+      "num": "03",
+      "label": "初期幼兒園",
+      "prompt": "選擇入園初期體系（公幼／非營利／準公幼皆為帳單直扣）",
+      "options": [
+        {
+          "value": "public-kinder",
+          "label": "公立幼兒園",
+          "sub": "月繳上限 $1,000 · 16:00 放學有寒暑假"
+        },
+        {
+          "value": "nonprofit-kinder",
+          "label": "非營利幼兒園",
+          "sub": "上限 $2,000 · 無寒暑假，雙薪首選"
+        },
+        {
+          "value": "quasi-kinder",
+          "label": "準公共幼兒園",
+          "sub": "上限 $3,000 · 無寒暑假，直接向園方卡位"
+        },
+        {
+          "value": "priv-kinder",
+          "label": "一般私立幼兒園",
+          "sub": "和楓園／何嘉仁／靜心 · 疊加北市補助"
+        }
+      ]
+    },
+    {
+      "key": "step4",
+      "num": "04",
+      "label": "中途轉銜",
+      "prompt": "模擬中小班轉抽公共園或大班衝刺雙語的總花費變化",
+      "options": [
+        {
+          "value": "stay",
+          "label": "維持原體系",
+          "sub": "一路讀到大班畢業，免重新適應"
+        },
+        {
+          "value": "to-public",
+          "label": "中小班轉公幼／非營",
+          "sub": "3–5 歲名額充裕，中籤率高且更省"
+        },
+        {
+          "value": "to-bilingual",
+          "label": "大班轉雙語私幼",
+          "sub": "大班最後一年衝刺雙語幼小銜接"
+        }
+      ]
+    }
+  ]
+}

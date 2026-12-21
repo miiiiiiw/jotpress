@@ -2166,6 +2166,109 @@
         gap: 8px;
       }
     }
+
+    /* Location Picker (Village-level Privacy Granularity) */
+    .brand-loc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 0;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      text-align: left;
+      max-width: 100%;
+    }
+    .brand-loc-btn:hover { color: var(--accent); }
+    .brand-loc-btn .loc-edit-dot {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 600;
+      margin-left: 2px;
+      flex-shrink: 0;
+    }
+    .brand-loc-btn:hover .loc-edit-dot {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .loc-bar-sheet {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .loc-bar-sheet:hover { border-color: var(--accent); }
+    .loc-bar-sheet .btn { flex-shrink: 0; white-space: nowrap; }
+    .loc-bar-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .loc-bar-k {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .loc-bar-v {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .loc-privacy-note {
+      margin: 10px 0 14px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .loc-match-hint {
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 16px;
+    }
+    .loc-modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .loc-modal-actions .btn { flex: 1; }
+    .loc-modal-actions .btn-reset-loc { flex: 0 0 auto; }
+    .data-error-banner {
+      display: none;
+      margin: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .data-error-banner.show { display: block; }
   </style>
 </head>
 <body>
@@ -2175,8 +2278,11 @@
       <div class="brand-group">
         <span class="brand-mark" aria-hidden="true">🏠</span>
         <div class="brand-text">
-          <span class="brand-title">文山托育地圖</span>
-          <span class="brand-sub">興隆路二段 301 巷 · 0–6 歲規劃</span>
+          <span class="brand-title" id="brandTitle">文山托育地圖</span>
+          <button class="brand-loc-btn" id="btnOpenLocationTop" type="button" title="切換基準行政區與里">
+            <span id="brandLocLabel">興隆路二段 301 巷 · 興泰里</span>
+            <span class="loc-edit-dot">切換里</span>
+          </button>
         </div>
       </div>
 
@@ -2413,136 +2519,7 @@
                       <th>補助後淨自付與金流</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <td class="sub-stage-cell"><span class="sub-age">0–2 歲</span><span class="sub-tag tag-infant" style="--tag-c:var(--cat-public-infant);">大公托</span></td>
-                      <td>
-                        <span class="sub-num">第 1 胎 <strong class="nw">$7,000</strong></span>
-                        <span class="sub-muted">第 2 胎 $8,000 · 第 3 胎 $9,000</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">第 1 胎 <strong class="nw">$2,500</strong></span>
-                        <span class="sub-muted">第 2 胎起 $3,000（友善托育）</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">月費 $11,000 → 第 1 胎 <strong class="nw">$1,500</strong></span>
-                        <span class="sub-muted">第 2 胎起 <strong class="nw">$0</strong>（實質免月費）</span>
-                        <span class="flow-pill reimburse">先全額繳費 → 撥入戶頭</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="sub-stage-cell"><span class="sub-age">0–2 歲</span><span class="sub-tag tag-infant" style="--tag-c:var(--cat-home-infant);">小家園</span></td>
-                      <td>
-                        <span class="sub-num">第 1 胎 <strong class="nw">$7,000</strong></span>
-                        <span class="sub-muted">第 2 胎 $8,000 · 第 3 胎 $9,000</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">第 1 胎 <strong class="nw">$6,000</strong></span>
-                        <span class="sub-muted">第 2 胎起 $8,000（2026/07 新制）</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">月費 $14,500 → 第 1 胎 <strong class="nw">$1,500</strong></span>
-                        <span class="sub-muted">第 2 胎起 <strong class="nw">$0</strong>（以實繳為上限）</span>
-                        <span class="flow-pill reimburse">先全額繳費 → 撥入戶頭</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="sub-stage-cell"><span class="sub-age">0–2 歲</span><span class="sub-tag tag-infant" style="--tag-c:var(--cat-quasi-infant);">準公托</span></td>
-                      <td>
-                        <span class="sub-num">第 1 胎 <strong class="nw">$13,000</strong></span>
-                        <span class="sub-muted">第 2 胎 $14,000 · 第 3 胎 $15,000</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">第 1 胎 <strong class="nw">$8,000</strong></span>
-                        <span class="sub-muted">第 2 胎起 $10,000（2026/07 新制）</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">上限 $22,500 → 第 1 胎 <strong class="nw">$1,500</strong></span>
-                        <span class="sub-muted">全市高標上限 $2,500 · 第 2 胎起 <strong class="nw">$0</strong></span>
-                        <span class="flow-pill reimburse">先全額繳費 → 撥入戶頭</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="sub-stage-cell"><span class="sub-age">0–2 歲</span><span class="sub-tag tag-infant" style="--tag-c:var(--cat-priv-infant);">一般私托</span></td>
-                      <td>
-                        <span class="sub-num">第 1 胎 <strong class="nw">$5,000</strong></span>
-                        <span class="sub-muted">第 2 胎 $6,000 · 第 3 胎 $7,000（育兒津貼）</span>
-                      </td>
-                      <td>
-                        <span class="sub-num"><strong>無加碼（$0）</strong></span>
-                        <span class="sub-muted">未簽約準公不適用友善托育</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">第 1 胎淨自付約 <strong class="nw">$1.3–2 萬</strong></span>
-                        <span class="sub-muted">依各園核備月費扣除中央津貼</span>
-                        <span class="flow-pill reimburse">先全額繳費 → 撥入戶頭</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="sub-stage-cell"><span class="sub-age">2–6 歲</span><span class="sub-tag tag-kinder" style="--tag-c:var(--cat-public-kinder);">公幼</span></td>
-                      <td>
-                        <span class="sub-num"><strong>學費差額直撥園方</strong></span>
-                        <span class="sub-muted">中央＋地方共同補齊至家長上限</span>
-                      </td>
-                      <td>
-                        <span class="sub-num"><strong>無另發月費現金</strong></span>
-                        <span class="sub-muted">北市加碼 18:00–18:30 延托 $20/半hr</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">第 1 胎上限 <strong class="nw">$1,000</strong></span>
-                        <span class="sub-muted">第 2 胎起 <strong class="nw">真免繳費（$0）</strong></span>
-                        <span class="flow-pill deduct">帳單直扣差額（免代墊）</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="sub-stage-cell"><span class="sub-age">2–6 歲</span><span class="sub-tag tag-kinder" style="--tag-c:var(--cat-nonprofit-kinder);">非營利</span></td>
-                      <td>
-                        <span class="sub-num"><strong>學費差額直撥法人</strong></span>
-                        <span class="sub-muted">中央＋地方共同補齊至家長上限</span>
-                      </td>
-                      <td>
-                        <span class="sub-num"><strong>無另發月費現金</strong></span>
-                        <span class="sub-muted">無寒暑假 · 平日延托定額 $35/hr</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">第 1 胎上限 <strong class="nw">$2,000</strong></span>
-                        <span class="sub-muted">第 2 胎 $1,000 · 第 3 胎起 <strong class="nw">$0</strong></span>
-                        <span class="flow-pill deduct">帳單直扣差額（免代墊）</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="sub-stage-cell"><span class="sub-age">2–6 歲</span><span class="sub-tag tag-kinder" style="--tag-c:var(--cat-quasi-kinder);">準公幼</span></td>
-                      <td>
-                        <span class="sub-num"><strong>學費差額直撥園方</strong></span>
-                        <span class="sub-muted">教育部定額補齊至家長上限</span>
-                      </td>
-                      <td>
-                        <span class="sub-num"><strong>無另發月費現金</strong></span>
-                        <span class="sub-muted">無寒暑假 · 留意 3 學年合約效期</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">第 1 胎上限 <strong class="nw">$3,000</strong></span>
-                        <span class="sub-muted">第 2 胎 $2,000 · 第 3 胎 $1,000</span>
-                        <span class="flow-pill deduct">帳單直扣差額（免代墊）</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="sub-stage-cell"><span class="sub-age">2–6 歲</span><span class="sub-tag tag-kinder" style="--tag-c:var(--cat-priv-kinder);">一般私幼</span></td>
-                      <td>
-                        <span class="sub-num">第 1 胎 <strong class="nw">$5,000</strong></span>
-                        <span class="sub-muted">第 2 胎 $6,000 · 第 3 胎 $7,000（免排富）</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">稅率 &lt;20% 最高 <strong class="nw">$26,000/學期</strong></span>
-                        <span class="sub-muted">2–4 歲寶貝我愛你（均約 $4,333/月）；5 歲改分級補助</span>
-                      </td>
-                      <td>
-                        <span class="sub-num">第 1 胎月均約 <strong class="nw">$7,000–18,000</strong></span>
-                        <span class="sub-muted">依各園學期總額扣除中央＋北市</span>
-                        <span class="flow-pill reimburse">先全額繳費 → 撥入戶頭</span>
-                      </td>
-                    </tr>
-                  </tbody>
+                  <tbody id="subsidyTableBody"></tbody>
                 </table>
               </div>
             </div>
@@ -2693,6 +2670,13 @@
       <button class="btn btn-sm" id="btnCloseFilter" type="button">完成</button>
     </div>
     <div class="sheet-body">
+      <div class="loc-bar-sheet" id="locBarSheet" role="button" tabindex="0" aria-label="切換距離基準里">
+        <div class="loc-bar-info">
+          <span class="loc-bar-k">📍 距離基準（以「里」為最小顆粒）</span>
+          <strong class="loc-bar-v" id="sheetLocSummary">文山區・興泰里（興隆路二段 301 巷）</strong>
+        </div>
+        <button class="btn btn-sm" id="btnOpenLocationSheet" type="button">切換</button>
+      </div>
       <div>
         <div class="sheet-label"><span class="stage-marker-dot"></span>0–2 歲托嬰分類</div>
         <div class="sheet-chips" id="sheetInfantCats"></div>
@@ -2705,7 +2689,7 @@
         <div class="sheet-label">實務快篩</div>
         <div class="sheet-chips">
           <button class="toggle-chip" type="button" id="toggle2yr">僅看確認設 2 歲專班</button>
-          <button class="toggle-chip" type="button" id="toggleCore">興隆路二段核心圈</button>
+          <button class="toggle-chip" type="button" id="toggleCore">1km 核心生活圈</button>
           <button class="toggle-chip" type="button" id="toggleFavOnly">僅看口袋名單</button>
           <button class="toggle-chip" type="button" id="toggleNoPenalty">隱藏有裁罰紀錄</button>
           <button class="toggle-chip" type="button" id="toggleOnlyPenalty">僅看有裁罰紀錄</button>
@@ -2740,6 +2724,44 @@
       </ol>
       <button class="btn btn-primary" style="width:100%;" id="btnClosePwaModal" type="button">我知道了</button>
     </div>
+  </div>
+
+  <!-- Location (District / Village) Modal -->
+  <div class="modal-dialog" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locModalTitle">
+    <div class="modal-card">
+      <h3 id="locModalTitle" style="margin:0 0 6px; font-size:16px;">📍 設定距離基準位置</h3>
+      <p style="margin:0 0 12px; font-size:12.5px; color:var(--text-secondary);">
+        選擇所在行政區與「里」即可重算所有園所距離與 1km 生活圈；也可輸入自訂顯示文字（免填精確門牌）。
+      </p>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="locDistrictSelect">縣市與行政區</label>
+        <select class="select-box" id="locDistrictSelect"></select>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="locVillageSelect">所在里（實際計算最小顆粒）</label>
+        <select class="select-box" id="locVillageSelect"></select>
+      </div>
+      <div class="field" style="margin-bottom:4px;">
+        <label for="locDisplayInput">顯示名稱或模糊地址（選填，僅本機顯示）</label>
+        <input class="input-box" id="locDisplayInput" type="text" placeholder="例：萬美里、萬芳醫院旁、興隆路二段…" autocomplete="off">
+        <div class="loc-match-hint" id="locMatchHint"></div>
+      </div>
+      <div class="loc-privacy-note">
+        🔒 <strong>隱私優先設計</strong>：即使輸入路名或社區名稱，系統僅以所選「里」的中心點座標估算距離，不記錄也不傳送精確住家門牌。
+      </div>
+      <div class="loc-modal-actions">
+        <button class="btn btn-sm btn-reset-loc" id="btnResetLocation" type="button">恢復預設</button>
+        <button class="btn btn-sm" id="btnCancelLocation" type="button">取消</button>
+        <button class="btn btn-sm btn-primary" id="btnApplyLocation" type="button">套用位置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Load Error Fallback -->
+  <div class="data-error-banner" id="dataErrorBanner" role="alert">
+    <strong>無法載入分片資料檔（data/*.json）</strong>
+    <div id="dataErrorMsg" style="margin-top:4px;"></div>
+    <button class="btn btn-sm" type="button" id="btnRetryData" style="margin-top:8px;">重新載入</button>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2825,11 +2847,11 @@
         installBtn.addEventListener("click", triggerPwaInstall);
         document.getElementById("btnMobileBrand").addEventListener("click", () => {
           if (!IS_INSTALLED_PWA) triggerPwaInstall();
-          else showToast("文山托育地圖 · 興隆路二段 301 巷");
+          else openLocationModal();
         });
       } else {
         document.getElementById("btnMobileBrand").addEventListener("click", () => {
-          showToast("文山托育地圖 · 興隆路二段 301 巷");
+          openLocationModal();
         });
       }
 
@@ -2841,10 +2863,12 @@
       });
 
       /* =========================================================
-       * 2. DATASET (SAME VERIFIED 33 INSTITUTIONS + HOME)
+       * 2. SHARDED DATA LOADER & VILLAGE-GRANULARITY LOCATION
+       *    Sources: ./data/index.json
+       *             ./data/policies/{city}.json
+       *             ./data/institutions/{city}-{district}.json
+       *             ./data/penalties/{city}-{district}.json
        * ========================================================= */
-      const HOME = { label: "臺北市文山區興泰里興隆路二段 301 巷", lat: 25.002267, lng: 121.553617 };
-
       const CATEGORIES = [
         { id: "public-infant", label: "大公托", short: "公托", stage: "infant", colorVar: "--cat-public-infant", hex: "#0f766e" },
         { id: "home-infant", label: "小家園", short: "家園", stage: "infant", colorVar: "--cat-home-infant", hex: "#0891b2" },
@@ -2857,41 +2881,29 @@
       ];
       const CAT_MAP = Object.fromEntries(CATEGORIES.map((c, idx) => [c.id, { ...c, order: idx }]));
 
-      const INSTITUTIONS = [
-        { id: "i1", stage: "infant", cat: "public-infant", name: "臺北市文山托嬰中心", placeId: "ChIJ31LubgCrQjQR1kkURO448_w", address: "臺北市文山區興安里興隆路二段88之6號1樓（興岩社福大樓）", capacity: 48, hours: "未登載確切時段，依園方及社會局公告為準", features: "公辦民營大公托，台北市兒童托育協會承辦，興隆路二段同主幹道", core: true, has2yr: false, lat: 25.000120, lng: 121.549050, mapLat: 25.000320, mapLng: 121.548830, colocatedWith: "k7", colocLabel: "興岩社福大樓" },
-        { id: "i2", stage: "infant", cat: "public-infant", name: "興華托嬰中心", placeId: "ChIJS3A2JBOqQjQRheZseV_zBSo", address: "臺北市文山區興光里興隆路三段125巷6號2樓（興華國小八德樓）", capacity: 48, hours: "週一至週五 07:30–19:00", features: "2025年6月立案，中華民國蒙特梭利學會承辦，評鑑甲等", core: true, has2yr: false, lat: 24.998846, lng: 121.558675, mapLat: 24.999050, mapLng: 121.558460, colocatedWith: "k3", colocLabel: "興華國小" },
-        { id: "i3", stage: "infant", cat: "public-infant", name: "臺北市興隆托嬰中心", placeId: "ChIJzeD7kBOrQjQRC6f8HOWEUyM", address: "臺北市文山區明義里興隆路四段105巷49號（興隆社宅1樓）", capacity: 40, hours: "週一至週五 08:30–18:30", features: "社宅1樓大公托，適合往木柵方向通勤", core: false, has2yr: false, lat: 24.988095, lng: 121.563110 },
-        { id: "i4", stage: "infant", cat: "public-infant", name: "臺北市景美托嬰中心", placeId: "ChIJI0CzmwCqQjQRMfIdjyuANkE", address: "臺北市文山區景行里羅斯福路六段455巷28號", capacity: 48, hours: "週一至週五 07:30–19:00", features: "大公托，公開資料評鑑優等，適合經羅斯福路六段或綠線通勤", core: false, has2yr: false, lat: 24.989983, lng: 121.540766 },
-        { id: "i5", stage: "infant", cat: "home-infant", name: "興隆社區公共托育家園", placeId: "ChIJSwWTyO2rQjQR4iw2oCRoS4g", address: "臺北市文山區興旺里福興路2號（興隆國小內）", capacity: 12, hours: "未登載確切時段，建議向園方確認", features: "小家園，類家庭照顧，緊鄰興泰里生活圈", core: true, has2yr: false, lat: 25.002416, lng: 121.551916, mapLat: 25.002620, mapLng: 121.551690, colocatedWith: "k2", colocLabel: "興隆國小" },
-        { id: "i6", stage: "infant", cat: "home-infant", name: "萬芳社區公共托育家園", placeId: "ChIJt2uyQxGrQjQR30KldZVQwP4", address: "臺北市文山區萬美里萬和街1號", capacity: 12, hours: "未登載確切時段，依社會局或園方公告", features: "小家園，走辛亥路四段往萬芳社區方向順暢", core: false, has2yr: false, lat: 25.001315, lng: 121.567572 },
-        { id: "i7", stage: "infant", cat: "home-infant", name: "武功社區公共托育家園", placeId: "ChIJmYpDdhKrQjQR3og-OG1cYK8", address: "臺北市文山區萬祥里興隆路一段68號（武功國小內）", capacity: 12, hours: "未登載確切時段，建議電洽或查社會局名冊", features: "小家園，適合往萬隆或羅斯福路方向通勤", core: false, has2yr: false, lat: 25.003890, lng: 121.540490 },
-        { id: "i8", stage: "infant", cat: "home-infant", name: "和興社區公共托育家園", placeId: "ChIJI1PygzMBaDQRHl-59h1g1Eo", address: "臺北市文山區和興路88之1號1樓（和興社宅）", capacity: 12, hours: "週一至週五 08:30–17:30", features: "小家園，接送截止時間較早，雙薪家庭需留意延托彈性", core: false, has2yr: false, lat: 24.985061, lng: 121.549101 },
-        { id: "i9", stage: "infant", cat: "quasi-infant", name: "臺北市私立愛兒福托嬰中心", placeId: "ChIJ7WXqbqerQjQRa0OBoQ35PXg", address: "臺北市文山區興泰里辛亥路四段252巷8號1樓（原名：聖育音感）", capacity: null, hours: "未登載確切時段，預約參觀時確認", features: "與301巷同屬興泰里，地緣極近，已簽約準公共", core: true, has2yr: false, lat: 25.001652, lng: 121.554272 },
-        { id: "i10", stage: "infant", cat: "quasi-infant", name: "私立育德興隆托嬰中心", placeId: "ChIJf674IBerQjQRAmju0VqGZec", address: "臺北市文山區興豐里興隆路二段61巷6號2樓", capacity: 50, hours: "北市準公托名冊登載週一至週五每日12小時", features: "規模較大之準公托，曾獲臺北市室內空氣品質金級認證", core: true, has2yr: false, lat: 24.999174, lng: 121.545958 },
-        { id: "i11", stage: "infant", cat: "quasi-infant", name: "芳馨園木柵托嬰中心", placeId: "ChIJ2-FCzneqQjQR3ysdAm0BMEA", address: "臺北市文山區木柵里久康街24巷36號", capacity: null, hours: "週一至週五 07:30–18:30", features: "已簽約準公共，適合往木柵方向通勤或汽機車接送", core: false, has2yr: false, lat: 24.989230, lng: 121.566325 },
-        { id: "i12", stage: "infant", cat: "quasi-infant", name: "貝格爾樂佩托嬰中心", placeId: "ChIJT1vmtfkBaDQR2CEkTFJ7DvY", address: "臺北市文山區樟新里一壽街58號", capacity: null, hours: "週一至週五 07:30–18:30", features: "連鎖體系準公托，適合開車接送或跨區備案", core: false, has2yr: false, lat: 24.979122, lng: 121.556021, mapLat: 24.979240, mapLng: 121.556220, colocatedWith: "i14", colocLabel: "相鄰二館" },
-        { id: "i13", stage: "infant", cat: "priv-infant", name: "臺北市私立嘉樂托嬰中心", placeId: "ChIJGRu_3narQjQRevFHWtCNzqs", address: "臺北市文山區華興里辛亥路七段3-1號", capacity: 26, hours: "週一至週五 07:30–18:00", features: "中小型私立立案，參觀時須確認當年度是否簽約準公共", core: false, has2yr: false, lat: 24.987326, lng: 121.552737 },
-        { id: "i14", stage: "infant", cat: "priv-infant", name: "臺北市私立貝格爾樂佩二館托嬰中心", placeId: "ChIJ2ejklcYBaDQR1WAok_FayqY", address: "臺北市文山區樟新里一壽街60號1樓", capacity: null, hours: "未登載確切時段，預約參觀時洽詢", features: "緊鄰本館，參觀時確認二館當年度準公共合約資格", core: false, has2yr: false, lat: 24.979093, lng: 121.555802, mapLat: 24.978970, mapLng: 121.555600, colocatedWith: "i12", colocLabel: "相鄰本館" },
-        { id: "k1", stage: "kinder", cat: "public-kinder", name: "興德國小附設幼兒園", placeId: "ChIJL-5W3hCqQjQRfvP8kLbtfdk", address: "臺北市文山區興邦里興隆路二段235號", capacity: 30, hours: "校園開放 08:00–19:00；實際收托與延托依簡章", features: "小規模附幼，貼近301巷生活圈", core: true, has2yr: false, lat: 25.001674, lng: 121.550868 },
-        { id: "k2", stage: "kinder", cat: "public-kinder", name: "興隆國小附設幼兒園", placeId: "ChIJ9_jxLBGqQjQR0V6vfm9dzXA", address: "臺北市文山區興旺里福興路2號（1樓）", capacity: 152, hours: "標示 07:00–16:00，延托請向園方確認", features: "設2歲專班2班、3–5歲混齡4班（園方招收128人，核定152人）", core: true, has2yr: true, lat: 25.002416, lng: 121.551916, mapLat: 25.002220, mapLng: 121.552130, colocatedWith: "i5", colocLabel: "興隆國小" },
-        { id: "k3", stage: "kinder", cat: "public-kinder", name: "興華國小附設幼兒園", placeId: "ChIJxVeOOBOqQjQRlTv7y3ssvyQ", address: "臺北市文山區興光里興隆路三段125巷6號", capacity: 122, hours: "標示 07:00–16:00，實際收托與延托依園方公告", features: "校園空間完整，校內另設學前特幼班", core: true, has2yr: false, lat: 24.998846, lng: 121.558675, mapLat: 24.998650, mapLng: 121.558890, colocatedWith: "i2", colocLabel: "興華國小" },
-        { id: "k4", stage: "kinder", cat: "public-kinder", name: "辛亥國小附設幼兒園", placeId: "ChIJoR1RXhWqQjQRzlQJQsveV2s", address: "臺北市文山區興昌里辛亥路四段103號", capacity: 106, hours: "未登載確切時段，建議查詢核心與延托時段", features: "位於辛亥路四段沿線，適合辛亥路或文湖線通勤", core: true, has2yr: false, lat: 25.006286, lng: 121.558549 },
-        { id: "k5", stage: "kinder", cat: "public-kinder", name: "臺北市立文山幼兒園", placeId: "ChIJ6-tm2XSqQjQRO2MOWEvP1OI", address: "臺北市文山區明義里興隆路四段105巷1號", capacity: 240, hours: "未登載確切時段，依園方公告", features: "專設公幼，規模大且設2歲專班與3–5歲班，無娃娃車", core: false, has2yr: true, lat: 24.987767, lng: 121.560809 },
-        { id: "k6", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市景美非營利幼兒園", placeId: "ChIJyUCGIRGqQjQRPS6jkGLX5O0", address: "臺北市文山區興業里興隆路二段160-1號", capacity: 213, hours: "未登載確切時段，依當年度簡章確認延托", features: "YWCA承辦，名額多且地緣近", core: true, has2yr: false, lat: 25.001616, lng: 121.551485 },
-        { id: "k7", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市興岩非營利幼兒園", placeId: "ChIJ4UY9yLWrQjQRw9aX90tQBjM", address: "臺北市文山區興安里興隆路二段88之5號1樓（興岩社福大樓）", capacity: 106, hours: "週一至週五 07:30–17:00（延托請洽園方）", features: "台北市兒童托育協會承辦，與文山托嬰中心同棟", core: true, has2yr: false, lat: 25.000120, lng: 121.549050, mapLat: 24.999920, mapLng: 121.549270, colocatedWith: "i1", colocLabel: "興岩社福大樓" },
-        { id: "k8", stage: "kinder", cat: "nonprofit-kinder", name: "興福國中附設非營利幼兒園", placeId: "ChIJc3r_ve-rQjQRoippW83wv9I", address: "臺北市文山區興旺里福興路80號", capacity: 166, hours: "未登載確切時段，建議洽詢園方", features: "三之三生命教育基金會承辦，中大型非營利", core: false, has2yr: false, lat: 25.004899, lng: 121.549743 },
-        { id: "k9", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市萃湖非營利幼兒園", placeId: "ChIJ0X6i03SrQjQRZJteoKU2lEI", address: "臺北市文山區明義里興隆路四段42巷11號1.2樓（興隆社宅E區）", capacity: 112, hours: "標示週一二四 07:30–18:30、週三至18:00（週五收托待確認）", features: "114學年度新成立，仁德醫專承辦，設2歲專班1班（16名）+3–5歲4班（96名）", core: false, has2yr: true, lat: 24.988067, lng: 121.558693 },
-        { id: "k10", stage: "kinder", cat: "nonprofit-kinder", name: "文修非營利幼兒園", placeId: "ChIJ8ZqVSByqQjQR_6egNpWFIO0", address: "羅斯福路五段155號（115簡章另載興隆路一段68號，接送出入口待確認）", capacity: 112, hours: "未登載確切時段，建議電洽", features: "三之三承辦，設2歲專班1班（16名）+3–5歲4班（96名）", core: false, has2yr: true, lat: 25.003743, lng: 121.538886 },
-        { id: "k11", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市樟新非營利幼兒園", placeId: "ChIJXeO82-YBaDQRCN772WFfH5Q", address: "臺北市文山區樟新里一壽街22號", capacity: 216, hours: "週一至週五 07:30–17:00（延托請洽園方）", features: "大型非營利，115簡章設2歲專班3班（48名）+3–5歲7班（168名）", core: false, has2yr: true, lat: 24.979711, lng: 121.556273 },
-        { id: "k12", stage: "kinder", cat: "quasi-kinder", name: "臺北市私立快樂諾貝兒幼兒園", placeId: "ChIJP3dMUkOrQjQRilphNIno4PQ", address: "臺北市文山區興業里興隆路二段222-2號2樓", capacity: 40, hours: "標示 09:00–17:00，早托與延托請參觀確認", features: "興隆路二段主幹道上，距離301巷近，準公共", core: true, has2yr: false, lat: 25.001343, lng: 121.552828 },
-        { id: "k13", stage: "kinder", cat: "quasi-kinder", name: "私立諾貝兒幼兒園", placeId: "ChIJA44qGhqqQjQRqldhA5cB1V0", address: "臺北市文山區興邦里興隆路二段203巷112號（112及114號1樓）", capacity: 22, hours: "週一至週五 07:30–17:00", features: "小班制社區型準公共，無娃娃車", core: true, has2yr: false, lat: 25.003323, lng: 121.547286 },
-        { id: "k14", stage: "kinder", cat: "quasi-kinder", name: "臺北市私立清華幼兒園", placeId: "ChIJx1LiyBOqQjQRRccY90Q78D4", address: "臺北市文山區興得里興隆路三段36巷9弄2號", capacity: 39, hours: "週一至週五 07:30–18:00", features: "興隆路三段前段巷內，中小型準公共", core: true, has2yr: false, lat: 24.999908, lng: 121.555290 },
-        { id: "k15", stage: "kinder", cat: "quasi-kinder", name: "阿布格幼兒園", placeId: "ChIJTbgvhd8BaDQRdXPZ34gXTxA", address: "臺北市文山區順興里興隆路四段173號", capacity: 91, hours: "標示 09:00–19:00，公開資料載無課後留園，請向園方確認", features: "113–115學年度準公共合約，1–2樓規模較大", core: false, has2yr: false, lat: 24.983829, lng: 121.562065 },
-        { id: "k16", stage: "kinder", cat: "quasi-kinder", name: "私立文山幼兒園（YMCA）", placeId: "ChIJpy0WD_0BaDQR4WZnyemguPQ", address: "臺北市文山區試院里和興路2號", capacity: 228, hours: "未登載確切時段，建議洽詢", features: "YMCA附設，大型準公共", core: false, has2yr: false, lat: 24.986309, lng: 121.545883 },
-        { id: "k17", stage: "kinder", cat: "priv-kinder", name: "臺北市私立和楓園幼兒園", placeId: "ChIJU_Bm4xOqQjQRVBh89NdLHrI", address: "臺北市文山區興泰里辛亥路四段252巷1號", capacity: 40, hours: "週一至週五 07:30–18:30", features: "與301巷同屬興泰里，地緣極近，設有幼幼班", core: true, has2yr: true, lat: 25.001442, lng: 121.554463 },
-        { id: "k18", stage: "kinder", cat: "priv-kinder", name: "台北市私立何嘉仁興隆幼兒園", placeId: "ChIJ0UUR3xOqQjQR7LdXQC31EKU", address: "臺北市文山區興業里興隆路二段252號2樓", capacity: 150, hours: "地圖營業時間疑誤植，實際收托與延托請直接確認", features: "鄰近301巷口，連鎖美語體系一般私幼", core: true, has2yr: false, lat: 25.000683, lng: 121.554258 },
-        { id: "k19", stage: "kinder", cat: "priv-kinder", name: "臺北市私立靜心高中附設幼兒園", placeId: "ChIJQYqgsxqqQjQRQGTHvHIOXno", address: "臺北市文山區興福里興隆路二段46號", capacity: 410, hours: "週一至週五 08:00–18:00", features: "大型私校附幼，雙語或直升體系代表園所", core: true, has2yr: false, lat: 24.998960, lng: 121.546672 }
-      ];
+      let INDEX_DATA = null;
+      let POLICY = null;
+      let INSTITUTIONS = [];
+      let INST_MAP = {};
+      let CAT_FEE_DEFAULTS = {};
+      let PENALTY_AUDIT_DATE = "";
+      let PENALTY_DATA = {};
+      let CHECKLIST_PHASES = [];
+      let PRESETS = {};
+      let ROADMAP_STEPS = [];
+      let HOME = {
+        city: "taipei",
+        cityName: "臺北市",
+        district: "wenshan",
+        districtName: "文山區",
+        village: "興泰里",
+        displayLabel: "興隆路二段 301 巷",
+        label: "臺北市文山區興泰里（興隆路二段 301 巷）",
+        shortLabel: "興泰里",
+        lat: 25.002267,
+        lng: 121.553617,
+        coreRadiusM: 1000
+      };
 
       function haversineM(lat1, lng1, lat2, lng2) {
         const R = 6371000;
@@ -2900,237 +2912,86 @@
         const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
         return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
       }
-      INSTITUTIONS.forEach((inst) => {
-        inst.distM = haversineM(HOME.lat, HOME.lng, inst.lat, inst.lng);
-        inst.walkMin = Math.max(1, Math.round((inst.distM * 1.25) / 75));
-        inst.mapLat = inst.mapLat || inst.lat;
-        inst.mapLng = inst.mapLng || inst.lng;
-      });
-      const INST_MAP = Object.fromEntries(INSTITUTIONS.map((x) => [x.id, x]));
 
-      const CAT_FEE_DEFAULTS = {
-        "public-infant": {
-          summary: "月費 $11,000（免註冊費）· 補助後第 1 胎 $1,500",
-          flowShort: "先繳後撥",
-          flowLabel: "先全額繳費 → 撥入戶頭",
-          flowType: "reimburse",
-          tuition: "北市統一月費 11,000 元（含餐點副食品，免註冊費）；第 1 胎中央 7,000＋北市 2,500＝9,500 元，淨自付 1,500 元；第 2 胎起淨自付 0 元。",
-          billing: "按月先全額繳交給中心；送托日起 15 日內送件，社會局於次月底前撥入家長帳戶。",
-          aftercare: "日間托育約 07:30–17:30；延托與逾時費依各中心社會局核定鐘點另計。",
-          source: "臺北市社會局公托收費基準（2026/07 新制）"
-        },
-        "home-infant": {
-          summary: "月費 $14,500（免註冊費）· 補助後第 1 胎上限 $1,500",
-          flowShort: "先繳後撥",
-          flowLabel: "先全額繳費 → 撥入戶頭",
-          flowType: "reimburse",
-          tuition: "北市統一月費 14,500 元（含餐點副食品，免註冊費）；2026/07 起北市補助調高至 6,000 元，第 1 胎淨自付上限 1,500 元，第 2 胎起 0 元。",
-          billing: "按月先全額繳交給家園；送托 15 日內申請，社會局次月底前撥款至家長帳戶。",
-          aftercare: "日間約 07:30–17:30（部分至 17:30 截止）；雙薪家庭參觀時請確認延托彈性與計費。",
-          source: "臺北市社會局小家園收費基準（2026/07 新制）"
-        },
-        "quasi-infant": {
-          summary: "月費上限 $22,500（免註冊費）· 第 1 胎月費淨 $1,500",
-          flowShort: "先繳後撥",
-          flowLabel: "先全額繳費 → 撥入戶頭",
-          flowType: "reimburse",
-          tuition: "文山區日間月費上限 22,500 元（免註冊費，部分另計副食品／雜費）；2026/07 起中央 13,000＋北市 8,000＝21,000 元，第 1 胎月費淨自付 1,500 元（含雜費或全市高標約 1,500–2,500 元），第 2 胎起 0 元。",
-          billing: "按月先全額繳付給中心；送托 15 日內由機構送件，補助次月底前撥入戶頭（建議預留 1–2 個月週轉金）。",
-          aftercare: "北市準公延托上限：17:30–18:30 約 65 元／半hr（包月約 550–1,100 元）、18:30–19:00 約 85 元／半hr、逾 19:00 約 95 元／半hr。",
-          source: "臺北市準公共托嬰簽約與延托基準（2026/07 新制）"
-        },
-        "priv-infant": {
-          summary: "全額約 $18,000–25,000/月 · 中央津貼 $5,000 起",
-          flowShort: "先繳後撥",
-          flowLabel: "先全額繳費 → 撥入戶頭",
-          flowType: "reimburse",
-          tuition: "未簽約準公者依園方核備收費（月費約 18,000–25,000 元，部分另計副食品／雜費）；中央育兒津貼第 1 胎 5,000、第 2 胎 6,000、第 3 胎 7,000 元。",
-          billing: "按月或分期先全額繳付給園方；育兒津貼由政府按月撥入家長帳戶。",
-          aftercare: "延托時段、逾時計費及當年度是否加入準公共，須於預約參觀時逐項確認。",
-          source: "衛福部育兒津貼基準（個別費率依參觀簡章）"
-        },
-        "public-kinder": {
-          summary: "第 1 胎月繳上限 $1,000 · 免註冊費 · 平日延托 $35/hr",
-          flowShort: "直扣免墊",
-          flowLabel: "帳單直扣（免代墊）",
-          flowType: "deduct",
-          tuition: "第 1 胎月繳上限 1,000 元，第 2 胎起真免繳費（免註冊費，含學雜、材料、活動與餐點）；保險、交通與延托另計。",
-          billing: "園方繳費單直接扣抵差額，家長免申請、免代墊，差額由教育局直撥園方。",
-          aftercare: "平日 16:00–18:00 定額 35 元／hr（臨托 50 元／hr）；18:00–18:30 北市加碼 20 元／半hr；寒暑假加托固定 2,000 元／月（或 120 元／日）。",
-          source: "臺北市公立幼兒園及延長照顧定額收費標準"
-        },
-        "nonprofit-kinder": {
-          summary: "第 1 胎月繳上限 $2,000 · 免註冊費 · 無寒暑假",
-          flowShort: "直扣免墊",
-          flowLabel: "帳單直扣（免代墊）",
-          flowType: "deduct",
-          tuition: "第 1 胎月繳上限 2,000 元、第 2 胎 1,000 元、第 3 胎起真免繳費（免註冊費，含學雜餐點）；保險與延托另計。",
-          billing: "按月於園方繳費單直接扣抵差額，免代墊、免申請，差額由政府直撥法人機構。",
-          aftercare: "無寒暑假，核心收托多至 17:00；17:00 後延長照顧定額 35 元／hr（臨托 50 元／hr），停托日加托 100 元／日。",
-          source: "臺北市非營利幼兒園收費與延長照顧標準"
-        },
-        "quasi-kinder": {
-          summary: "第 1 胎月繳上限 $3,000 · 無寒暑假 · 延托依園方報備",
-          flowShort: "直扣免墊",
-          flowLabel: "帳單直扣（免代墊）",
-          flowType: "deduct",
-          tuition: "第 1 胎月繳上限 3,000 元、第 2 胎 2,000 元、第 3 胎 1,000 元（免註冊費差額，含學雜餐點）；保險、娃娃車與延托依園方核備另計。",
-          billing: "按月由園方帳單直接扣抵至上限，家長免代墊；留意 113–115 學年度 3 學年換約效期。",
-          aftercare: "無寒暑假；課後延托（多為 17:00／18:00 後）費率與是否開辦依各園向教育局報備標準，參觀時確認。",
-          source: "教育部準公共幼兒園收費規範（細項依園方簡章）"
-        },
-        "priv-kinder": {
-          summary: "依學期註冊＋月費計收 · 補助事後撥入戶頭",
-          flowShort: "先繳後撥",
-          flowLabel: "先全額繳費 → 撥入戶頭",
-          flowType: "reimburse",
-          tuition: "每學期（6 個月）收註冊學雜費＋每月代辦費；符合資格可領中央 5,000 元／月起，稅率未達 20% 疊加北市「寶貝我愛你」最高 26,000 元／學期。",
-          billing: "先全額繳交給園方；中央津貼按月、北市「寶貝我愛你」按學期撥入家長帳戶。",
-          aftercare: "無寒暑假；課後延托、娃娃車與才藝費依園方核備標準另計，參觀時索取完整學期收費表。",
-          source: "臺北市私立幼兒園補助規範（細項依各園簡章）"
-        }
-      };
+      async function fetchJson(url) {
+        const res = await fetch(url, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
+        return res.json();
+      }
 
-      const INST_FEE_OVERRIDES = {
-        i1: { phone: "(02) 2236-1388" },
-        i2: { phone: "(02) 2939-6608" },
-        i3: { phone: "(02) 2937-4896" },
-        i4: { phone: "(02) 8663-5692" },
-        i5: { phone: "(02) 8931-5966" },
-        i6: { phone: "(02) 2230-2627" },
-        i7: { phone: "(02) 2930-0388" },
-        i8: { phone: "(02) 2236-0298" },
-        i9: { phone: "(02) 2931-1099" },
-        i10: { phone: "(02) 2930-3666" },
-        i11: { phone: "(02) 2938-6090" },
-        i12: { phone: "(02) 2937-6901" },
-        i13: { phone: "(02) 2236-0369" },
-        i14: { phone: "(02) 2937-6902" },
-        k1: { phone: "(02) 2932-9431 轉 65" },
-        k2: { phone: "(02) 2932-3131 轉 115" },
-        k3: { phone: "(02) 2239-3070 轉 170" },
-        k4: { phone: "(02) 8932-1312" },
-        k5: { phone: "(02) 2939-5526" },
-        k6: { phone: "(02) 2930-4824" },
-        k7: { phone: "(02) 8931-0180" },
-        k8: { phone: "(02) 2930-6640" },
-        k9: { phone: "(02) 2939-0558" },
-        k10: { phone: "(02) 2935-5633" },
-        k11: { phone: "(02) 8661-2696" },
-        k12: { phone: "(02) 2930-1241" },
-        k13: { phone: "(02) 2935-1301" },
-        k14: { phone: "(02) 2931-1714" },
-        k15: { phone: "(02) 8661-3011" },
-        k16: { phone: "(02) 2236-2817" },
-        k17: {
-          phone: "(02) 2930-1345",
-          summary: "均攤月費約 $13,000–14,500 · 延托約 $2,200/月（實查）",
-          tuition: "學費約 15,000–27,000 元＋雜費約 3,600–15,600 元／學期；月代辦費（材料 2,800＋活動 1,140＋午餐 2,000＋點心 1,200），均攤月費約 13,000–14,500 元（補助前）。",
-          billing: "學雜費按學期繳納、代辦費按月繳納（先全額繳付）；再領中央津貼 5,000 元起／月，稅率未達 20% 疊加北市「寶貝我愛你」最高 26,000 元／學期。",
-          aftercare: "平日收托 07:30–18:30（無寒暑假）；核定課後延托約 2,200 元／月，設幼幼班。",
-          source: "全國教保資訊網核備收費公開資料（實查）"
-        },
-        k18: {
-          phone: "(02) 2931-0584",
-          summary: "均攤月費約 $18,000–20,500 · 延托約 $2,300/月（實查）",
-          tuition: "全日班每學期總額約 10–11 萬元（含註冊學費、雜費與月代辦費），均攤月費約 18,000–20,500 元（補助前）；教材與外師分級依班別另計。",
-          billing: "註冊費按學期整筆繳納、月費按月繳納（先全額繳付）；符合資格後由中央按月、北市「寶貝我愛你」按學期撥款入戶頭。",
-          aftercare: "無寒暑假；課後延托約 2,300 元／月；娃娃車單趟約 1,800 元／雙趟約 2,500 元／月（依當期簡章）。",
-          source: "全國教保資訊網與公開核備收費資料（實查）"
-        },
-        k19: {
-          phone: "(02) 2932-3118 轉 514",
-          summary: "核定月均約 $22,393–23,578 · 每學期整筆繳納（實查）",
-          tuition: "公開核定平均月費（含註冊學雜與餐點）：3 歲班約 23,578 元、4 歲班約 22,393 元、5 歲班約 22,882 元（補助前）；雙語／校服／才藝營隊另計。",
-          billing: "採每學期開學前整筆繳納（先全額支付）；再申請中央育兒津貼／5 歲補助與符合稅率資格之北市補助事後撥入戶頭。",
-          aftercare: "核心時段 08:00–18:00；課後延托、交通校車與寒暑假營隊依校方當期簡章另計。",
-          source: "全國教保資訊網公開核定月均收費（實查）"
+      async function loadAreaBundle(cityId, districtId) {
+        if (!INDEX_DATA) {
+          INDEX_DATA = await fetchJson("./data/index.json");
         }
-      };
+        const cityCfg = INDEX_DATA.cities[cityId] || INDEX_DATA.cities[INDEX_DATA.defaultLocation.city];
+        const resolvedCityId = INDEX_DATA.cities[cityId] ? cityId : INDEX_DATA.defaultLocation.city;
+        const distCfg = cityCfg.districts[districtId] || cityCfg.districts[Object.keys(cityCfg.districts)[0]];
+        const resolvedDistId = cityCfg.districts[districtId] ? districtId : Object.keys(cityCfg.districts)[0];
+
+        // Load primary district + any configured neighbor districts for borderless lookup
+        const targetDistIds = [resolvedDistId, ...(distCfg.neighbors || [])].filter((d) => cityCfg.districts[d]);
+        const [policyRes, ...shardResults] = await Promise.all([
+          fetchJson(cityCfg.policyFile),
+          ...targetDistIds.flatMap((dId) => [
+            fetchJson(cityCfg.districts[dId].institutionsFile),
+            fetchJson(cityCfg.districts[dId].penaltiesFile)
+          ])
+        ]);
+
+        POLICY = policyRes;
+        CAT_FEE_DEFAULTS = POLICY.feeDefaults || {};
+        CHECKLIST_PHASES = POLICY.checklistPhases || [];
+        PRESETS = POLICY.presets || {};
+        ROADMAP_STEPS = POLICY.roadmapSteps || [];
+
+        const mergedInst = [];
+        const seenIds = new Set();
+        const mergedPen = {};
+        let latestAudit = "";
+        for (let i = 0; i < targetDistIds.length; i++) {
+          const instShard = shardResults[i * 2];
+          const penShard = shardResults[i * 2 + 1];
+          (instShard.institutions || []).forEach((item) => {
+            if (!seenIds.has(item.id)) {
+              seenIds.add(item.id);
+              mergedInst.push({ ...item, mapLat: item.mapLat || item.lat, mapLng: item.mapLng || item.lng });
+            }
+          });
+          if (penShard && penShard.records) {
+            Object.assign(mergedPen, penShard.records);
+          }
+          if (penShard && penShard.auditDate && penShard.auditDate > latestAudit) {
+            latestAudit = penShard.auditDate;
+          }
+        }
+        INSTITUTIONS = mergedInst;
+        INST_MAP = Object.fromEntries(INSTITUTIONS.map((x) => [x.id, x]));
+        PENALTY_DATA = mergedPen;
+        PENALTY_AUDIT_DATE = latestAudit || (INDEX_DATA.updatedAt || "").slice(0, 7).replace("-", "/");
+        return { city: resolvedCityId, district: resolvedDistId };
+      }
+
+      function recomputeDistances() {
+        const radius = HOME.coreRadiusM || 1000;
+        INSTITUTIONS.forEach((inst) => {
+          inst.distM = haversineM(HOME.lat, HOME.lng, inst.lat, inst.lng);
+          inst.walkMin = Math.max(1, Math.round((inst.distM * 1.25) / 75));
+          inst.core = inst.distM <= radius;
+        });
+      }
 
       function getFeeInfo(inst) {
-        return { ...CAT_FEE_DEFAULTS[inst.cat], ...(INST_FEE_OVERRIDES[inst.id] || {}) };
+        return {
+          ...(CAT_FEE_DEFAULTS[inst.cat] || {}),
+          ...(inst.phone ? { phone: inst.phone } : {}),
+          ...(inst.feeOverride || {})
+        };
       }
       function telHref(phone) {
         const m = String(phone || "").match(/\(?0\d\)?[\s-]*\d{3,4}[\s-]*\d{4}/);
         const main = m ? m[0].replace(/[^0-9]/g, "") : String(phone || "").replace(/[^0-9+]/g, "");
         return `tel:${main}`;
       }
-
-      /* Official penalty audit snapshot (as of 2026/12):
-         Levels:
-         - severe:  安全紅線（不當對待／體罰／不適任人員／停招等）
-         - quality: 照護品質／財務／交通（超收、師生比不符、未具資格人員、費用超收、違規幼童車）
-         - admin:   一般行政程序或 5 年以上歷史紀錄 */
-      const PENALTY_AUDIT_DATE = "2026/12";
-      const PENALTY_DATA = {
-        k3: {
-          level: "severe",
-          badgeText: "不當對待裁罰",
-          records: [
-            {
-              date: "2025-08",
-              level: "severe",
-              levelLabel: "安全警示",
-              detail: "教保服務人員違反《教保服務人員條例》第 33 條第 1 項（認定為非屬情節重大之不當對待行為），行為人處罰鍰 6,000–12,000 元並公布姓名；機構負責人亦受連帶處分。"
-            }
-          ]
-        },
-        k18: {
-          level: "quality",
-          badgeText: "品質裁罰 · 2 筆",
-          records: [
-            {
-              date: "2026-09-02",
-              level: "quality",
-              levelLabel: "照護品質",
-              detail: "違反《幼照法》第 16 條第 4 項（班級師生比不符規定），處罰鍰 60,000 元（北市教前字第1153096364號）。"
-            },
-            {
-              date: "2025-11-20",
-              level: "admin",
-              levelLabel: "行政程序",
-              detail: "違反《幼照法》第 15 條（進用教職員未依規定報地方主管機關備查），處罰鍰 50,000 元（北市教前字第1143115732號）。"
-            }
-          ]
-        },
-        k19: {
-          level: "quality",
-          badgeText: "收費／交通裁罰 · 3 筆",
-          records: [
-            {
-              date: "2025-04-01",
-              level: "quality",
-              levelLabel: "收費超收",
-              detail: "違反《幼照法》第 43 條第 3 項（收費超過備查數額及項目），處罰鍰 60,000 元（北市教前字第1143050447號）。"
-            },
-            {
-              date: "2025-04-01",
-              level: "admin",
-              levelLabel: "行政程序",
-              detail: "違反《幼照法》第 43 條第 3 項（收費數額未報地方主管機關備查），處罰鍰 60,000 元（北市教前字第1143050447號）。"
-            },
-            {
-              date: "2021-01-20",
-              level: "quality",
-              levelLabel: "交通車",
-              detail: "違反《幼照法》第 26 條第 2 項（以未經核准之幼童專用車輛載運幼兒），處罰鍰 6,000 元並限期改善（北市教前字第1103001077號；2018 年亦有同類處分）。"
-            }
-          ]
-        },
-        k16: {
-          level: "admin",
-          badgeText: "歷史裁罰 · 1 筆",
-          records: [
-            {
-              date: "2020-09-08",
-              level: "admin",
-              levelLabel: "歷史紀錄",
-              detail: "違反《教保服務人員條例》第 26 條第 2 項（以未具教保資格人員從事教保服務），處罰鍰 12,000 元並限期改善（2021–2026 年查無新裁罰）。"
-            }
-          ]
-        }
-      };
 
       function getPenaltyInfo(inst) {
         return PENALTY_DATA[inst.id] || null;
@@ -3168,40 +3029,47 @@
         `;
       }
 
-      const CHECKLIST_PHASES = [
-        {
-          title: "階段一｜孕期至寶寶出生滿月",
-          items: [
-            { id: "c1", text: "確認設籍文山區興泰里，出生後儘速報戶口取得身分證字號" },
-            { id: "c2", text: "選定「1 家大公托＋1 家小家園」送出北市公托線上候補登記", linkLabel: "臺北育兒網 ↗", linkUrl: "https://welfare.gov.taipei/Kids/" },
-            { id: "c3", text: "提早 6–12 個月預約 2–3 家核心準公托／私托參觀卡位", linkLabel: "托育媒合平臺 ↗", linkUrl: "https://ncwisweb.sfaa.gov.tw/home/index" }
-          ]
-        },
-        {
-          title: "階段二｜送托前 3–6 個月",
-          items: [
-            { id: "c4", text: "追蹤每年 7 月下旬公托年度候補抽籤、8 月公告與 9 月遞補", linkLabel: "臺北育兒網 ↗", linkUrl: "https://welfare.gov.taipei/Kids/" },
-            { id: "c5", text: "簽約核實準公合約效期、延托費、副食品與裁罰改善情形", linkLabel: "CRC 違規專區 ↗", linkUrl: "https://crc.sfaa.gov.tw/" },
-            { id: "c6", text: "完成預防接種並排妥 1–2 週入托適應期輪流請假分工" }
-          ]
-        },
-        {
-          title: "階段三｜滿 1.5–2 歲銜接期",
-          items: [
-            { id: "c7", text: "每年冬季查核「全國教保資訊網」隔年 2 歲專班開班名單", linkLabel: "全國教保資訊網 ↗", linkUrl: "https://www.ece.moe.edu.tw" },
-            { id: "c8", text: "實地參觀候選幼兒園，核實 16:00 後延托與寒暑假方案" },
-            { id: "c9", text: "若以準公幼或私幼作保底，提前向園方預約報名卡位" }
-          ]
-        },
-        {
-          title: "階段四｜每年 5 月抽籤與入園",
-          items: [
-            { id: "c10", text: "5 月下旬登入「招生 e 點通」同時登記 1 家公幼＋1 家非營利", linkLabel: "招生 e 點通 ↗", linkUrl: "https://kid-online.tp.edu.tw" },
-            { id: "c11", text: "正取擇一報到，同步辦理原托嬰退托或延托空窗銜接" },
-            { id: "c12", text: "確認當年度中央育兒津貼、北市「寶貝我愛你」或 5 歲補助", linkLabel: "助您好孕入口 ↗", linkUrl: "https://born.taipei/" }
-          ]
-        }
-      ];
+      function renderSubsidyTable() {
+        const tbody = document.getElementById("subsidyTableBody");
+        if (!tbody || !POLICY || !Array.isArray(POLICY.subsidyTable)) return;
+        tbody.innerHTML = POLICY.subsidyTable.map((row) => {
+          const tagCls = row.stage === "infant" ? "tag-infant" : "tag-kinder";
+          const flowCls = row.flowType === "deduct" ? "deduct" : "reimburse";
+          return `
+            <tr>
+              <td class="sub-stage-cell">
+                <span class="sub-age">${escapeHtml(row.ageLabel)}</span>
+                <span class="sub-tag ${tagCls}" style="--tag-c:var(--cat-${row.cat});">${escapeHtml(row.tagLabel)}</span>
+              </td>
+              <td>
+                <span class="sub-num">${row.centralPrimary}</span>
+                <span class="sub-muted">${row.centralSub}</span>
+              </td>
+              <td>
+                <span class="sub-num">${row.localPrimary}</span>
+                <span class="sub-muted">${row.localSub}</span>
+              </td>
+              <td>
+                <span class="sub-num">${row.netPrimary}</span>
+                <span class="sub-muted">${row.netSub}</span>
+                <span class="flow-pill ${flowCls}">${escapeHtml(row.flowLabel)}</span>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function syncStageCounts() {
+        const total = INSTITUTIONS.length;
+        const inf = INSTITUTIONS.filter((i) => i.stage === "infant").length;
+        const kin = INSTITUTIONS.filter((i) => i.stage === "kinder").length;
+        const btnAll = document.querySelector('#stageSeg button[data-stage="all"]');
+        const btnInf = document.querySelector('#stageSeg button[data-stage="infant"]');
+        const btnKin = document.querySelector('#stageSeg button[data-stage="kinder"]');
+        if (btnAll) btnAll.textContent = `全部 ${total}`;
+        if (btnInf) btnInf.textContent = `托嬰 ${inf}`;
+        if (btnKin) btnKin.textContent = `幼園 ${kin}`;
+      }
 
       /* =========================================================
        * 3. SHARED STATE (SHARED WITH ORIGINAL GUIDE VERSION)
@@ -3211,33 +3079,208 @@
         favs: [],
         notes: {},
         checks: {},
+        location: null,
         roadmap: {
           birthMonth: "2026-10", enrollMonth: "2027-04", birthOrder: "1", taxBracket: "under20",
           step1: "public-infant", step2: "age2", step3: "public-kinder", step4: "stay"
         }
       };
 
-      function loadState() {
+      function readRawSavedState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return structuredClone(DEFAULT_STATE);
-          const p = JSON.parse(raw);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function loadState() {
+        try {
+          const p = readRawSavedState();
+          if (!p) return structuredClone(DEFAULT_STATE);
           return {
             favs: Array.isArray(p.favs) ? p.favs.filter((id) => INST_MAP[id]) : [],
             notes: p.notes && typeof p.notes === "object" ? p.notes : {},
             checks: p.checks && typeof p.checks === "object" ? p.checks : {},
+            location: p.location && typeof p.location === "object" ? p.location : null,
             roadmap: { ...DEFAULT_STATE.roadmap, ...(p.roadmap || {}) }
           };
         } catch (e) { return structuredClone(DEFAULT_STATE); }
       }
-      let appState = loadState();
+      let appState = structuredClone(DEFAULT_STATE);
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
       }
 
-      window.addEventListener("storage", (e) => {
+      function resolveHomeFromLoc(loc) {
+        const def = INDEX_DATA.defaultLocation;
+        const cityId = (loc && loc.city && INDEX_DATA.cities[loc.city]) ? loc.city : def.city;
+        const cityCfg = INDEX_DATA.cities[cityId];
+        const distId = (loc && loc.district && cityCfg.districts[loc.district]) ? loc.district : def.district;
+        const distCfg = cityCfg.districts[distId];
+        const villageName = (loc && loc.village) ? loc.village : def.village;
+        const vilObj = (distCfg.villages || []).find((v) => v.name === villageName) || (distCfg.villages || [])[0];
+        const isDefaultSpot = !loc || (loc.useDefaultExact && cityId === def.city && distId === def.district && villageName === def.village);
+        const lat = isDefaultSpot ? def.lat : (vilObj ? vilObj.lat : distCfg.center.lat);
+        const lng = isDefaultSpot ? def.lng : (vilObj ? vilObj.lng : distCfg.center.lng);
+        const customDisplay = loc ? String(loc.displayLabel || "").trim() : def.displayLabel;
+        const effVillage = vilObj ? vilObj.name : villageName;
+        const fullLabel = customDisplay && customDisplay !== effVillage
+          ? `${cityCfg.name}${distCfg.name}${effVillage}（${customDisplay}）`
+          : `${cityCfg.name}${distCfg.name}${effVillage}`;
+        const shortRaw = customDisplay || effVillage;
+        const shortLabel = shortRaw.length > 8 ? effVillage : shortRaw;
+        return {
+          city: cityId,
+          cityName: cityCfg.name,
+          district: distId,
+          districtName: distCfg.name,
+          village: effVillage,
+          displayLabel: customDisplay,
+          label: fullLabel,
+          shortLabel,
+          lat,
+          lng,
+          coreRadiusM: def.coreRadiusM || 1000,
+          isDefaultSpot
+        };
+      }
+
+      function syncLocationUi() {
+        const brandLabel = document.getElementById("brandLocLabel");
+        const sheetSum = document.getElementById("sheetLocSummary");
+        const brandTitle = document.getElementById("brandTitle");
+        if (brandTitle) brandTitle.textContent = `${HOME.districtName.replace(/區$/, "")}托育地圖`;
+        if (brandLabel) {
+          brandLabel.textContent = HOME.displayLabel && HOME.displayLabel !== HOME.village
+            ? `${HOME.displayLabel} · ${HOME.village}`
+            : `${HOME.districtName} ${HOME.village}`;
+        }
+        if (sheetSum) {
+          sheetSum.textContent = HOME.displayLabel && HOME.displayLabel !== HOME.village
+            ? `${HOME.districtName}・${HOME.village}（${HOME.displayLabel}）`
+            : `${HOME.districtName}・${HOME.village}`;
+        }
+      }
+
+      async function applyLocation(loc, opts = {}) {
+        const prevKey = `${HOME.city}:${HOME.district}`;
+        const nextCity = (loc && loc.city) || INDEX_DATA.defaultLocation.city;
+        const nextDist = (loc && loc.district) || INDEX_DATA.defaultLocation.district;
+        if (`${nextCity}:${nextDist}` !== prevKey) {
+          await loadAreaBundle(nextCity, nextDist);
+          syncStageCounts();
+          renderSubsidyTable();
+        }
+        HOME = resolveHomeFromLoc(loc);
+        recomputeDistances();
+        syncLocationUi();
+        if (opts.save !== false) {
+          appState.location = loc;
+          saveState();
+        }
+        if (opts.rerender !== false) {
+          renderExplore();
+          renderPocket();
+        }
+        try {
+          updateHomeMapLayers(opts.fly !== false);
+        } catch (err) {
+          pendingMapCenter = true;
+        }
+      }
+
+      function populateLocationModal() {
+        if (!INDEX_DATA) return;
+        const distSel = document.getElementById("locDistrictSelect");
+        const vilSel = document.getElementById("locVillageSelect");
+        const dispInput = document.getElementById("locDisplayInput");
+        const hint = document.getElementById("locMatchHint");
+
+        distSel.innerHTML = Object.entries(INDEX_DATA.cities).flatMap(([cId, cObj]) =>
+          Object.entries(cObj.districts).map(([dId, dObj]) =>
+            `<option value="${cId}:${dId}">${escapeHtml(cObj.name)}${escapeHtml(dObj.name)}</option>`
+          )
+        ).join("");
+        distSel.value = `${HOME.city}:${HOME.district}`;
+
+        function fillVillages(key, selectedVil) {
+          const [cId, dId] = key.split(":");
+          const distObj = INDEX_DATA.cities[cId].districts[dId];
+          const groups = {};
+          (distObj.villages || []).forEach((v) => {
+            const g = v.group || "全部里別";
+            (groups[g] = groups[g] || []).push(v);
+          });
+          vilSel.innerHTML = Object.entries(groups).map(([gName, arr]) =>
+            `<optgroup label="${escapeHtml(gName)}">${arr.map((v) =>
+              `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)}</option>`
+            ).join("")}</optgroup>`
+          ).join("");
+          if (selectedVil && (distObj.villages || []).some((v) => v.name === selectedVil)) {
+            vilSel.value = selectedVil;
+          }
+        }
+        fillVillages(distSel.value, HOME.village);
+        distSel.onchange = () => fillVillages(distSel.value, "");
+        dispInput.value = HOME.displayLabel || "";
+        hint.textContent = "";
+
+        dispInput.oninput = () => {
+          const txt = dispInput.value.trim();
+          const [cId, dId] = distSel.value.split(":");
+          const vils = (INDEX_DATA.cities[cId].districts[dId].villages || []);
+          const matched = txt ? vils.find((v) => txt.includes(v.name) || txt.includes(v.name.replace(/里$/, "") + "里")) : null;
+          if (matched) {
+            vilSel.value = matched.name;
+            hint.textContent = `✓ 已自動對應至「${matched.name}」中心點（不記錄門牌）`;
+          } else {
+            hint.textContent = txt ? "將以所選「里」中心點計算距離，文字僅作顯示標籤" : "";
+          }
+        };
+      }
+
+      function openLocationModal() {
+        if (!INDEX_DATA) return;
+        populateLocationModal();
+        document.getElementById("locationModal").classList.add("open");
+      }
+      window.__openLocationModal = openLocationModal;
+
+      function openLocationFromSheet(e) {
+        if (e) e.stopPropagation();
+        openFilterSheet(false);
+        openLocationModal();
+      }
+      document.getElementById("btnOpenLocationTop").addEventListener("click", openLocationModal);
+      document.getElementById("btnOpenLocationSheet").addEventListener("click", openLocationFromSheet);
+      document.getElementById("locBarSheet").addEventListener("click", openLocationFromSheet);
+      document.getElementById("locBarSheet").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLocationFromSheet(e); }
+      });
+      document.getElementById("btnCancelLocation").addEventListener("click", () => {
+        document.getElementById("locationModal").classList.remove("open");
+      });
+      document.getElementById("locationModal").addEventListener("click", (e) => {
+        if (e.target.id === "locationModal") e.target.classList.remove("open");
+      });
+      document.getElementById("btnResetLocation").addEventListener("click", async () => {
+        document.getElementById("locationModal").classList.remove("open");
+        await applyLocation(null, { fly: true, save: true });
+        showToast("已恢復預設基準位置（興泰里）");
+      });
+      document.getElementById("btnApplyLocation").addEventListener("click", async () => {
+        const [cId, dId] = document.getElementById("locDistrictSelect").value.split(":");
+        const village = document.getElementById("locVillageSelect").value;
+        const displayLabel = document.getElementById("locDisplayInput").value.trim();
+        document.getElementById("locationModal").classList.remove("open");
+        await applyLocation({ city: cId, district: dId, village, displayLabel, useDefaultExact: false }, { fly: true, save: true });
+        showToast(`📍 已切換基準至：${HOME.districtName} ${HOME.village}`);
+      });
+
+      window.addEventListener("storage", async (e) => {
         if (e.key === STORAGE_KEY) {
           appState = loadState();
+          await applyLocation(appState.location, { fly: false, save: false, rerender: false });
           syncRoadmapInputs();
           renderExplore();
           renderRoadmap();
@@ -3258,8 +3301,8 @@
         showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
       }
 
-      // Sync from URL hash if shared
-      (function importHash() {
+      // Sync from URL hash if shared (invoked during boot after data loads)
+      function importHash() {
         const h = window.location.hash || "";
         if (!h.startsWith("#sync=")) return;
         try {
@@ -3271,6 +3314,7 @@
               favs: Array.isArray(incoming.favs) ? incoming.favs.filter((id) => INST_MAP[id]) : [],
               notes: incoming.notes && typeof incoming.notes === "object" ? incoming.notes : {},
               checks: incoming.checks && typeof incoming.checks === "object" ? incoming.checks : {},
+              location: incoming.location && typeof incoming.location === "object" ? incoming.location : appState.location,
               roadmap: { ...DEFAULT_STATE.roadmap, ...(incoming.roadmap || {}) }
             };
             saveState();
@@ -3278,7 +3322,7 @@
           }
           history.replaceState(null, "", window.location.pathname + window.location.search);
         } catch (e) {}
-      })();
+      }
 
       /* =========================================================
        * 4. TAB NAVIGATION & MOBILE MAP/LIST SWITCHING
@@ -3294,7 +3338,13 @@
         document.querySelectorAll(".view-panel").forEach((el) => el.classList.toggle("active", el.id === `tab-${tabName}`));
         document.querySelectorAll("[data-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
         if (tabName === "explore" && map) {
-          setTimeout(() => map.invalidateSize(), 60);
+          setTimeout(() => {
+            map.invalidateSize();
+            if (pendingMapCenter && !mobileListMode) {
+              pendingMapCenter = false;
+              map.setView([HOME.lat, HOME.lng], 15, { animate: false });
+            }
+          }, 60);
         }
       }
       document.querySelectorAll("[data-tab]").forEach((btn) => {
@@ -3310,7 +3360,13 @@
           b.setAttribute("aria-selected", String(active));
         });
         if (!isList && map) {
-          setTimeout(() => map.invalidateSize(), 60);
+          setTimeout(() => {
+            map.invalidateSize();
+            if (pendingMapCenter) {
+              pendingMapCenter = false;
+              map.setView([HOME.lat, HOME.lng], 15, { animate: false });
+            }
+          }, 60);
         }
       }
       function updateMobileSwitchCounts(count) {
@@ -3386,12 +3442,50 @@
           iconSize: [56, 34], iconAnchor: [28, 33], popupAnchor: [0, -32], tooltipAnchor: [0, -30]
         });
       }
+      let homeMarker = null;
+      let pendingMapCenter = false;
       function createHomeIcon() {
         return L.divIcon({
-          html: `<div class="home-marker"><div class="home-pulse"></div><div class="home-core">🏠</div><div class="home-label">我家 301巷</div></div>`,
+          html: `<div class="home-marker"><div class="home-pulse"></div><div class="home-core">🏠</div><div class="home-label">${escapeHtml(HOME.shortLabel)}</div></div>`,
           className: "home-pin-icon",
-          iconSize: [68, 54], iconAnchor: [34, 17], popupAnchor: [0, -18]
+          iconSize: [76, 54], iconAnchor: [38, 17], popupAnchor: [0, -18]
         });
+      }
+      function buildHomePopupHtml() {
+        return `
+          <div>
+            <strong>🏠 距離基準（${escapeHtml(HOME.village)}）</strong>
+            <div style="margin-top:3px;font-size:12px;color:var(--text-secondary);">${escapeHtml(HOME.label)}</div>
+            <div style="margin-top:8px;">
+              <button class="btn btn-sm" type="button" onclick="window.__openLocationModal()">📍 切換基準里</button>
+            </div>
+          </div>
+        `;
+      }
+      function updateHomeMapLayers(shouldFly) {
+        if (!map || !ringsLayer) return;
+        ringsLayer.clearLayers();
+        L.circle([HOME.lat, HOME.lng], { radius: 500, color: "#0f766e", weight: 1.7, dashArray: "6 6", fillColor: "#0f766e", fillOpacity: 0.05, interactive: false }).addTo(ringsLayer);
+        L.circle([HOME.lat, HOME.lng], { radius: HOME.coreRadiusM || 1000, color: "#575752", weight: 1.3, dashArray: "4 8", fillOpacity: 0.015, interactive: false }).addTo(ringsLayer);
+        if (homeMarker) {
+          homeMarker.setLatLng([HOME.lat, HOME.lng]);
+          homeMarker.setIcon(createHomeIcon());
+          homeMarker.setPopupContent(buildHomePopupHtml());
+        } else {
+          homeMarker = L.marker([HOME.lat, HOME.lng], { icon: createHomeIcon(), zIndexOffset: 900 })
+            .addTo(map)
+            .bindPopup(buildHomePopupHtml());
+        }
+        if (shouldFly) {
+          const mapEl = document.getElementById("map");
+          const mapVisible = !!(mapEl && mapEl.offsetWidth > 0 && mapEl.offsetHeight > 0);
+          if (mapVisible) {
+            pendingMapCenter = false;
+            map.flyTo([HOME.lat, HOME.lng], 15, { duration: 0.45 });
+          } else {
+            pendingMapCenter = true;
+          }
+        }
       }
       function buildPopupHtml(inst) {
         const cat = CAT_MAP[inst.cat];
@@ -3436,10 +3530,7 @@
           tl.addTo(map);
 
           ringsLayer = L.layerGroup().addTo(map);
-          L.circle([HOME.lat, HOME.lng], { radius: 500, color: "#0f766e", weight: 1.7, dashArray: "6 6", fillColor: "#0f766e", fillOpacity: 0.05, interactive: false }).addTo(ringsLayer);
-          L.circle([HOME.lat, HOME.lng], { radius: 1000, color: "#575752", weight: 1.3, dashArray: "4 8", fillOpacity: 0.015, interactive: false }).addTo(ringsLayer);
-          L.marker([HOME.lat, HOME.lng], { icon: createHomeIcon(), zIndexOffset: 900 }).addTo(map)
-            .bindPopup(`<strong>🏠 住家中心點</strong><br>${HOME.label}`);
+          updateHomeMapLayers(false);
           markersLayer = L.layerGroup().addTo(map);
         } catch (e) { mapEl.style.display = "none"; fb.style.display = "block"; }
       }
@@ -3762,15 +3853,8 @@
       };
 
       /* =========================================================
-       * 6. TAB 2: 0-6 ROADMAP ENGINE
+       * 6. TAB 2: 0-6 ROADMAP ENGINE (DRIVEN BY POLICY JSON)
        * ========================================================= */
-      const PRESETS = {
-        public: { step1: "public-infant", step2: "age2", step3: "public-kinder", step4: "stay" },
-        steady: { step1: "quasi-infant", step2: "age3", step3: "nonprofit-kinder", step4: "stay" },
-        dual: { step1: "home-infant", step2: "age2", step3: "nonprofit-kinder", step4: "stay" },
-        hybrid: { step1: "quasi-infant", step2: "age2", step3: "priv-kinder", step4: "to-public" },
-        bilingual: { step1: "priv-infant", step2: "age2", step3: "priv-kinder", step4: "stay" }
-      };
       const STEP_LABELS = {
         "public-infant": "大公托", "home-infant": "小家園", "quasi-infant": "準公托", "priv-infant": "一般私托", "home-care": "自顧／保母",
         "public-kinder": "公幼", "nonprofit-kinder": "非營利", "quasi-kinder": "準公幼", "priv-kinder": "一般私幼"
@@ -3780,20 +3864,33 @@
       function fmtYM(y, m) { return `${y} 年 ${String(m).padStart(2, "0")} 月`; }
       function fmtMoney(n) { return `NT$ ${Math.round(n).toLocaleString("zh-TW")}`; }
       function estInfant(t, o) {
-        o = Number(o);
-        if (t === "public-infant") return o === 1 ? 1500 : 0;
-        if (t === "home-infant") return o === 1 ? 1500 : 0;
-        if (t === "quasi-infant") return o === 1 ? 1500 : 0;
-        if (t === "priv-infant") return Math.max(0, 21000 - (o === 1 ? 5000 : o === 2 ? 6000 : 7000));
-        return o === 1 ? 3500 : o === 2 ? 1500 : 500;
+        const idx = Math.max(0, Math.min(2, Number(o) - 1));
+        const cfg = POLICY && POLICY.calculator && POLICY.calculator.infant;
+        if (cfg && cfg[t]) {
+          if (Array.isArray(cfg[t])) return cfg[t][idx];
+          if (typeof cfg[t] === "object") return Math.max(0, cfg[t].gross - cfg[t].central[idx]);
+        }
+        if (t === "public-infant" || t === "home-infant" || t === "quasi-infant") return idx === 0 ? 1500 : 0;
+        if (t === "priv-infant") return Math.max(0, 21000 - [5000, 6000, 7000][idx]);
+        return [3500, 1500, 500][idx];
       }
       function estKinder(t, o, tax, big) {
-        o = Number(o);
-        if (t === "public-kinder") return o === 1 ? 1000 : 0;
-        if (t === "nonprofit-kinder") return o === 1 ? 2000 : o === 2 ? 1000 : 0;
-        if (t === "quasi-kinder") return o === 1 ? 3000 : o === 2 ? 2000 : 1000;
+        const idx = Math.max(0, Math.min(2, Number(o) - 1));
+        const cfg = POLICY && POLICY.calculator && POLICY.calculator.kinder;
+        if (cfg && cfg[t]) {
+          if (Array.isArray(cfg[t])) return cfg[t][idx];
+          if (typeof cfg[t] === "object") {
+            const gross = big ? cfg[t].grossBilingual : cfg[t].grossRegular;
+            const central = cfg[t].central[idx];
+            const taipei = tax === "under20" ? (big ? cfg[t].localUnder20Bilingual : cfg[t].localUnder20Regular) : 0;
+            return Math.max(0, Math.round(gross - central - taipei));
+          }
+        }
+        if (t === "public-kinder") return idx === 0 ? 1000 : 0;
+        if (t === "nonprofit-kinder") return [2000, 1000, 0][idx];
+        if (t === "quasi-kinder") return [3000, 2000, 1000][idx];
         const gross = big ? 22000 : 19500;
-        const central = o === 1 ? 5000 : o === 2 ? 6000 : 7000;
+        const central = [5000, 6000, 7000][idx];
         const taipei = tax === "under20" ? (big ? 2500 : 4333) : 0;
         return Math.max(0, Math.round(gross - central - taipei));
       }
@@ -3822,54 +3919,6 @@
         return { b, e, afterCutoff, enrollAge: Math.max(2, em - bm), a2, sm, md, bg, el, kStartY, infM, totKM, infCostM, kc1, kc2, km2, switchedToPublic, alreadyPublic, totInf, totK, total: totInf + totK };
       }
 
-      const ROADMAP_STEPS = [
-        {
-          key: "step1",
-          num: "01",
-          label: "0–2 歲托嬰",
-          prompt: "選擇 0–2 歲主要照顧體系（含 2026/07 北市加碼試算）",
-          options: [
-            { value: "public-infant", label: "大公托", sub: "文山／興華 · 第 1 胎淨 $1,500" },
-            { value: "home-infant", label: "小家園", sub: "興隆／萬芳 · 12 人類家庭 · $1,500" },
-            { value: "quasi-infant", label: "準公托", sub: "愛兒福／育德 · 第 1 胎月費淨 $1,500（雜費另計）" },
-            { value: "priv-infant", label: "一般私托", sub: "嘉樂等 · 領中央津貼 $5,000 起" },
-            { value: "home-care", label: "自顧／保母", sub: "自行照顧或準公共保母" }
-          ]
-        },
-        {
-          key: "step2",
-          num: "02",
-          label: "銜接時機",
-          prompt: "決定何時從托嬰銜接進入幼兒園（系統自動檢核 9/1 切點）",
-          options: [
-            { value: "age2", label: "滿 2 歲轉幼幼班", sub: "提早卡位 2 歲專班，避免 3 歲斷層" },
-            { value: "age3", label: "近 3 歲直進小班", sub: "續留托嬰至近 3 歲，抽名額較多的小班" }
-          ]
-        },
-        {
-          key: "step3",
-          num: "03",
-          label: "初期幼兒園",
-          prompt: "選擇入園初期體系（公幼／非營利／準公幼皆為帳單直扣）",
-          options: [
-            { value: "public-kinder", label: "公立幼兒園", sub: "月繳上限 $1,000 · 16:00 放學有寒暑假" },
-            { value: "nonprofit-kinder", label: "非營利幼兒園", sub: "上限 $2,000 · 無寒暑假，雙薪首選" },
-            { value: "quasi-kinder", label: "準公共幼兒園", sub: "上限 $3,000 · 無寒暑假，直接向園方卡位" },
-            { value: "priv-kinder", label: "一般私立幼兒園", sub: "和楓園／何嘉仁／靜心 · 疊加北市補助" }
-          ]
-        },
-        {
-          key: "step4",
-          num: "04",
-          label: "中途轉銜",
-          prompt: "模擬中小班轉抽公共園或大班衝刺雙語的總花費變化",
-          options: [
-            { value: "stay", label: "維持原體系", sub: "一路讀到大班畢業，免重新適應" },
-            { value: "to-public", label: "中小班轉公幼／非營", sub: "3–5 歲名額充裕，中籤率高且更省" },
-            { value: "to-bilingual", label: "大班轉雙語私幼", sub: "大班最後一年衝刺雙語幼小銜接" }
-          ]
-        }
-      ];
       let activeRouteStep = null;
 
       function renderRoutePipeline() {
@@ -4371,10 +4420,14 @@
               favs: Array.isArray(p.favs) ? p.favs.filter((id) => INST_MAP[id]) : [],
               notes: p.notes && typeof p.notes === "object" ? p.notes : {},
               checks: p.checks && typeof p.checks === "object" ? p.checks : {},
+              location: p.location && typeof p.location === "object" ? p.location : appState.location,
               roadmap: { ...DEFAULT_STATE.roadmap, ...(p.roadmap || {}) }
             };
-            saveState(); syncRoadmapInputs(); renderExplore(); renderRoadmap(); renderPocket(); renderChecklist();
-            showToast("已還原 JSON 紀錄！");
+            saveState();
+            applyLocation(appState.location, { fly: false, save: false, rerender: false }).then(() => {
+              syncRoadmapInputs(); renderExplore(); renderRoadmap(); renderPocket(); renderChecklist();
+              showToast("已還原 JSON 紀錄！");
+            });
           } catch (err) { showToast("JSON 格式錯誤"); }
           e.target.value = "";
         };
@@ -4389,13 +4442,44 @@
         appState.checks = {}; saveState(); renderChecklist(); showToast("已重設檢核表");
       });
 
-      // Boot
-      initMap();
-      syncRoadmapInputs();
-      renderExplore();
-      renderRoadmap();
-      renderPocket();
-      renderChecklist();
+      document.getElementById("btnRetryData").addEventListener("click", () => boot());
+
+      // Async Boot from Sharded JSON
+      async function boot() {
+        const errBanner = document.getElementById("dataErrorBanner");
+        const errMsg = document.getElementById("dataErrorMsg");
+        try {
+          if (errBanner) errBanner.classList.remove("show");
+          INDEX_DATA = await fetchJson("./data/index.json");
+          const savedRaw = readRawSavedState();
+          const savedLoc = savedRaw && savedRaw.location ? savedRaw.location : null;
+          const initCity = (savedLoc && savedLoc.city) || INDEX_DATA.defaultLocation.city;
+          const initDist = (savedLoc && savedLoc.district) || INDEX_DATA.defaultLocation.district;
+
+          await loadAreaBundle(initCity, initDist);
+          appState = loadState();
+          importHash();
+
+          HOME = resolveHomeFromLoc(appState.location);
+          recomputeDistances();
+          syncLocationUi();
+          syncStageCounts();
+          renderSubsidyTable();
+
+          if (!map) initMap();
+          else updateHomeMapLayers(false);
+          syncRoadmapInputs();
+          renderExplore();
+          renderRoadmap();
+          renderPocket();
+          renderChecklist();
+        } catch (err) {
+          console.error("Failed to boot sharded childcare data:", err);
+          if (errMsg) errMsg.textContent = `請透過網站網址或本地伺服器開啟頁面（${err.message}）。`;
+          if (errBanner) errBanner.classList.add("show");
+        }
+      }
+      boot();
     })();
   </script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "wenshan-childcare-v24";
+const CACHE_NAME = "wenshan-childcare-v26";
 const TILE_CACHE = "wenshan-childcare-tiles-v1";
 
 const CORE_ASSETS = [
@@ -8,6 +8,10 @@ const CORE_ASSETS = [
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
+  "./data/index.json",
+  "./data/policies/taipei.json",
+  "./data/institutions/taipei-wenshan.json",
+  "./data/penalties/taipei-wenshan.json",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
 ];
@@ -53,8 +57,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // HTML navigations: network-first so updates arrive immediately when online
-  if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
+  // HTML navigations & sharded JSON data: network-first so quarterly updates arrive immediately when online
+  if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/") || url.pathname.endsWith(".json")) {
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -64,7 +68,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
+        .catch(() => caches.match(req).then((c) => c || (url.pathname.endsWith(".json") ? new Response("{}", { status: 503 }) : caches.match("./index.html"))))
     );
     return;
   }

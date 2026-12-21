@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0",
+  "city": "taipei",
+  "district": "wenshan",
+  "districtName": "文山區",
+  "auditDate": "2026/12",
+  "updatedAt": "2026-12-21",
+  "sources": [
+    {
+      "stage": "infant",
+      "name": "衛福部 CRC 違規專區",
+      "url": "https://crc.sfaa.gov.tw/"
+    },
+    {
+      "stage": "kinder",
+      "name": "全國教保資訊網",
+      "url": "https://www.ece.moe.edu.tw"
+    }
+  ],
+  "records": {
+    "k3": {
+      "level": "severe",
+      "badgeText": "不當對待裁罰",
+      "records": [
+        {
+          "date": "2025-08",
+          "level": "severe",
+          "levelLabel": "安全警示",
+          "detail": "教保服務人員違反《教保服務人員條例》第 33 條第 1 項（認定為非屬情節重大之不當對待行為），行為人處罰鍰 6,000–12,000 元並公布姓名；機構負責人亦受連帶處分。"
+        }
+      ]
+    },
+    "k18": {
+      "level": "quality",
+      "badgeText": "品質裁罰 · 2 筆",
+      "records": [
+        {
+          "date": "2026-09-02",
+          "level": "quality",
+          "levelLabel": "照護品質",
+          "detail": "違反《幼照法》第 16 條第 4 項（班級師生比不符規定），處罰鍰 60,000 元（北市教前字第1153096364號）。"
+        },
+        {
+          "date": "2025-11-20",
+          "level": "admin",
+          "levelLabel": "行政程序",
+          "detail": "違反《幼照法》第 15 條（進用教職員未依規定報地方主管機關備查），處罰鍰 50,000 元（北市教前字第1143115732號）。"
+        }
+      ]
+    },
+    "k19": {
+      "level": "quality",
+      "badgeText": "收費／交通裁罰 · 3 筆",
+      "records": [
+        {
+          "date": "2025-04-01",
+          "level": "quality",
+          "levelLabel": "收費超收",
+          "detail": "違反《幼照法》第 43 條第 3 項（收費超過備查數額及項目），處罰鍰 60,000 元（北市教前字第1143050447號）。"
+        },
+        {
+          "date": "2025-04-01",
+          "level": "admin",
+          "levelLabel": "行政程序",
+          "detail": "違反《幼照法》第 43 條第 3 項（收費數額未報地方主管機關備查），處罰鍰 60,000 元（北市教前字第1143050447號）。"
+        },
+        {
+          "date": "2021-01-20",
+          "level": "quality",
+          "levelLabel": "交通車",
+          "detail": "違反《幼照法》第 26 條第 2 項（以未經核准之幼童專用車輛載運幼兒），處罰鍰 6,000 元並限期改善（北市教前字第1103001077號；2018 年亦有同類處分）。"
+        }
+      ]
+    },
+    "k16": {
+      "level": "admin",
+      "badgeText": "歷史裁罰 · 1 筆",
+      "records": [
+        {
+          "date": "2020-09-08",
+          "level": "admin",
+          "levelLabel": "歷史紀錄",
+          "detail": "違反《教保服務人員條例》第 26 條第 2 項（以未具教保資格人員從事教保服務），處罰鍰 12,000 元並限期改善（2021–2026 年查無新裁罰）。"
+        }
+      ]
+    }
+  }
+}
