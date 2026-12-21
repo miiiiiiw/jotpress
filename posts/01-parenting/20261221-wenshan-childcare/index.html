@@ -1695,7 +1695,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      min-width: 680px;
+      min-width: 600px;
     }
     th, td {
       padding: 10px 12px;
@@ -1711,6 +1711,58 @@
     }
     tr:last-child td { border-bottom: none; }
     td strong { color: var(--text); }
+    .sub-stage-cell { white-space: nowrap; }
+    .sub-age {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+    .sub-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      background: color-mix(in srgb, var(--tag-c) 14%, var(--bg-card));
+      color: var(--tag-c);
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+    }
+    .sub-tag.tag-infant { border-radius: 999px; }
+    .sub-tag.tag-kinder { border-radius: 5px; }
+    .flow-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .flow-pill.reimburse {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+    .flow-pill.deduct {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+    .cashflow-note {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .cashflow-note strong { color: var(--warn-text); }
 
     details.accordion {
       border: 1px solid var(--border);
@@ -2292,72 +2344,69 @@
         </div>
       </div>
 
+      <div class="cashflow-note">
+        <strong>💳 實際金流機制提醒（托嬰與幼兒園不同）：</strong><br>
+        • <strong>0–2 歲托嬰（大公托／小家園／準公托／私托）＆ 一般私幼</strong>：皆為<strong>「先全額繳費給園方，政府事後撥款入家長帳戶」</strong>（須於送托日起 15 日內透過機構送件，社會局次月底前入帳；表列「自付上限／免月費」均指<strong>扣除補助後的實質淨負擔</strong>，實務上每月仍會先支出全額，建議預留 1–2 個月週轉金）。<br>
+        • <strong>2–6 歲公幼／非營利／準公幼</strong>：採<strong>「園方帳單直接扣抵差額（免代墊）」</strong>，家長免申請，直接實付每月上限或真免繳，差額由教育局直撥園方。
+      </div>
+
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
-              <th>階段</th>
-              <th>機構類型</th>
-              <th>2026/07 北市新制後預估月自付（第 1 胎）</th>
-              <th>第 2 胎 / 第 3 胎以上</th>
+              <th>階段 / 體系</th>
+              <th>2026/07 北市新制後淨月自付（第 1 胎）</th>
+              <th>第 2 / 3 胎與金流方式</th>
               <th>補助重點與實務提醒</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>0–2 歲</td>
-              <td><strong>大公托（公辦民營）</strong></td>
-              <td>扣除中央＋北市雙重補助後<strong>自付極低（約 0–1,000 元）</strong></td>
-              <td>第 2 胎起<strong>免月費</strong></td>
-              <td>中籤率偏低，建議作為主攻目標但必備準公托保底。</td>
+              <td class="sub-stage-cell"><span class="sub-age">0–2 歲</span><span class="sub-tag tag-infant" style="--tag-c:var(--cat-public-infant);">大公托</span></td>
+              <td>扣除中央＋北市雙重補助後<strong>淨自付極低（約 0–1,000 元）</strong></td>
+              <td>第 2 胎起<strong>淨自付 0 元</strong>（實質免月費）<br><span class="flow-pill reimburse">先全額繳費 → 撥入戶頭</span></td>
+              <td>中籤率偏低，建議作為主攻目標但必備準公托保底；須於送托日起 15 日內申請。</td>
             </tr>
             <tr>
-              <td>0–2 歲</td>
-              <td><strong>小家園（公共托育家園）</strong></td>
-              <td>市府補助調高至 6,000 元，自付上限約 <strong>1,500 元／月</strong></td>
-              <td>第 2 胎起<strong>免月費</strong></td>
-              <td>核定 12 人類家庭照顧，名額少；可與大公托各報 1 家。</td>
+              <td class="sub-stage-cell"><span class="sub-age">0–2 歲</span><span class="sub-tag tag-infant" style="--tag-c:var(--cat-home-infant);">小家園</span></td>
+              <td>市府補助調高至 6,000 元，淨自付上限約 <strong>1,500 元／月</strong></td>
+              <td>第 2 胎起<strong>淨自付 0 元</strong>（實質免月費）<br><span class="flow-pill reimburse">先全額繳費 → 撥入戶頭</span></td>
+              <td>核定 12 人類家庭照顧，名額少；補助以不超過實繳金額為原則（實報實銷）。</td>
             </tr>
             <tr>
-              <td>0–2 歲</td>
-              <td><strong>準公共托嬰中心</strong></td>
-              <td>市府補助調高至 8,000 元，搭配中央補助自付上限約 <strong>2,500 元／月</strong></td>
-              <td>第 2 胎起<strong>免月費</strong></td>
-              <td>雙薪主力保底方案；須留意代辦費、延托費與合約期滿日。</td>
+              <td class="sub-stage-cell"><span class="sub-age">0–2 歲</span><span class="sub-tag tag-infant" style="--tag-c:var(--cat-quasi-infant);">準公托</span></td>
+              <td>市府補助調高至 8,000 元，搭配中央補助淨自付上限約 <strong>2,500 元／月</strong></td>
+              <td>第 2 胎起<strong>淨自付 0 元</strong>（實質免月費）<br><span class="flow-pill reimburse">先全額繳費 → 撥入戶頭</span></td>
+              <td>雙薪主力保底方案；初審約需 1 個月作業期，須預留週轉金並留意合約效期。</td>
             </tr>
             <tr>
-              <td>0–2 歲</td>
-              <td><strong>一般私立托嬰 / 自顧</strong></td>
+              <td class="sub-stage-cell"><span class="sub-age">0–2 歲</span><span class="sub-tag tag-infant" style="--tag-c:var(--cat-priv-infant);">一般私托</span></td>
               <td>中央育兒津貼 5,000 元（私托月費約 18,000–25,000 元，淨自付約 1.3–2 萬）</td>
-              <td>津貼 6,000 / 7,000 元</td>
+              <td>津貼 6,000 / 7,000 元<br><span class="flow-pill reimburse">先全額繳費 → 撥入戶頭</span></td>
               <td>送托一般私托改領中央育兒津貼；部分準公保母可比照準公補助。</td>
             </tr>
             <tr>
-              <td>2–6 歲</td>
-              <td><strong>公立幼兒園</strong></td>
+              <td class="sub-stage-cell"><span class="sub-age">2–6 歲</span><span class="sub-tag tag-kinder" style="--tag-c:var(--cat-public-kinder);">公幼</span></td>
               <td>月繳上限 <strong>1,000 元</strong></td>
-              <td>第 2 胎起<strong>免月費</strong></td>
+              <td>第 2 胎起<strong>真免繳費</strong><br><span class="flow-pill deduct">帳單直扣差額（免代墊）</span></td>
               <td>學費最省，但多為 <strong>16:00 放學</strong>且有寒暑假，雙薪須確認課後留園開班率。</td>
             </tr>
             <tr>
-              <td>2–6 歲</td>
-              <td><strong>非營利幼兒園</strong></td>
+              <td class="sub-stage-cell"><span class="sub-age">2–6 歲</span><span class="sub-tag tag-kinder" style="--tag-c:var(--cat-nonprofit-kinder);">非營利</span></td>
               <td>月繳上限 <strong>2,000 元</strong></td>
-              <td>第 2 胎 1,000 元 / 第 3 胎起免月費</td>
+              <td>第 2 胎 1,000 元 / 第 3 胎起<strong>真免繳費</strong><br><span class="flow-pill deduct">帳單直扣差額（免代墊）</span></td>
               <td><strong>無寒暑假</strong>、收托多至 17:00–18:30，文山區雙薪家庭熱門首選。</td>
             </tr>
             <tr>
-              <td>2–6 歲</td>
-              <td><strong>準公共幼兒園</strong></td>
+              <td class="sub-stage-cell"><span class="sub-age">2–6 歲</span><span class="sub-tag tag-kinder" style="--tag-c:var(--cat-quasi-kinder);">準公幼</span></td>
               <td>月繳上限 <strong>3,000 元</strong></td>
-              <td>第 2 胎 2,000 元 / 第 3 胎 1,000 元</td>
+              <td>第 2 胎 2,000 元 / 第 3 胎 1,000 元<br><span class="flow-pill deduct">帳單直扣差額（免代墊）</span></td>
               <td><strong>無寒暑假</strong>、直接向園方卡位；入園前務必確認當期準公合約效期。</td>
             </tr>
             <tr>
-              <td>2–6 歲</td>
-              <td><strong>一般私立幼兒園</strong></td>
-              <td>中央 2–未滿 5 歲育兒津貼／5 歲就學補助 <strong>5,000 元起</strong>（取消排富）；未達 20% 稅率再疊加北市「寶貝我愛你」2–4 歲每學期最高 <strong>26,000 元</strong>（約折 4,333 元/月）或 5 歲「助您好孕」</td>
-              <td>中央 6,000 / 7,000 元 ＋ 北市補助依規定折抵</td>
+              <td class="sub-stage-cell"><span class="sub-age">2–6 歲</span><span class="sub-tag tag-kinder" style="--tag-c:var(--cat-priv-kinder);">一般私幼</span></td>
+              <td>中央 2–未滿 5 歲育兒津貼／5 歲就學補助 <strong>5,000 元起</strong>（取消排富）；未達 20% 稅率再疊加北市「寶貝我愛你」每學期最高 <strong>26,000 元</strong></td>
+              <td>中央 6,000 / 7,000 元 ＋ 北市補助<br><span class="flow-pill reimburse">先全額繳費 → 撥入戶頭</span></td>
               <td>文山區私幼／雙語園月均總花費（含註冊費攤提）多落在 16,000–28,000 元，扣除補助後淨自付約 7,000–18,000 元。</td>
             </tr>
           </tbody>
