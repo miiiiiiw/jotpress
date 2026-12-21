@@ -1,4 +1,4 @@
-const CACHE_NAME = "wenshan-childcare-v28";
+const CACHE_NAME = "wenshan-childcare-v29";
 const TILE_CACHE = "wenshan-childcare-tiles-v1";
 
 const CORE_ASSETS = [
