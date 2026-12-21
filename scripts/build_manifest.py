@@ -11,7 +11,13 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "posts"
+CATEGORIES_FILE = POSTS_DIR / "categories.json"
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+DEFAULT_CATEGORY_LABELS = {
+    "01-parenting": "育兒筆記",
+    "02-meetings": "會議紀錄",
+    "03-notes": "知識整理",
+}
 
 
 class PostMetaParser(HTMLParser):
@@ -45,7 +51,30 @@ class PostMetaParser(HTMLParser):
         return "".join(self.title_parts).strip()
 
 
-def clean_category_name(folder_name: str) -> str:
+def load_category_labels() -> dict:
+    labels = dict(DEFAULT_CATEGORY_LABELS)
+    if CATEGORIES_FILE.is_file():
+        try:
+            data = json.loads(CATEGORIES_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                for k, v in data.items():
+                    if isinstance(k, str) and isinstance(v, str) and v.strip():
+                        labels[k.strip()] = v.strip()
+        except Exception:
+            pass
+    return labels
+
+
+def clean_category_slug(folder_name: str) -> str:
+    return re.sub(r"^\d+[-_\s]*", "", folder_name).strip().lower() or folder_name.lower()
+
+
+def resolve_category_name(folder_name: str, labels: dict) -> str:
+    if folder_name in labels:
+        return labels[folder_name]
+    slug = clean_category_slug(folder_name)
+    if slug in labels:
+        return labels[slug]
     return re.sub(r"^\d+[-_\s]*", "", folder_name).strip() or folder_name
 
 
@@ -77,6 +106,7 @@ def build_manifest(output_path: Path):
     categories = []
     posts = []
     all_cards = []
+    category_labels = load_category_labels()
 
     if POSTS_DIR.exists():
         cat_dirs = sorted(
@@ -86,7 +116,8 @@ def build_manifest(output_path: Path):
 
         for cat_dir in cat_dirs:
             cat_id = cat_dir.name
-            cat_name = clean_category_name(cat_dir.name)
+            cat_slug = clean_category_slug(cat_dir.name)
+            cat_name = resolve_category_name(cat_dir.name, category_labels)
             cat_post_count = 0
 
             post_dirs = sorted(
@@ -112,6 +143,7 @@ def build_manifest(output_path: Path):
 
                 rel_dir = f"posts/{cat_dir.name}/{post_dir.name}"
                 rel_html = f"{rel_dir}/index.html"
+                route = f"{cat_slug}/{post_dir.name}"
 
                 # Scan cards/ subfolder
                 cards = []
@@ -133,8 +165,10 @@ def build_manifest(output_path: Path):
                             "path": card_rel,
                             "url": encode_rel_path(card_rel),
                             "postId": rel_dir,
+                            "postRoute": route,
                             "postTitle": title,
                             "categoryId": cat_id,
+                            "categorySlug": cat_slug,
                             "category": cat_name,
                             "date": date_str,
                             "tags": tags,
@@ -144,8 +178,10 @@ def build_manifest(output_path: Path):
 
                 post_item = {
                     "id": rel_dir,
+                    "route": route,
                     "slug": post_dir.name,
                     "categoryId": cat_id,
+                    "categorySlug": cat_slug,
                     "category": cat_name,
                     "title": title,
                     "date": date_str,
@@ -162,6 +198,7 @@ def build_manifest(output_path: Path):
 
             categories.append({
                 "id": cat_id,
+                "slug": cat_slug,
                 "name": cat_name,
                 "count": cat_post_count,
             })

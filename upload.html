@@ -670,13 +670,14 @@
       </div>
 
       <div id="newCatField" class="field" style="display:none;">
-        <label for="newCatInput">新分類資料夾名稱（建議加數字前綴排序，例如 04-閱讀筆記）</label>
-        <input id="newCatInput" type="text" placeholder="04-閱讀筆記">
+        <label for="newCatInput">新分類資料夾（純英文小寫＋數字前綴，例如 04-reading）</label>
+        <input id="newCatInput" type="text" placeholder="04-reading">
       </div>
 
       <div class="field">
-        <label for="postSlug">文章資料夾簡稱（自動由標題擷取，可微調）</label>
-        <input id="postSlug" type="text" placeholder="例如：產後衛教">
+        <label for="postSlug">文章網址短詞 Slug（純英文小寫、數字與連字號，例如 newborn-care）</label>
+        <input id="postSlug" type="text" placeholder="例如：wenshan-childcare">
+        <p class="help-text">為保持分享網址精簡無亂碼，請使用 2–4 個英文短詞（僅允許 <code>a-z</code>、<code>0-9</code>、<code>-</code>）。</p>
       </div>
 
       <div id="pathPreview" class="path-preview">
@@ -716,7 +717,7 @@
 
       <div class="field">
         <label for="commitMsg">Commit 訊息（選填，留空將自動生成）</label>
-        <input id="commitMsg" type="text" placeholder="add post: 20261214-產後衛教">
+        <input id="commitMsg" type="text" placeholder="publish: 01-parenting/20261221-wenshan-childcare">
       </div>
 
       <button id="btnPublish" class="btn primary full" type="button">發布至 Jotpress（單次 Commit）</button>
@@ -748,9 +749,9 @@
     const THEME_KEY = "jotpress-theme";
     const AUTH_KEY = "jotpress-gh-config";
     const DEFAULT_CATS = [
-      { id: "01-育兒筆記", name: "育兒筆記" },
-      { id: "02-會議紀錄", name: "會議紀錄" },
-      { id: "03-知識整理", name: "知識整理" },
+      { id: "01-parenting", slug: "parenting", name: "育兒筆記" },
+      { id: "02-meetings", slug: "meetings", name: "會議紀錄" },
+      { id: "03-notes", slug: "notes", name: "知識整理" },
     ];
 
     let selectedCards = []; // { id, file, filename, previewUrl }
@@ -818,6 +819,19 @@
       const m = String(d.getMonth() + 1).padStart(2, "0");
       const day = String(d.getDate()).padStart(2, "0");
       return `${y}${m}${day}`;
+    }
+
+    function sanitizeAsciiSlug(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    function cleanCatSlug(catId) {
+      return String(catId || "").replace(/^\d+[-_\s]*/, "").trim().toLowerCase() || String(catId || "").toLowerCase();
     }
 
     function sanitizeSegment(str) {
@@ -1001,12 +1015,14 @@
       const doc = new DOMParser().parseFromString(htmlText, "text/html");
       const title = (doc.querySelector("title")?.textContent || "").trim();
       const metaDate = (doc.querySelector('meta[name="post:date"]')?.getAttribute("content") || "").replace(/\D/g, "").slice(0, 8);
+      const metaSlug = sanitizeAsciiSlug(doc.querySelector('meta[name="post:slug"]')?.getAttribute("content") || "");
 
       if (metaDate.length === 8) {
         els.postDate.value = metaDate;
       }
-      if (title && !els.postSlug.dataset.userEdited) {
-        els.postSlug.value = sanitizeSegment(title).slice(0, 28);
+      if (!els.postSlug.dataset.userEdited) {
+        const autoSlug = metaSlug || sanitizeAsciiSlug(title).slice(0, 32);
+        if (autoSlug) els.postSlug.value = autoSlug;
       }
 
       // Check if input looks like valid HTML
@@ -1062,7 +1078,7 @@
 
     function getTargetCategory() {
       if (els.catSelect.value === "__NEW__") {
-        return sanitizeSegment(els.newCatInput.value);
+        return sanitizeAsciiSlug(els.newCatInput.value);
       }
       return els.catSelect.value;
     }
@@ -1070,21 +1086,30 @@
     function getTargetRelDir() {
       const cat = getTargetCategory();
       const date = els.postDate.value.replace(/\D/g, "").slice(0, 8);
-      const slug = sanitizeSegment(els.postSlug.value);
+      const slug = sanitizeAsciiSlug(els.postSlug.value);
       if (!cat || date.length !== 8 || !slug) return "";
       return `posts/${cat}/${date}-${slug}`;
     }
 
+    function getTargetShareRoute() {
+      const cat = getTargetCategory();
+      const date = els.postDate.value.replace(/\D/g, "").slice(0, 8);
+      const slug = sanitizeAsciiSlug(els.postSlug.value);
+      if (!cat || date.length !== 8 || !slug) return "";
+      return `${cleanCatSlug(cat)}/${date}-${slug}`;
+    }
+
     function updatePathPreview() {
       const relDir = getTargetRelDir();
+      const route = getTargetShareRoute();
       if (!relDir) {
-        els.pathPreview.innerHTML = `目標路徑：<strong>請確認分類、8 碼日期（YYYYMMDD）與文章簡稱</strong>`;
+        els.pathPreview.innerHTML = `目標路徑：<strong>請確認分類、8 碼日期（YYYYMMDD）與純英文短詞 Slug</strong>`;
         return;
       }
       const cardNote = selectedCards.length > 0
         ? `<br>圖卡目錄：<strong>${relDir}/cards/</strong>（共 ${selectedCards.length} 張）`
         : "";
-      els.pathPreview.innerHTML = `文章路徑：<strong>${relDir}/index.html</strong>${cardNote}`;
+      els.pathPreview.innerHTML = `文章路徑：<strong>${relDir}/index.html</strong><br>分享路由：<strong>#post/${route}</strong>${cardNote}`;
     }
 
     /* Knowledge Cards Handling */
@@ -1298,11 +1323,11 @@
 
         setProgress(100, "推送完成！");
 
-        const encodedPostId = relDir.split("/").map(encodeURIComponent).join("/");
-        const shareUrl = `https://${cfg.owner}.github.io/${cfg.repo}/#post/${encodedPostId}`;
+        const shareRoute = getTargetShareRoute();
+        const shareUrl = `https://${cfg.owner}.github.io/${cfg.repo}/#post/${shareRoute}`;
         els.successUrl.textContent = shareUrl;
         els.btnViewActions.href = `https://github.com/${cfg.owner}/${cfg.repo}/actions`;
-        els.btnOpenPost.href = `./#post/${encodedPostId}`;
+        els.btnOpenPost.href = `./#post/${shareRoute}`;
         els.successBox.classList.add("show");
       } catch (err) {
         showAlert(els.publishError, "error", `發布失敗：${err.message}`);

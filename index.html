@@ -1210,7 +1210,7 @@
       const posts = manifest.posts.filter((p) => matchesPost(p, q));
 
       if (!posts.length) {
-        els.recentPosts.innerHTML = `<div class="empty-box"><h3>尚未發佈任何文章</h3><p>將包含 <code>index.html</code> 的文章資料夾放進 <code>posts/分類名稱/YYYYMMDD-標題/</code> 並推送至 GitHub，即會自動出現在這裡。</p></div>`;
+        els.recentPosts.innerHTML = `<div class="empty-box"><h3>尚未發佈任何文章</h3><p>將包含 <code>index.html</code> 的文章資料夾放進 <code>posts/01-parenting/YYYYMMDD-short-slug/</code> 並推送至 GitHub，即會自動出現在這裡。</p></div>`;
         return;
       }
 
@@ -1387,8 +1387,17 @@
       renderTree();
     }
 
+    function getPostRoute(postOrId) {
+      const post = typeof postOrId === "string"
+        ? manifest.posts.find((p) => p.id === postOrId || p.route === postOrId)
+        : postOrId;
+      if (post && post.route) return post.route;
+      return typeof postOrId === "string" ? postOrId : "";
+    }
+
     function navigateToPost(postId) {
-      const encoded = postId.split("/").map(encodeURIComponent).join("/");
+      const route = getPostRoute(postId);
+      const encoded = route.split("/").map(encodeURIComponent).join("/");
       location.hash = `#post/${encoded}`;
     }
 
@@ -1399,8 +1408,8 @@
         return;
       }
       if (hash.startsWith("#post/")) {
-        const targetId = hash.slice(6).split("/").map(decodeURIComponent).join("/");
-        const found = manifest.posts.find((p) => p.id === targetId);
+        const target = hash.slice(6).split("/").map(decodeURIComponent).join("/");
+        const found = manifest.posts.find((p) => p.route === target || p.id === target);
         if (found) {
           showPostView(found);
           return;
@@ -1459,7 +1468,8 @@
 
     els.btnCopyLink.addEventListener("click", async () => {
       if (!currentPostId) return;
-      const encoded = currentPostId.split("/").map(encodeURIComponent).join("/");
+      const route = getPostRoute(currentPostId);
+      const encoded = route.split("/").map(encodeURIComponent).join("/");
       const shareUrl = `${location.origin}${location.pathname}#post/${encoded}`;
       try {
         await navigator.clipboard.writeText(shareUrl);
