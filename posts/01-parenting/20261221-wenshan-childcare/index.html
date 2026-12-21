@@ -1763,6 +1763,54 @@
       color: var(--text);
     }
     .cashflow-note strong { color: var(--warn-text); }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .portal-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .portal-link:hover {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+      text-decoration: none;
+    }
+    .portal-link-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .portal-link-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .portal-arrow {
+      flex-shrink: 0;
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .inline-ext {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
 
     details.accordion {
       border: 1px solid var(--border);
@@ -2002,7 +2050,7 @@
       .hero-stats, .param-grid, .step-grid, .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .roadmap-output-grid, .pocket-grid, .rules-grid, .qa-grid {
+      .roadmap-output-grid, .pocket-grid, .rules-grid, .qa-grid, .portal-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -2325,22 +2373,22 @@
         <div class="rule-card">
           <div class="rule-num">HARD RULE 01 · 公托登記上限</div>
           <h3 class="rule-title">限報「1 家大公托 ＋ 1 家小家園」</h3>
-          <p class="rule-body">設籍文山區享行政區優先序位。寶寶出生報戶口、取得身分證字號當天即可線上登記候補，越早卡位越有利。</p>
+          <p class="rule-body">設籍文山區享行政區優先序位。寶寶報戶口取得身分證字號當天即可至 <a class="inline-ext" href="https://welfare.gov.taipei/Kids/" target="_blank" rel="noopener">臺北育兒網 ↗</a> 線上登記候補，越早卡位越有利。</p>
         </div>
         <div class="rule-card">
           <div class="rule-num">HARD RULE 02 · 幼兒園雙軌登記</div>
           <h3 class="rule-title">5 月「招生 e 點通」可同時報 1 公幼 ＋ 1 非營利</h3>
-          <p class="rule-body">若兩邊同時正取僅能擇一報到；準公共與一般私幼不經統一抽籤，須直接洽園方預約參觀並卡位。</p>
+          <p class="rule-body">透過 <a class="inline-ext" href="https://kid-online.tp.edu.tw" target="_blank" rel="noopener">臺北市招生 e 點通 ↗</a> 報名（兩邊正取僅能擇一報到）；準公共與一般私幼須直接洽園方預約參觀卡位。</p>
         </div>
         <div class="rule-card">
           <div class="rule-num">HARD RULE 03 · 年度關鍵死線</div>
           <h3 class="rule-title">5 月下旬幼園抽籤 · 7 月下旬公托候補抽籤</h3>
-          <p class="rule-body">公托每年 7 月下旬辦理年度候補登記與抽籤（8 月公告、9 月生效）；熱門準公／私托務必提早 <strong>6–12 個月</strong>預約排隊。</p>
+          <p class="rule-body">公托每年 7 月下旬辦理年度候補抽籤（8 月公告、9 月生效）；熱門準公／私托須提早 <strong>6–12 個月</strong>預約，可查 <a class="inline-ext" href="https://ncwisweb.sfaa.gov.tw/home/index" target="_blank" rel="noopener">全國托育媒合平臺 ↗</a>。</p>
         </div>
         <div class="rule-card">
           <div class="rule-num">HARD RULE 04 · 動態變動查核</div>
           <h3 class="rule-title">準公共 3 學年一期 · 2 歲專班年年變動</h3>
-          <p class="rule-body">現行準公共多為 113–115 學年度合約，換約前須確認續簽與否；公幼／非營利 2 歲專班開班數須於入園前一年冬季查核「全國教保資訊網」。</p>
+          <p class="rule-body">現行準公共多為 113–115 學年度合約，入園前一年冬季務必查核 <a class="inline-ext" href="https://www.ece.moe.edu.tw" target="_blank" rel="noopener">教育部全國教保資訊網 ↗</a> 確認最新名額與合約。</p>
         </div>
       </div>
 
@@ -2411,6 +2459,52 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <h3 style="margin:20px 0 10px; font-size:15.5px;">🔗 官方登記、抽籤與補助查詢傳送門</h3>
+      <div class="portal-grid">
+        <a class="portal-link" href="https://welfare.gov.taipei/Kids/" target="_blank" rel="noopener">
+          <div>
+            <span class="portal-link-title">臺北育兒網（北市公托登記）</span>
+            <span class="portal-link-sub">公辦民營托嬰／小家園線上候補登記與托育資源</span>
+          </div>
+          <span class="portal-arrow">↗</span>
+        </a>
+        <a class="portal-link" href="https://kid-online.tp.edu.tw" target="_blank" rel="noopener">
+          <div>
+            <span class="portal-link-title">臺北市幼兒園招生 e 點通</span>
+            <span class="portal-link-sub">每年 5 月公幼與非營利線上報名、簡章與即時缺額</span>
+          </div>
+          <span class="portal-arrow">↗</span>
+        </a>
+        <a class="portal-link" href="https://www.ece.moe.edu.tw" target="_blank" rel="noopener">
+          <div>
+            <span class="portal-link-title">教育部全國教保資訊網</span>
+            <span class="portal-link-sub">查核 2 歲專班開班數、核定人數、評鑑與準公合約</span>
+          </div>
+          <span class="portal-arrow">↗</span>
+        </a>
+        <a class="portal-link" href="https://born.taipei/" target="_blank" rel="noopener">
+          <div>
+            <span class="portal-link-title">臺北市「助您好孕」總入口</span>
+            <span class="portal-link-sub">友善托育補助、私幼「寶貝我愛你」與生育獎勵金</span>
+          </div>
+          <span class="portal-arrow">↗</span>
+        </a>
+        <a class="portal-link" href="https://ncwisweb.sfaa.gov.tw/home/index" target="_blank" rel="noopener">
+          <div>
+            <span class="portal-link-title">衛福部全國托育媒合平臺</span>
+            <span class="portal-link-sub">查詢合法立案準公共托嬰中心與合格保母名冊</span>
+          </div>
+          <span class="portal-arrow">↗</span>
+        </a>
+        <a class="portal-link" href="https://service.taipei" target="_blank" rel="noopener">
+          <div>
+            <span class="portal-link-title">台北服務通（市民大平台）</span>
+            <span class="portal-link-sub">線上申辦臺北市育兒津貼、托育補助與進度查詢</span>
+          </div>
+          <span class="portal-arrow">↗</span>
+        </a>
       </div>
 
       <details class="accordion">
