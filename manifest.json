@@ -1,9 +1,9 @@
 {
   "siteTitle": "Jotpress",
-  "generatedAt": "2026-12-21T07:37:32Z",
+  "generatedAt": "2026-12-21T10:57:15Z",
   "stats": {
     "categories": 3,
-    "posts": 3,
+    "posts": 2,
     "cards": 6
   },
   "categories": [
@@ -11,7 +11,7 @@
       "id": "01-parenting",
       "slug": "parenting",
       "name": "育兒筆記",
-      "count": 3
+      "count": 2
     },
     {
       "id": "02-meetings",
@@ -28,29 +28,6 @@
   ],
   "posts": [
     {
-      "id": "posts/01-parenting/20261221-wenshan-childcare-app",
-      "route": "parenting/20261221-wenshan-childcare-app",
-      "slug": "20261221-wenshan-childcare-app",
-      "categoryId": "01-parenting",
-      "categorySlug": "parenting",
-      "category": "育兒筆記",
-      "title": "文山托育地圖 App（Mobile-First 分頁試用版）",
-      "date": "20261221",
-      "summary": "以 Mobile-First 底部 4 分頁與 PWA 原生體驗重構文山區 33 家托嬰與幼兒園地圖、路徑探索與口袋名單（與指南版共用資料）。",
-      "tags": [
-        "文山區",
-        "托嬰中心",
-        "幼兒園",
-        "PWA",
-        "行動版"
-      ],
-      "type": "工具",
-      "path": "posts/01-parenting/20261221-wenshan-childcare-app/index.html",
-      "url": "posts/01-parenting/20261221-wenshan-childcare-app/index.html",
-      "cardCount": 0,
-      "cards": []
-    },
-    {
       "id": "posts/01-parenting/20261221-wenshan-childcare",
       "route": "parenting/20261221-wenshan-childcare",
       "slug": "20261221-wenshan-childcare",
@@ -59,7 +36,7 @@
       "category": "育兒筆記",
       "title": "文山區興隆路二段 0–6 歲托嬰與幼兒園互動地圖與銜接規劃",
       "date": "20261221",
-      "summary": "以文山區興隆路二段301巷為核心，整合33家托嬰與幼兒園互動地圖、補助試算與0–6歲升學路徑規劃。",
+      "summary": "以文山區興隆路二段 301 巷為核心，整合 33 家托嬰與幼兒園互動地圖、收費延托明細、2026/07 北市補助與 0–6 歲路徑模擬，支援 PWA 離線安裝。",
       "tags": [
         "文山區",
         "托嬰中心",
