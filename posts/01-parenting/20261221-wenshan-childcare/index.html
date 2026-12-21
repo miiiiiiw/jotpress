@@ -1188,6 +1188,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      cursor: pointer;
       transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
       position: relative;
     }
@@ -1208,6 +1209,41 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
+    }
+    .inst-top-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .card-tool-link {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      white-space: nowrap;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .card-tool-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .card-tool-icon {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      font-size: 13px;
     }
     .inst-badges {
       display: flex;
@@ -3594,6 +3630,13 @@
       }
 
       window.__focusInst = focusInstitutionOnMap;
+      document.getElementById("cardsSections").addEventListener("click", (e) => {
+        if (e.target.closest("a, button, details, summary, input, textarea")) return;
+        const sel = window.getSelection && window.getSelection().toString();
+        if (sel && sel.trim()) return;
+        const card = e.target.closest(".inst-card[data-id]");
+        if (card) focusInstitutionOnMap(card.dataset.id);
+      });
       window.__scrollToCard = function (id) {
         const shell = document.getElementById("mapShell");
         if (shell && shell.classList.contains("is-fullscreen")) {
@@ -3679,9 +3722,9 @@
           ? `<span class="badge badge-cat badge-infant" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-dot"></span>${cat.label}</span>`
           : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-sq"></span>${cat.label}</span>`;
         return `
-          <article class="inst-card" data-id="${inst.id}">
+          <article class="inst-card" data-id="${inst.id}" title="點擊於地圖上定位此園所">
             <div class="inst-card-top">
-              <div>
+              <div style="min-width:0;">
                 <div class="inst-badges">
                   ${catBadgeHtml}
                   ${inst.has2yr ? `<span class="badge badge-2yr">設 2 歲專班</span>` : ""}
@@ -3690,7 +3733,11 @@
                 </div>
                 <h3 class="inst-name">${escapeHtml(inst.name)}</h3>
               </div>
-              <button type="button" class="fav-btn ${isFav ? "active" : ""}" aria-label="加入或移除口袋名單" onclick="window.__toggleFav('${inst.id}')">${isFav ? "★" : "☆"}</button>
+              <div class="inst-top-tools">
+                ${fee.phone ? `<a class="card-tool-link card-tool-icon" href="${telHref(fee.phone)}" title="致電 ${escapeHtml(fee.phone)}" aria-label="致電 ${escapeHtml(inst.name)}">📞</a>` : ""}
+                <a class="card-tool-link" href="${mapsUrl(inst)}" target="_blank" rel="noopener" title="開啟 Google Maps 導航">導航 ↗</a>
+                <button type="button" class="fav-btn ${isFav ? "active" : ""}" aria-label="加入或移除口袋名單" onclick="window.__toggleFav('${inst.id}')">${isFav ? "★" : "☆"}</button>
+              </div>
             </div>
             <div class="inst-metrics">
               <span>直線 ${inst.distM}m · 步行約 ${inst.walkMin} 分</span>
@@ -3723,11 +3770,6 @@
             </details>
             <div class="inst-feat">${escapeHtml(inst.features)}</div>
             ${note ? `<div class="inst-note-preview">參觀備忘：${escapeHtml(note)}</div>` : ""}
-            <div class="inst-actions">
-              <button type="button" class="btn btn-soft btn-sm" onclick="window.__focusInst('${inst.id}')">地圖定位</button>
-              <a class="btn btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">Google 導航</a>
-              ${fee.phone ? `<a class="btn btn-sm" href="${telHref(fee.phone)}">📞 致電</a>` : ""}
-            </div>
           </article>
         `;
       }
