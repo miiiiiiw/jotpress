@@ -1314,14 +1314,35 @@
     .kpi-value { font-size: 17px; font-weight: 750; font-family: var(--font-mono); line-height: 1.25; }
     .kpi-sub { font-size: 11px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; }
 
-    .bar-list { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
-    .bar-row { display: grid; grid-template-columns: 145px 1fr 78px; align-items: center; gap: 8px; font-size: 12px; }
-    .bar-label { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-list { display: flex; flex-direction: column; gap: 11px; margin-top: 12px; }
+    .bar-row { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; }
+    .bar-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      line-height: 1.4;
+    }
+    .bar-label {
+      color: var(--text);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 6px;
+    }
+    .bar-route-tag {
+      font-size: 11.5px;
+      font-weight: 450;
+      color: var(--text-muted);
+    }
     .bar-row.current .bar-label { color: var(--accent); font-weight: 700; }
-    .bar-track { height: 12px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-row.current .bar-route-tag { color: color-mix(in srgb, var(--accent) 78%, var(--text-muted)); }
+    .bar-track { height: 9px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; background: var(--border-strong); transition: width 0.3s ease; }
     .bar-row.current .bar-fill { background: var(--accent); }
-    .bar-val { font-family: var(--font-mono); text-align: right; font-weight: 600; }
+    .bar-val { font-family: var(--font-mono); text-align: right; font-weight: 700; white-space: nowrap; flex-shrink: 0; font-size: 12.5px; }
+    .bar-row.current .bar-val { color: var(--accent); }
 
     .timeline { position: relative; padding-left: 18px; display: flex; flex-direction: column; gap: 12px; }
     .timeline::before { content: ""; position: absolute; left: 5px; top: 5px; bottom: 5px; width: 1.5px; background: var(--border); }
@@ -1723,7 +1744,6 @@
       .grid-2, .portal-grid, .profile-bar-body { grid-template-columns: 1fr; }
       .route-pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
       .route-options { grid-template-columns: 1fr; }
-      .bar-row { grid-template-columns: 112px 1fr 70px; font-size: 11.5px; }
     }
 
     /* Mobile (< 960px): Hide redundant topbar on Explore tab -> 2 ultra-clean rows only */
@@ -1886,10 +1906,6 @@
       }
       .grid-4 {
         gap: 8px;
-      }
-      .bar-row {
-        grid-template-columns: 104px 1fr 62px;
-        gap: 6px;
       }
     }
   </style>
@@ -3474,21 +3490,28 @@
           </div>
         `;
 
+        const curRouteSub = rm.step4 === "to-public"
+          ? `${STEP_LABELS[rm.step1]} → ${STEP_LABELS[rm.step3]} → 公幼/非營`
+          : rm.step4 === "to-bilingual"
+            ? `${STEP_LABELS[rm.step1]} → ${STEP_LABELS[rm.step3]} → 雙語私幼`
+            : `${STEP_LABELS[rm.step1]} → ${STEP_LABELS[rm.step3]}`;
         const benches = [
-          { label: "★ 目前自選路線", cost: m.total, cur: true },
-          { label: "全公共（大公托→公幼）", cost: computeModel({ ...rm, step1: "public-infant", step2: "age2", step3: "public-kinder", step4: "stay" }).total },
-          { label: "雙薪穩健（準公→非營）", cost: computeModel({ ...rm, step1: "quasi-infant", step2: "age3", step3: "nonprofit-kinder", step4: "stay" }).total },
-          { label: "準公一條龍（準托→準幼）", cost: computeModel({ ...rm, step1: "quasi-infant", step2: "age2", step3: "quasi-kinder", step4: "stay" }).total },
-          { label: "全私幼雙語流", cost: computeModel({ ...rm, step1: "priv-infant", step2: "age2", step3: "priv-kinder", step4: "stay" }).total }
+          { label: "★ 目前自選路線", sub: curRouteSub, cost: m.total, cur: true },
+          { label: "全公共流", sub: "大公托 → 公幼", cost: computeModel({ ...rm, step1: "public-infant", step2: "age2", step3: "public-kinder", step4: "stay" }).total },
+          { label: "雙薪穩健流", sub: "準公托 → 非營利", cost: computeModel({ ...rm, step1: "quasi-infant", step2: "age3", step3: "nonprofit-kinder", step4: "stay" }).total },
+          { label: "準公一條龍", sub: "準公托 → 準公幼", cost: computeModel({ ...rm, step1: "quasi-infant", step2: "age2", step3: "quasi-kinder", step4: "stay" }).total },
+          { label: "全私幼雙語流", sub: "一般私托 → 一般私幼", cost: computeModel({ ...rm, step1: "priv-infant", step2: "age2", step3: "priv-kinder", step4: "stay" }).total }
         ];
         const maxC = Math.max(100000, ...benches.map((x) => x.cost));
         const save = benches[4].cost - m.total;
         document.getElementById("chartSubNote").textContent = save > 0 ? `相較「全私幼雙語流」，6 年累計約省下 ${fmtMoney(save)}。` : `屬高彈性私立配置，建議預留充足學雜與延托預算。`;
         document.getElementById("costChartBars").innerHTML = benches.map((b) => `
           <div class="bar-row ${b.cur ? "current" : ""}">
-            <div class="bar-label">${b.label}</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.round((b.cost / maxC) * 100))}%;"></div></div>
-            <div class="bar-val">${(b.cost / 10000).toFixed(1)} 萬</div>
+            <div class="bar-head">
+              <div class="bar-label"><span>${b.label}</span><span class="bar-route-tag">${b.sub}</span></div>
+              <div class="bar-val">${(b.cost / 10000).toFixed(1)} 萬元</div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, Math.round((b.cost / maxC) * 100))}%;"></div></div>
           </div>
         `).join("");
 

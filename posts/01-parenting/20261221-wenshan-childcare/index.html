@@ -1914,28 +1914,43 @@
     .bar-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .bar-row {
-      display: grid;
-      grid-template-columns: 165px 1fr 98px;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+    }
+    .bar-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
       gap: 10px;
-      font-size: 12.5px;
+      line-height: 1.4;
     }
     .bar-label {
-      color: var(--text-secondary);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: var(--text);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 7px;
+    }
+    .bar-route-tag {
+      font-size: 12px;
+      font-weight: 450;
+      color: var(--text-muted);
     }
     .bar-row.current .bar-label {
       color: var(--accent);
       font-weight: 700;
     }
+    .bar-row.current .bar-route-tag {
+      color: color-mix(in srgb, var(--accent) 78%, var(--text-muted));
+    }
     .bar-track {
-      height: 14px;
+      height: 10px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -1953,10 +1968,15 @@
     }
     .bar-val {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13px;
       text-align: right;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .bar-row.current .bar-val {
+      color: var(--accent);
     }
 
     /* Roadmap Timeline & Alerts */
@@ -2609,11 +2629,6 @@
       .popup-feat {
         padding: 5px 7px;
         margin: 4px 0 6px;
-      }
-      .bar-row {
-        grid-template-columns: 115px 1fr 82px;
-        gap: 6px;
-        font-size: 12px;
       }
     }
   </style>
@@ -4540,26 +4555,35 @@
         `;
 
         // Render 6-Year Comparison Bar Chart
+        const curRouteSub = rm.step4 === "to-public"
+          ? `${STEP_LABELS[rm.step1]} → ${STEP_LABELS[rm.step3]} → 公幼/非營`
+          : rm.step4 === "to-bilingual"
+            ? `${STEP_LABELS[rm.step1]} → ${STEP_LABELS[rm.step3]} → 雙語私幼`
+            : `${STEP_LABELS[rm.step1]} → ${STEP_LABELS[rm.step3]}`;
         const benchmarks = [
-          { key: "current", label: "★ 目前自選路線", cost: model.totalCost, isCurrent: true },
+          { key: "current", label: "★ 目前自選路線", sub: curRouteSub, cost: model.totalCost, isCurrent: true },
           {
             key: "all-public",
-            label: "全公共流（大公托→公幼）",
+            label: "全公共流",
+            sub: "大公托 → 公幼",
             cost: computeRouteModel({ ...rm, step1: "public-infant", step2: "age2", step3: "public-kinder", step4: "stay" }).totalCost
           },
           {
             key: "quasi-np",
-            label: "雙薪穩健（準公托→非營利）",
+            label: "雙薪穩健流",
+            sub: "準公托 → 非營利",
             cost: computeRouteModel({ ...rm, step1: "quasi-infant", step2: "age3", step3: "nonprofit-kinder", step4: "stay" }).totalCost
           },
           {
             key: "quasi-qk",
-            label: "準公一條龍（準公托→準公幼）",
+            label: "準公一條龍",
+            sub: "準公托 → 準公幼",
             cost: computeRouteModel({ ...rm, step1: "quasi-infant", step2: "age2", step3: "quasi-kinder", step4: "stay" }).totalCost
           },
           {
             key: "all-priv",
-            label: "全私幼雙語流（私托→私幼）",
+            label: "全私幼雙語流",
+            sub: "一般私托 → 一般私幼",
             cost: computeRouteModel({ ...rm, step1: "priv-infant", step2: "age2", step3: "priv-kinder", step4: "stay" }).totalCost
           }
         ];
@@ -4570,12 +4594,14 @@
           : `你目前選擇的路線屬高彈性／私立雙語配置，預算建議預留充足學雜費與延托空間。`;
 
         document.getElementById("costChartBars").innerHTML = benchmarks.map((b) => {
-          const pct = Math.max(4, Math.round((b.cost / maxCost) * 100));
+          const pct = Math.max(3, Math.round((b.cost / maxCost) * 100));
           return `
             <div class="bar-row ${b.isCurrent ? "current" : ""}">
-              <div class="bar-label" title="${b.label}">${b.label}</div>
+              <div class="bar-head">
+                <div class="bar-label"><span>${b.label}</span><span class="bar-route-tag">${b.sub}</span></div>
+                <div class="bar-val">${(b.cost / 10000).toFixed(1)} 萬元</div>
+              </div>
               <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
-              <div class="bar-val">${Math.round(b.cost / 10000 * 10) / 10} 萬元</div>
             </div>
           `;
         }).join("");
