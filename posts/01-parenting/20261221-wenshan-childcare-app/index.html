@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>文山托育地圖 App（Mobile-First 分頁試用版）</title>
+  <meta name="post:date" content="20261221">
+  <meta name="post:slug" content="wenshan-childcare-app">
+  <meta name="post:summary" content="以 Mobile-First 底部 4 分頁與 PWA 原生體驗重構文山區 33 家托嬰與幼兒園地圖、路徑探索與口袋名單（與指南版共用資料）。">
+  <meta name="post:tags" content="文山區,托嬰中心,幼兒園,PWA,行動版">
+  <meta name="post:type" content="工具">
+
+  <!-- PWA Metadata (Active when opened standalone) -->
+  <meta name="theme-color" content="#ffffff" id="metaThemeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="文山托育">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f5;
+      --bg-card: #ffffff;
+      --bg-hover: #efefec;
+      --border: #e6e6e2;
+      --border-strong: #d2d2cb;
+      --text: #1f1f1d;
+      --text-secondary: #575752;
+      --text-muted: #8a8a83;
+      --accent: #2f5d50;
+      --accent-hover: #244a3f;
+      --accent-soft: #e8f1ee;
+      --warn-bg: #fdf6ec;
+      --warn-border: #edd3a8;
+      --warn-text: #8b5608;
+      --danger-bg: #fdf2f2;
+      --danger-border: #f2c6c6;
+      --danger-text: #9b2c2c;
+      --info-bg: #eef5fb;
+      --info-border: #c5dced;
+      --info-text: #1e5480;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.10);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.16);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --topbar-h: 52px;
+      --bottombar-h: 60px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --stage-infant: #0f766e;
+      --stage-kinder: #c2410c;
+      --cat-public-infant: #0f766e;
+      --cat-home-infant: #0891b2;
+      --cat-quasi-infant: #2563eb;
+      --cat-priv-infant: #6d28d9;
+      --cat-public-kinder: #c2410c;
+      --cat-nonprofit-kinder: #b45309;
+      --cat-quasi-kinder: #e11d48;
+      --cat-priv-kinder: #9d174d;
+    }
+
+    html[data-theme="light"] { color-scheme: light; }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #161615;
+      --bg-subtle: #1f1f1d;
+      --bg-card: #1b1b19;
+      --bg-hover: #272724;
+      --border: #2c2c29;
+      --border-strong: #3e3e39;
+      --text: #ecece7;
+      --text-secondary: #b0b0a8;
+      --text-muted: #7e7e76;
+      --accent: #6ab09a;
+      --accent-hover: #82c4af;
+      --accent-soft: rgba(106, 176, 154, 0.14);
+      --warn-bg: rgba(217, 155, 56, 0.12);
+      --warn-border: rgba(217, 155, 56, 0.32);
+      --warn-text: #eab668;
+      --danger-bg: rgba(214, 92, 92, 0.12);
+      --danger-border: rgba(214, 92, 92, 0.34);
+      --danger-text: #f09595;
+      --info-bg: rgba(88, 156, 214, 0.12);
+      --info-border: rgba(88, 156, 214, 0.32);
+      --info-text: #8cc2f0;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.56);
+
+      --stage-infant: #34d399;
+      --stage-kinder: #fb923c;
+      --cat-public-infant: #34d399;
+      --cat-home-infant: #22d3ee;
+      --cat-quasi-infant: #60a5fa;
+      --cat-priv-infant: #a78bfa;
+      --cat-public-kinder: #fb923c;
+      --cat-nonprofit-kinder: #fbbf24;
+      --cat-quasi-kinder: #fb7185;
+      --cat-priv-kinder: #f472b6;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    a { color: var(--accent); text-decoration: none; }
+
+    /* =========================================================
+     * APP SHELL
+     * ========================================================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* Top App Bar */
+    .topbar {
+      flex-shrink: 0;
+      height: calc(var(--topbar-h) + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      padding-left: 14px;
+      padding-right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      z-index: 40;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .brand-mark { color: #12211c; }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.2;
+    }
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Desktop Top Tabs (hidden on mobile) */
+    .desktop-tabs {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .dtab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .dtab-btn:hover { color: var(--text); }
+    .dtab-btn.active {
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 650;
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-pill-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .btn-primary { color: #12211c; font-weight: 650; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .icon-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text); }
+    .standalone-only { display: none; }
+
+    /* Main Content Area */
+    .views-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .view-panel {
+      display: none;
+      height: 100%;
+      width: 100%;
+    }
+    .view-panel.active {
+      display: flex;
+      flex-direction: column;
+    }
+    .scroll-panel {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 18px 16px 28px;
+    }
+    .panel-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================
+     * TAB 1: EXPLORE (MAP + LIST)
+     * ========================================================= */
+    .explore-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      z-index: 25;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .explore-bar::-webkit-scrollbar { display: none; }
+
+    .stage-seg {
+      display: inline-flex;
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .stage-seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 550;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .stage-seg button.active {
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-mini {
+      flex: 1;
+      min-width: 120px;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-mini:focus { border-color: var(--accent); background: var(--bg-card); }
+
+    .filter-trigger {
+      flex-shrink: 0;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .filter-trigger.has-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .explore-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* List pane & Map pane */
+    .explore-list-pane {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg);
+      padding: 14px 14px 76px;
+    }
+    .explore-map-pane {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Mobile mode toggle */
+    .explore-stage.mobile-list-mode .explore-list-pane { display: block; }
+    .explore-stage.mobile-list-mode .explore-map-pane { display: none; }
+
+    #map {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      background: var(--bg-subtle);
+      z-index: 1;
+    }
+    html[data-theme="light"] #map .leaflet-tile-pane {
+      filter: saturate(0.68) contrast(0.94) brightness(1.03);
+    }
+    html[data-theme="dark"] #map .leaflet-tile-pane {
+      filter: invert(93%) hue-rotate(180deg) saturate(0.7) brightness(90%) contrast(88%);
+    }
+
+    /* Floating Map Controls */
+    .map-float-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .map-float-chip {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .map-float-chip strong { color: var(--text); font-family: var(--font-mono); }
+    .map-float-btns {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+    }
+    .map-mini-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Mobile Floating Switcher (Map <-> List) */
+    .mobile-mode-fab {
+      position: absolute;
+      bottom: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #1f1f1d;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .explore-stage.mobile-list-mode .mobile-mode-fab {
+      bottom: 16px;
+    }
+    html[data-theme="dark"] .mobile-mode-fab {
+      background: #ecece7;
+      color: #161615;
+    }
+
+    .map-legend-strip {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .legend-samples { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-pill-infant {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 1px 7px; border-radius: 999px; background: #0f766e; color: #fff;
+      font-size: 10.5px; font-weight: 700;
+    }
+    .legend-pill-kinder {
+      display: inline-flex; align-items: center; border-radius: 4px;
+      background: #fff; border: 1.8px solid #c2410c; color: #c2410c;
+      font-size: 10.5px; font-weight: 800; overflow: hidden;
+    }
+    .legend-pill-kinder span:first-child { background: #c2410c; color: #fff; padding: 0 3px; font-size: 9.5px; }
+    .legend-pill-kinder span:last-child { padding: 0 4px; }
+
+    /* High-visibility Map Pins */
+    .custom-pin-icon, .home-pin-icon { background: transparent !important; border: none !important; }
+    .pin-wrap {
+      position: relative; display: flex; flex-direction: column; align-items: center;
+      transform-origin: bottom center;
+      transition: transform 0.15s ease;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.36));
+    }
+    .pin-wrap:hover { transform: scale(1.14) translateY(-2px); z-index: 999; }
+    .pin-body {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 11px; line-height: 1; white-space: nowrap; user-select: none;
+    }
+    .pin-wrap.stage-infant .pin-body {
+      height: 25px; padding: 0 8px 0 6px; gap: 3px; border-radius: 999px;
+      background: var(--pin-color); color: #fff; border: 2.2px solid #fff;
+    }
+    .pin-wrap.stage-kinder .pin-body {
+      height: 25px; padding: 0; border-radius: 6px; background: #fff;
+      border: 2.2px solid var(--pin-color); overflow: visible;
+    }
+    .pin-kinder-cap {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 100%; padding: 0 4px; background: var(--pin-color); color: #fff;
+      font-size: 10px; border-radius: 3px 0 0 3px;
+    }
+    .pin-kinder-txt { padding: 0 6px 0 5px; color: var(--pin-color); font-weight: 850; font-size: 11px; }
+    .pin-wrap.is-fav .pin-body { box-shadow: 0 0 0 2.5px #f59e0b; }
+    .pin-tip {
+      width: 0; height: 0;
+      border-left: 5.5px solid transparent; border-right: 5.5px solid transparent;
+      border-top: 7px solid var(--pin-color); margin-top: -1px; position: relative;
+    }
+    .pin-badge-2y {
+      position: absolute; top: -8px; right: -8px; background: #15803d; color: #fff;
+      font-family: var(--font-mono); font-size: 8.5px; font-weight: 800; line-height: 1;
+      padding: 2px 3.5px; border-radius: 4px; border: 1.5px solid #fff;
+    }
+    .pin-badge-star {
+      position: absolute; top: -8px; left: -7px; background: #f59e0b; color: #fff;
+      font-size: 9px; width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .home-marker { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .home-pulse {
+      position: absolute; top: 0; width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(220, 38, 38, 0.28); animation: homePulse 2.2s ease-out infinite;
+    }
+    @keyframes homePulse {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      75% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .home-core {
+      position: relative; width: 34px; height: 34px; border-radius: 50%;
+      background: #dc2626; border: 2.5px solid #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.36);
+      display: flex; align-items: center; justify-content: center; font-size: 16px; z-index: 2;
+    }
+    .home-label {
+      margin-top: 2px; padding: 1px 6px; border-radius: 999px; background: #1f1f1d; color: #fff;
+      font-size: 10px; font-weight: 700; white-space: nowrap; border: 1.5px solid #fff; z-index: 2;
+    }
+    .pin-tooltip {
+      background: var(--bg-card) !important; color: var(--text) !important;
+      border: 1px solid var(--border-strong) !important; border-radius: 6px !important;
+      padding: 4px 8px !important; font-family: var(--font-sans) !important;
+      font-size: 12px !important; font-weight: 600 !important; box-shadow: var(--shadow-md) !important;
+    }
+    html[data-theme="dark"] .leaflet-popup-content-wrapper,
+    html[data-theme="dark"] .leaflet-popup-tip {
+      background: #1f1f1d; color: #ecece7; border: 1px solid #353530;
+    }
+    html[data-theme="dark"] .leaflet-bar a {
+      background-color: #222220; color: #ecece7; border-bottom-color: #353530;
+    }
+    .leaflet-container a.btn-primary { color: #ffffff !important; }
+    html[data-theme="dark"] .leaflet-container a.btn-primary { color: #12211c !important; }
+    .leaflet-container a.btn:not(.btn-primary) { color: var(--text) !important; }
+    .leaflet-popup-content { margin: 10px 12px; font-family: var(--font-sans); line-height: 1.5; min-width: 195px; }
+    .popup-title { font-size: 14px; font-weight: 700; margin: 4px 0 3px; color: var(--text); }
+    .popup-meta { font-size: 11.5px; color: var(--text-secondary); margin-bottom: 4px; }
+    .popup-feat { font-size: 11.5px; color: var(--text); background: var(--bg-subtle); padding: 6px 8px; border-radius: 6px; margin: 6px 0 8px; }
+    .popup-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .map-fallback { padding: 36px 20px; text-align: center; color: var(--text-secondary); display: none; }
+
+    /* Collapsible Stage Directory & Minimal Editorial Cards */
+    .list-head-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--text-muted);
+    }
+    .stage-group { margin-bottom: 14px; }
+    .stage-group:last-child { margin-bottom: 0; }
+    .stage-banner {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-subtle);
+      cursor: pointer; user-select: none; transition: background 0.14s, border-color 0.14s;
+    }
+    .stage-banner:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+    .stage-eyebrow {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); text-transform: uppercase;
+    }
+    .stage-marker-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--stage-infant); flex-shrink: 0; }
+    .stage-marker-sq { width: 7px; height: 7px; border-radius: 1.5px; border: 1.8px solid var(--stage-kinder); flex-shrink: 0; }
+    .stage-banner-title { font-size: 15px; font-weight: 700; margin: 2px 0 0; display: flex; align-items: center; gap: 7px; }
+    .stage-count {
+      font-family: var(--font-mono); font-size: 11px; padding: 1px 7px; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary); font-weight: 600;
+    }
+    .stage-chevron {
+      width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 11px;
+      transition: transform 0.2s ease; flex-shrink: 0;
+    }
+    .stage-group.collapsed .stage-chevron { transform: rotate(-90deg); }
+    .stage-body { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .stage-group.collapsed .stage-body { display: none; }
+
+    .inst-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .inst-card:hover { border-color: var(--border-strong); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04); }
+    .inst-card.highlight { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+    .inst-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .inst-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 5px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 550;
+    }
+    .badge-cat { background: var(--bg-subtle); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
+    .badge-cat.badge-infant { border-radius: 999px; padding: 2px 8px; }
+    .badge-swatch-dot { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--badge-color); }
+    .badge-swatch-sq { width: 6.5px; height: 6.5px; border-radius: 1.5px; border: 1.6px solid var(--badge-color); }
+    .badge-2yr { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .badge-core { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+    .badge-coloc { background: transparent; color: var(--text-secondary); border: 1px dashed var(--border-strong); cursor: pointer; }
+    .inst-name { font-size: 15px; font-weight: 700; margin: 0; line-height: 1.35; }
+    .fav-btn {
+      flex-shrink: 0; width: 30px; height: 30px; border-radius: 999px;
+      border: 1px solid transparent; background: transparent; color: var(--text-muted);
+      font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .fav-btn:hover, .fav-btn.active { background: var(--bg-subtle); border-color: var(--border); color: #d99b18; }
+    .inst-metrics { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono); }
+    .inst-info { font-size: 12.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 2px; }
+    .inst-feat { font-size: 12.5px; color: var(--text-secondary); background: var(--bg-subtle); border-radius: 7px; padding: 8px 10px; line-height: 1.55; }
+    .inst-note-preview { font-size: 12px; color: var(--warn-text); background: var(--warn-bg); border-radius: 6px; padding: 5px 9px; }
+    .inst-actions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 8px; border-top: 1px solid var(--border); }
+
+    /* =========================================================
+     * FILTER BOTTOM SHEET / MODAL
+     * ========================================================= */
+    .sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.36); z-index: 1000;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .filter-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 1010;
+      background: var(--bg-card); border-top: 1px solid var(--border);
+      border-radius: 16px 16px 0 0; box-shadow: var(--shadow-lg);
+      max-height: 82dvh; display: flex; flex-direction: column;
+      transform: translateY(105%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .filter-sheet.open { transform: translateY(0); }
+    .sheet-head {
+      padding: 14px 16px 10px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sheet-title { font-size: 15px; font-weight: 700; margin: 0; }
+    .sheet-body {
+      padding: 14px 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+    }
+    .sheet-label { font-size: 12px; font-weight: 650; color: var(--text-muted); margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .sheet-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .cat-pill, .toggle-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--bg-subtle);
+      color: var(--text-secondary); font-size: 12.5px; cursor: pointer;
+    }
+    .cat-pill.pill-kinder { border-radius: 7px; }
+    .cat-pill.active {
+      border-color: var(--cat-color);
+      background: color-mix(in srgb, var(--cat-color) 13%, var(--bg-card));
+      color: var(--text); font-weight: 650;
+    }
+    .toggle-chip.active {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650;
+    }
+    .sheet-foot {
+      padding: 10px 16px 14px; border-top: 1px solid var(--border);
+      display: flex; gap: 8px;
+    }
+    .sheet-foot .btn { flex: 1; }
+
+    /* =========================================================
+     * TAB 2 / 3 / 4 SHARED CARDS & CONTROLS
+     * ========================================================= */
+    .section-title { font-size: 18px; font-weight: 750; margin: 0 0 4px; letter-spacing: -0.015em; }
+    .section-sub { font-size: 13px; color: var(--text-secondary); margin: 0; }
+    .card-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+    }
+    .card-box h3 { font-size: 14.5px; font-weight: 700; margin: 0 0 10px; }
+    .preset-strip { display: flex; flex-wrap: wrap; gap: 7px; }
+    .preset-btn {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--text-secondary); font-size: 12.5px;
+      font-weight: 550; cursor: pointer;
+    }
+    .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 650; }
+    html[data-theme="dark"] .preset-btn.active { color: #12211c; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .field .hint { font-size: 11px; color: var(--text-muted); }
+    .input-box, .select-box {
+      height: 36px; padding: 0 10px; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--bg-subtle); color: var(--text); font-size: 13px; outline: none;
+    }
+    .input-box:focus, .select-box:focus { border-color: var(--accent); background: var(--bg-card); }
+
+    .kpi-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 12px 13px; }
+    .kpi-card.accent { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+    .kpi-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 3px; }
+    .kpi-value { font-size: 17px; font-weight: 750; font-family: var(--font-mono); line-height: 1.25; }
+    .kpi-sub { font-size: 11px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; }
+
+    .bar-list { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .bar-row { display: grid; grid-template-columns: 145px 1fr 78px; align-items: center; gap: 8px; font-size: 12px; }
+    .bar-label { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-row.current .bar-label { color: var(--accent); font-weight: 700; }
+    .bar-track { height: 12px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--border-strong); transition: width 0.3s ease; }
+    .bar-row.current .bar-fill { background: var(--accent); }
+    .bar-val { font-family: var(--font-mono); text-align: right; font-weight: 600; }
+
+    .timeline { position: relative; padding-left: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .timeline::before { content: ""; position: absolute; left: 5px; top: 5px; bottom: 5px; width: 1.5px; background: var(--border); }
+    .tl-item { position: relative; }
+    .tl-dot {
+      position: absolute; left: -17px; top: 5px; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg-card); box-shadow: 0 0 0 1px var(--accent);
+    }
+    .tl-item.warn .tl-dot { background: #d69e2e; box-shadow: 0 0 0 1px #d69e2e; }
+    .tl-date { font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 600; }
+    .tl-item.warn .tl-date { color: var(--warn-text); }
+    .tl-title { font-size: 13.5px; font-weight: 700; margin: 1px 0 2px; }
+    .tl-desc { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
+
+    .alert-stack { display: flex; flex-direction: column; gap: 8px; }
+    .alert-item { border-radius: 8px; padding: 10px 12px; font-size: 12.5px; border: 1px solid var(--border); background: var(--bg-subtle); }
+    .alert-item.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .alert-item.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .alert-item.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+    .alert-item strong { display: block; margin-bottom: 2px; font-size: 13px; }
+
+    .rule-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .rule-num { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); font-weight: 700; margin-bottom: 3px; }
+    .rule-title { font-size: 14px; font-weight: 700; margin: 0 0 4px; }
+    .rule-body { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
+
+    .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 640px; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-subtle); font-weight: 650; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    details.accordion { border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); overflow: hidden; }
+    details.accordion summary {
+      padding: 12px 14px; font-weight: 650; font-size: 13.5px; cursor: pointer;
+      background: var(--bg-subtle); list-style: none; display: flex; justify-content: space-between;
+    }
+    details.accordion summary::-webkit-details-marker { display: none; }
+    .accordion-body { padding: 12px 14px; border-top: 1px solid var(--border); }
+    .qa-item { background: var(--bg-subtle); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; }
+    .qa-item strong { display: block; color: var(--accent); margin-bottom: 3px; }
+
+    .fav-item {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 12px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .fav-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .fav-note-input {
+      width: 100%; min-height: 54px; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 7px; background: var(--bg-card); font-size: 12.5px; resize: vertical; outline: none;
+    }
+    .fav-note-input:focus { border-color: var(--accent); }
+    .cl-track { flex: 1; height: 7px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .cl-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
+    .cl-phase-title { font-size: 12px; font-weight: 700; color: var(--accent); margin: 10px 0 5px; }
+    .cl-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: 7px; font-size: 13px; cursor: pointer; }
+    .cl-item:hover { background: var(--bg-subtle); }
+    .cl-item input { margin-top: 3px; accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; }
+    .cl-item.done span { text-decoration: line-through; color: var(--text-muted); }
+
+    /* =========================================================
+     * BOTTOM NAVIGATION BAR (Mobile-First)
+     * ========================================================= */
+    .bottom-nav {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: calc(var(--bottombar-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 96%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 40;
+    }
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      position: relative;
+      padding: 6px 4px;
+      transition: color 0.14s;
+    }
+    .bnav-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
+    .bnav-label { font-size: 11px; font-weight: 600; }
+    .bnav-btn.active { color: var(--accent); }
+    .bnav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 2.5px;
+      border-radius: 0 0 3px 3px;
+      background: var(--accent);
+    }
+    .bnav-badge {
+      position: absolute;
+      top: 6px;
+      left: calc(50% + 7px);
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    html[data-theme="dark"] .bnav-badge { color: #12211c; }
+    .bnav-badge.show { display: inline-flex; }
+
+    /* iOS PWA Install Guide Modal */
+    .modal-dialog {
+      position: fixed; inset: 0; z-index: 1200; background: rgba(0, 0, 0, 0.44);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-dialog.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 380px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; box-shadow: var(--shadow-lg);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--bottombar-h) + env(safe-area-inset-bottom) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 550;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 1300;
+      box-shadow: var(--shadow-md);
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =========================================================
+     * DESKTOP ADAPTIVE (>= 960px): Top Tabs + Split Explore View
+     * ========================================================= */
+    @media (min-width: 960px) {
+      .desktop-tabs { display: inline-flex; }
+      .bottom-nav { display: none; }
+      .mobile-mode-fab { display: none; }
+      .toast { bottom: 24px; }
+
+      .explore-list-pane {
+        display: block !important;
+        flex: 0 0 430px;
+        border-right: 1px solid var(--border);
+        padding: 14px 16px 24px;
+      }
+      .explore-map-pane {
+        display: flex !important;
+      }
+      .filter-sheet {
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        top: 50%;
+        width: 520px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        transform: translate(-50%, -44%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      .filter-sheet.open {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 112px 1fr 70px; font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">🏠</span>
+        <div class="brand-text">
+          <span class="brand-title">文山托育地圖</span>
+          <span class="brand-sub">興隆路二段 301 巷 · 0–6 歲規劃</span>
+        </div>
+      </div>
+
+      <nav class="desktop-tabs" aria-label="主要功能分頁">
+        <button class="dtab-btn active" type="button" data-tab="explore">🗺️ 探索地圖</button>
+        <button class="dtab-btn" type="button" data-tab="roadmap">🧭 路徑模擬</button>
+        <button class="dtab-btn" type="button" data-tab="subsidy">💰 補助規則</button>
+        <button class="dtab-btn" type="button" data-tab="pocket">⭐ 口袋與檢核 <span class="tab-pill-badge" id="dFavBadge">0</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn standalone-only" id="btnInstallPwa" type="button" title="安裝為手機 App">📲 安裝 App</button>
+        <button class="icon-btn standalone-only" id="btnThemeToggle" type="button" aria-label="切換深淺色主題">🌙</button>
+      </div>
+    </header>
+
+    <!-- Main Tab Views -->
+    <main class="views-wrap">
+      <!-- TAB 1: EXPLORE -->
+      <section class="view-panel active" id="tab-explore" aria-label="地圖與園所探索">
+        <div class="explore-bar">
+          <div class="stage-seg" id="stageSeg" role="tablist">
+            <button type="button" class="active" data-stage="all">全部 33</button>
+            <button type="button" data-stage="infant">托嬰 14</button>
+            <button type="button" data-stage="kinder">幼園 19</button>
+          </div>
+          <input class="search-mini" id="searchInput" type="search" placeholder="搜園名、路名、特色…">
+          <button class="filter-trigger" id="btnOpenFilter" type="button">
+            <span>篩選</span>
+            <span id="filterActiveCount" style="display:none; font-family:var(--font-mono);"></span>
+          </button>
+        </div>
+
+        <div class="explore-stage" id="exploreStage">
+          <!-- Left (Desktop) / Switchable (Mobile): Collapsible Stage Directory -->
+          <div class="explore-list-pane" id="exploreListPane">
+            <div class="list-head-bar">
+              <span>符合 <strong id="matchCount" style="color:var(--text); font-family:var(--font-mono);">33</strong> / 33 家 · ★ 收藏自動置頂</span>
+              <button class="btn btn-sm" id="btnToggleAllStages" type="button">全部收合</button>
+            </div>
+            <div id="cardsSections"></div>
+          </div>
+
+          <!-- Right (Desktop) / Primary Full-height (Mobile): Interactive Map -->
+          <div class="explore-map-pane">
+            <div class="map-float-top">
+              <div class="map-float-chip">
+                <span>顯示 <strong id="mapPinCount">33</strong> 點</span>
+              </div>
+              <div class="map-float-btns">
+                <button class="map-mini-btn" id="btnToggleRings" type="button">⭕ 500m 圈</button>
+                <button class="map-mini-btn" id="btnCenterHome" type="button">🏠 我家</button>
+                <button class="map-mini-btn" id="btnFitFiltered" type="button">🔍 全覽</button>
+              </div>
+            </div>
+            <div id="map" role="region" aria-label="文山區托嬰與幼兒園互動地圖"></div>
+            <div class="map-fallback" id="mapFallback">
+              <strong>⚠️ 目前處於離線模式，無法載入新街道圖磚</strong>
+              <p style="margin:6px 0 0; font-size:12.5px;">請切換至「列表檢視」查看 33 家園所、Google 導航與所有離線功能。</p>
+            </div>
+            <div class="map-legend-strip">
+              <div class="legend-samples">
+                <span class="legend-item"><span class="legend-pill-infant">👶 公托</span> 托嬰</span>
+                <span class="legend-item"><span class="legend-pill-kinder"><span>🎒</span><span>公幼</span></span> 幼兒園</span>
+                <span class="legend-item"><strong>2Y</strong> 2 歲專班 · <strong>★</strong> 收藏</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Map <-> List Switcher FAB -->
+          <button class="mobile-mode-fab" id="mobileModeFab" type="button">📋 列表檢視 (33)</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: ROADMAP -->
+      <section class="view-panel" id="tab-roadmap" aria-label="0–6 歲路徑探索器">
+        <div class="scroll-panel">
+          <div class="panel-inner">
+            <div>
+              <h1 class="section-title">0–6 歲托育銜接「路徑探索器」</h1>
+              <p class="section-sub">調整出生年月自動判讀 9 月 1 日學齡切點，自由組合 4 步驟即時對比 6 年總花費與照護風險。</p>
+            </div>
+
+            <div class="card-box">
+              <h3>快速路線預設</h3>
+              <div class="preset-strip" id="presetStrip">
+                <button class="preset-btn active" type="button" data-preset="public">🌿 高 CP 公共流</button>
+                <button class="preset-btn" type="button" data-preset="steady">🛡️ 穩健保底流</button>
+                <button class="preset-btn" type="button" data-preset="dual">💼 雙薪無寒暑假</button>
+                <button class="preset-btn" type="button" data-preset="hybrid">🔄 私托銜接公幼</button>
+                <button class="preset-btn" type="button" data-preset="bilingual">✨ 全私立雙語流</button>
+              </div>
+            </div>
+
+            <div class="card-box">
+              <h3>家庭參數與 4 步驟組合</h3>
+              <div class="grid-4" style="margin-bottom:12px;">
+                <div class="field">
+                  <label for="birthMonth">預估出生年月</label>
+                  <input class="input-box" type="month" id="birthMonth" value="2026-10" min="2025-01" max="2029-12">
+                  <span class="hint" id="cutoffHint">—</span>
+                </div>
+                <div class="field">
+                  <label for="enrollMonth">預計送托年月</label>
+                  <input class="input-box" type="month" id="enrollMonth" value="2027-04" min="2026-01" max="2031-12">
+                  <span class="hint" id="enrollAgeHint">—</span>
+                </div>
+                <div class="field">
+                  <label for="birthOrder">胎次</label>
+                  <select class="select-box" id="birthOrder">
+                    <option value="1">第 1 胎</option>
+                    <option value="2">第 2 胎</option>
+                    <option value="3">第 3 胎以上</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="taxBracket">家戶綜所稅率</label>
+                  <select class="select-box" id="taxBracket">
+                    <option value="under20">未達 20%（享北市補助）</option>
+                    <option value="over20">20% 以上</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-4">
+                <div class="field">
+                  <label for="step1Infant">Step 1 · 0–2 歲托嬰</label>
+                  <select class="select-box" id="step1Infant">
+                    <option value="public-infant">大公托（文山／興華）</option>
+                    <option value="home-infant">小家園（興隆／萬芳）</option>
+                    <option value="quasi-infant">準公托（愛兒福／育德）</option>
+                    <option value="priv-infant">一般私托（嘉樂等）</option>
+                    <option value="home-care">自顧／準公保母</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="step2Timing">Step 2 · 銜接時機</label>
+                  <select class="select-box" id="step2Timing">
+                    <option value="age2">滿 2 歲轉幼幼班</option>
+                    <option value="age3">續留至近 3 歲進小班</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="step3Kinder">Step 3 · 初期幼兒園</label>
+                  <select class="select-box" id="step3Kinder">
+                    <option value="public-kinder">公立幼兒園</option>
+                    <option value="nonprofit-kinder">非營利（無寒暑假）</option>
+                    <option value="quasi-kinder">準公幼（無寒暑假）</option>
+                    <option value="priv-kinder">一般私立幼兒園</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="step4Switch">Step 4 · 中途轉銜</label>
+                  <select class="select-box" id="step4Switch">
+                    <option value="stay">維持原體系至畢業</option>
+                    <option value="to-public">中小班轉抽公幼／非營利</option>
+                    <option value="to-bilingual">大班轉雙語私幼</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-4" id="roadmapKpis"></div>
+
+            <div class="card-box">
+              <h3>📊 0–6 歲累計預估總自付額對比</h3>
+              <p class="section-sub" id="chartSubNote"></p>
+              <div class="bar-list" id="costChartBars"></div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card-box">
+                <h3>🗓️ 個人化動態年度時間軸</h3>
+                <div class="timeline" id="roadmapTimeline"></div>
+              </div>
+              <div class="card-box">
+                <h3>⚠️ 照護缺口與 Plan B 預警</h3>
+                <div class="alert-stack" id="roadmapAlerts"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SUBSIDY -->
+      <section class="view-panel" id="tab-subsidy" aria-label="補助速查與硬規則">
+        <div class="scroll-panel">
+          <div class="panel-inner">
+            <div>
+              <h1 class="section-title">臺北市補助速查與硬性登記規則</h1>
+              <p class="section-sub">整合 2026 年 7 月臺北市托育補助加碼新制、招生抽籤硬性限制與參觀園所必問清單。</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="rule-card">
+                <div class="rule-num">RULE 01 · 公托登記上限</div>
+                <h3 class="rule-title">限報「1 家大公托 ＋ 1 家小家園」</h3>
+                <p class="rule-body">設籍文山區享行政區優先序位。寶寶報戶口取得身分證字號當天即可線上登記候補。</p>
+              </div>
+              <div class="rule-card">
+                <div class="rule-num">RULE 02 · 幼兒園雙軌抽籤</div>
+                <h3 class="rule-title">5 月「招生 e 點通」可同報 1 公幼 ＋ 1 非營利</h3>
+                <p class="rule-body">雙正取擇一報到；準公與一般私幼須直接向園方預約參觀卡位。</p>
+              </div>
+              <div class="rule-card">
+                <div class="rule-num">RULE 03 · 年度死線</div>
+                <h3 class="rule-title">5 月下旬幼園抽籤 · 7 月下旬公托候補</h3>
+                <p class="rule-body">公托每年 7 月下旬候補抽籤（8 月公告、9 月生效）；熱門準公／私托須提早 6–12 個月預約。</p>
+              </div>
+              <div class="rule-card">
+                <div class="rule-num">RULE 04 · 動態查核</div>
+                <h3 class="rule-title">準公 3 學年一期 · 2 歲專班年年變動</h3>
+                <p class="rule-body">現行準公多為 113–115 學年度，入園前一年冬季務必查核「全國教保資訊網」確認最新名單。</p>
+              </div>
+            </div>
+
+            <div class="card-box" style="padding:0; overflow:hidden;">
+              <div class="table-scroll" style="border:none; border-radius:0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>階段</th>
+                      <th>體系</th>
+                      <th>第 1 胎預估月自付（2026/07 新制）</th>
+                      <th>第 2 / 3 胎</th>
+                      <th>實務提醒</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>0–2 歲</td><td><strong>大公托</strong></td><td>雙重補助後約 <strong>0–1,000 元</strong></td><td>第 2 胎起免月費</td><td>名額競爭，必備準公托保底</td></tr>
+                    <tr><td>0–2 歲</td><td><strong>小家園</strong></td><td>市府補助 6,000 元，自付上限 <strong>1,500 元</strong></td><td>第 2 胎起免月費</td><td>核定 12 人類家庭照顧</td></tr>
+                    <tr><td>0–2 歲</td><td><strong>準公托</strong></td><td>市府補助 8,000 元，自付上限 <strong>2,500 元</strong></td><td>第 2 胎起免月費</td><td>雙薪主力保底，留意合約效期</td></tr>
+                    <tr><td>0–2 歲</td><td><strong>一般私托</strong></td><td>中央津貼 5,000 元（淨自付約 1.3–2 萬）</td><td>津貼 6,000 / 7,000</td><td>留意準公續約與代辦費</td></tr>
+                    <tr><td>2–6 歲</td><td><strong>公幼</strong></td><td>月繳上限 <strong>1,000 元</strong></td><td>第 2 胎起免月費</td><td>16:00 放學＋寒暑假延托風險</td></tr>
+                    <tr><td>2–6 歲</td><td><strong>非營利</strong></td><td>月繳上限 <strong>2,000 元</strong></td><td>1,000 / 免月費</td><td>無寒暑假，雙薪熱門首選</td></tr>
+                    <tr><td>2–6 歲</td><td><strong>準公幼</strong></td><td>月繳上限 <strong>3,000 元</strong></td><td>2,000 / 1,000</td><td>無寒暑假，直接向園方卡位</td></tr>
+                    <tr><td>2–6 歲</td><td><strong>一般私幼</strong></td><td>中央 5,000 元起 ＋ 稅率 &lt;20% 疊加「寶貝我愛你」每學期最高 <strong>26,000 元</strong></td><td>中央 6,000 / 7,000 ＋ 北市折抵</td><td>月均淨自付約 7,000–18,000 元</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <details class="accordion">
+              <summary>📋 預約參觀園所必問檢核清單（6 大面向）<span>▾</span></summary>
+              <div class="accordion-body">
+                <div class="grid-2">
+                  <div class="qa-item"><strong>1. 接送與延托彈性</strong>最晚幾點接回？延托如何計費？公幼寒暑假班是否曾因人數不足停開？</div>
+                  <div class="qa-item"><strong>2. 實際師生比與流動率</strong>核定與實際收托人數？班級師生比？老師近一年離職流動狀況？</div>
+                  <div class="qa-item"><strong>3. 監視器與聯絡回報</strong>保存天數與調閱機制？每日餵奶、排便、午睡紀錄是否透明？</div>
+                  <div class="qa-item"><strong>4. 副食品與餐點安全</strong>園內現煮或自備？過敏食材分開處理方式？點心是否少糖無加工？</div>
+                  <div class="qa-item"><strong>5. 腸病毒停托與退費</strong>班級停托門檻、退費計算公式、發燒接回標準與給藥委託單規定？</div>
+                  <div class="qa-item"><strong>6. 合約效期與隱藏雜費</strong>準公合約到期日？教材、餐袋、保險、才藝與排隊預約金退費規定？</div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: POCKET & CHECKLIST -->
+      <section class="view-panel" id="tab-pocket" aria-label="口袋名單與檢核表">
+        <div class="scroll-panel">
+          <div class="panel-inner">
+            <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px;">
+              <div>
+                <h1 class="section-title">口袋名單、參觀筆記與檢核表</h1>
+                <p class="section-sub">與一頁式指南版共用本機資料，支援 LINE 複製與伴侶跨機同步。</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button class="btn btn-primary btn-sm" id="btnCopyLine" type="button">📋 複製 LINE 名單</button>
+                <button class="btn btn-soft btn-sm" id="btnShareLink" type="button">🔗 伴侶同步連結</button>
+                <button class="btn btn-sm" id="btnExportJson" type="button">⬇️ 匯出</button>
+                <button class="btn btn-sm" id="btnImportJson" type="button">⬆️ 匯入</button>
+                <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                  <h3 style="margin:0;">⭐ 我的口袋名單（<span id="favCountLabel">0</span> 家）</h3>
+                  <button class="btn btn-sm" id="btnClearFavs" type="button">清空</button>
+                </div>
+                <div id="favList" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div class="card-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                  <h3 style="margin:0;">✅ 4 階段 12 項必辦檢核</h3>
+                  <button class="btn btn-sm" id="btnResetChecklist" type="button">重設</button>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:12px; color:var(--text-secondary);">
+                  <span>完成 <strong id="clPercent" style="font-family:var(--font-mono); color:var(--accent);">0%</strong>（<span id="clDoneNum">0</span>/12）</span>
+                  <div class="cl-track"><div class="cl-fill" id="clFill"></div></div>
+                </div>
+                <div id="checklistContainer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="底部功能切換">
+      <button class="bnav-btn active" type="button" data-tab="explore">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <span class="bnav-label">探索</span>
+      </button>
+      <button class="bnav-btn" type="button" data-tab="roadmap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span class="bnav-label">路徑</span>
+      </button>
+      <button class="bnav-btn" type="button" data-tab="subsidy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span class="bnav-label">補助</span>
+      </button>
+      <button class="bnav-btn" type="button" data-tab="pocket">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="bnav-label">口袋</span>
+        <span class="bnav-badge" id="bFavBadge">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Filter Bottom Sheet -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <aside class="filter-sheet" id="filterSheet" aria-label="進階篩選面板">
+    <div class="sheet-head">
+      <h2 class="sheet-title">篩選與排序條件</h2>
+      <button class="btn btn-sm" id="btnCloseFilter" type="button">完成</button>
+    </div>
+    <div class="sheet-body">
+      <div>
+        <div class="sheet-label"><span class="stage-marker-dot"></span>0–2 歲托嬰分類</div>
+        <div class="sheet-chips" id="sheetInfantCats"></div>
+      </div>
+      <div>
+        <div class="sheet-label"><span class="stage-marker-sq"></span>2–6 歲幼兒園分類</div>
+        <div class="sheet-chips" id="sheetKinderCats"></div>
+      </div>
+      <div>
+        <div class="sheet-label">實務快篩</div>
+        <div class="sheet-chips">
+          <button class="toggle-chip" type="button" id="toggle2yr">僅看確認設 2 歲專班</button>
+          <button class="toggle-chip" type="button" id="toggleCore">興隆路二段核心圈</button>
+          <button class="toggle-chip" type="button" id="toggleFavOnly">僅看口袋名單</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="sortSelect">排序方式（★ 收藏永遠優先置頂）</label>
+        <select class="select-box" id="sortSelect">
+          <option value="dist">依直線距離（近 → 遠）</option>
+          <option value="cat">依機構分類順序</option>
+          <option value="cap">依核定人數（多 → 少）</option>
+        </select>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="btnResetFilters" type="button">重設全部</button>
+      <button class="btn btn-primary" id="btnApplyFilter" type="button">套用（顯示 33 家）</button>
+    </div>
+  </aside>
+
+  <!-- iOS / Manual PWA Install Modal -->
+  <div class="modal-dialog" id="pwaModal">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:16px;">📲 安裝「文山托育」到手機主畫面</h3>
+      <p style="margin:0 0 12px; font-size:13px; color:var(--text-secondary);">
+        安裝後可像原生 App 一樣全螢幕秒開，並支援離線查看 33 家園所、參觀筆記與檢核表。
+      </p>
+      <ol style="margin:0 0 14px; padding-left:18px; font-size:13px; color:var(--text); line-height:1.7;">
+        <li>在瀏覽器點選底部的 <strong>「分享」</strong> 圖示（或右上角選單）。</li>
+        <li>往下捲動選擇 <strong>「加入主畫面」</strong>（Android 為「安裝應用程式」）。</li>
+        <li>點擊右上角 <strong>「新增」</strong>，即可在桌面看到森林綠「文山托育」圖示。</li>
+      </ol>
+      <button class="btn btn-primary" style="width:100%;" id="btnClosePwaModal" type="button">我知道了</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+       * 1. STANDALONE PWA & JOTPRESS THEME CONTRACT
+       * ========================================================= */
+      const IS_STANDALONE_PAGE = window.self === window.top;
+      const IS_INSTALLED_PWA = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const THEME_KEY = "jotpress-theme";
+
+      function applyTheme(theme) {
+        const next = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        const btn = document.getElementById("btnThemeToggle");
+        if (btn) btn.textContent = next === "dark" ? "☀️" : "🌙";
+        const metaTheme = document.getElementById("metaThemeColor");
+        if (metaTheme) metaTheme.setAttribute("content", next === "dark" ? "#161615" : "#ffffff");
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+      window.addEventListener("message", (event) => {
+        if (event.data && event.data.type === "jotpress-theme") {
+          applyTheme(event.data.theme);
+        }
+      });
+
+      let deferredPrompt = null;
+      if (IS_STANDALONE_PAGE) {
+        document.getElementById("btnThemeToggle").style.display = "inline-flex";
+        document.getElementById("btnThemeToggle").addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme");
+          const next = cur === "dark" ? "light" : "dark";
+          localStorage.setItem(THEME_KEY, next);
+          applyTheme(next);
+        });
+
+        // Register Service Worker only when opened natively (not framed in Jotpress)
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+          });
+        }
+
+        const installBtn = document.getElementById("btnInstallPwa");
+        if (!IS_INSTALLED_PWA) {
+          installBtn.style.display = "inline-flex";
+        }
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          installBtn.style.display = "inline-flex";
+        });
+        window.addEventListener("appinstalled", () => {
+          deferredPrompt = null;
+          installBtn.style.display = "none";
+          showToast("已成功安裝至主畫面！");
+        });
+        installBtn.addEventListener("click", async () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+          } else {
+            document.getElementById("pwaModal").classList.add("open");
+          }
+        });
+      }
+
+      document.getElementById("btnClosePwaModal").addEventListener("click", () => {
+        document.getElementById("pwaModal").classList.remove("open");
+      });
+      document.getElementById("pwaModal").addEventListener("click", (e) => {
+        if (e.target.id === "pwaModal") e.target.classList.remove("open");
+      });
+
+      /* =========================================================
+       * 2. DATASET (SAME VERIFIED 33 INSTITUTIONS + HOME)
+       * ========================================================= */
+      const HOME = { label: "臺北市文山區興泰里興隆路二段 301 巷", lat: 25.002267, lng: 121.553617 };
+
+      const CATEGORIES = [
+        { id: "public-infant", label: "大公托", short: "公托", stage: "infant", colorVar: "--cat-public-infant", hex: "#0f766e" },
+        { id: "home-infant", label: "小家園", short: "家園", stage: "infant", colorVar: "--cat-home-infant", hex: "#0891b2" },
+        { id: "quasi-infant", label: "準公托", short: "準托", stage: "infant", colorVar: "--cat-quasi-infant", hex: "#2563eb" },
+        { id: "priv-infant", label: "私托", short: "私托", stage: "infant", colorVar: "--cat-priv-infant", hex: "#6d28d9" },
+        { id: "public-kinder", label: "公幼", short: "公幼", stage: "kinder", colorVar: "--cat-public-kinder", hex: "#c2410c" },
+        { id: "nonprofit-kinder", label: "非營利", short: "非營", stage: "kinder", colorVar: "--cat-nonprofit-kinder", hex: "#b45309" },
+        { id: "quasi-kinder", label: "準公幼", short: "準幼", stage: "kinder", colorVar: "--cat-quasi-kinder", hex: "#e11d48" },
+        { id: "priv-kinder", label: "一般私幼", short: "私幼", stage: "kinder", colorVar: "--cat-priv-kinder", hex: "#9d174d" }
+      ];
+      const CAT_MAP = Object.fromEntries(CATEGORIES.map((c, idx) => [c.id, { ...c, order: idx }]));
+
+      const INSTITUTIONS = [
+        { id: "i1", stage: "infant", cat: "public-infant", name: "臺北市文山托嬰中心", placeId: "ChIJ31LubgCrQjQR1kkURO448_w", address: "臺北市文山區興安里興隆路二段88之6號1樓（興岩社福大樓）", capacity: 48, hours: "未登載確切時段，依園方及社會局公告為準", features: "公辦民營大公托，台北市兒童托育協會承辦，興隆路二段同主幹道", core: true, has2yr: false, lat: 25.000120, lng: 121.549050, mapLat: 25.000320, mapLng: 121.548830, colocatedWith: "k7", colocLabel: "興岩社福大樓" },
+        { id: "i2", stage: "infant", cat: "public-infant", name: "興華托嬰中心", placeId: "ChIJS3A2JBOqQjQRheZseV_zBSo", address: "臺北市文山區興光里興隆路三段125巷6號2樓（興華國小八德樓）", capacity: 48, hours: "週一至週五 07:30–19:00", features: "2025年6月立案，中華民國蒙特梭利學會承辦，評鑑甲等", core: true, has2yr: false, lat: 24.998846, lng: 121.558675, mapLat: 24.999050, mapLng: 121.558460, colocatedWith: "k3", colocLabel: "興華國小" },
+        { id: "i3", stage: "infant", cat: "public-infant", name: "臺北市興隆托嬰中心", placeId: "ChIJzeD7kBOrQjQRC6f8HOWEUyM", address: "臺北市文山區明義里興隆路四段105巷49號（興隆社宅1樓）", capacity: 40, hours: "週一至週五 08:30–18:30", features: "社宅1樓大公托，適合往木柵方向通勤", core: false, has2yr: false, lat: 24.988095, lng: 121.563110 },
+        { id: "i4", stage: "infant", cat: "public-infant", name: "臺北市景美托嬰中心", placeId: "ChIJI0CzmwCqQjQRMfIdjyuANkE", address: "臺北市文山區景行里羅斯福路六段455巷28號", capacity: 48, hours: "週一至週五 07:30–19:00", features: "大公托，公開資料評鑑優等，適合經羅斯福路六段或綠線通勤", core: false, has2yr: false, lat: 24.989983, lng: 121.540766 },
+        { id: "i5", stage: "infant", cat: "home-infant", name: "興隆社區公共托育家園", placeId: "ChIJSwWTyO2rQjQR4iw2oCRoS4g", address: "臺北市文山區興旺里福興路2號（興隆國小內）", capacity: 12, hours: "未登載確切時段，建議向園方確認", features: "小家園，類家庭照顧，緊鄰興泰里生活圈", core: true, has2yr: false, lat: 25.002416, lng: 121.551916, mapLat: 25.002620, mapLng: 121.551690, colocatedWith: "k2", colocLabel: "興隆國小" },
+        { id: "i6", stage: "infant", cat: "home-infant", name: "萬芳社區公共托育家園", placeId: "ChIJt2uyQxGrQjQR30KldZVQwP4", address: "臺北市文山區萬美里萬和街1號", capacity: 12, hours: "未登載確切時段，依社會局或園方公告", features: "小家園，走辛亥路四段往萬芳社區方向順暢", core: false, has2yr: false, lat: 25.001315, lng: 121.567572 },
+        { id: "i7", stage: "infant", cat: "home-infant", name: "武功社區公共托育家園", placeId: "ChIJmYpDdhKrQjQR3og-OG1cYK8", address: "臺北市文山區萬祥里興隆路一段68號（武功國小內）", capacity: 12, hours: "未登載確切時段，建議電洽或查社會局名冊", features: "小家園，適合往萬隆或羅斯福路方向通勤", core: false, has2yr: false, lat: 25.003890, lng: 121.540490 },
+        { id: "i8", stage: "infant", cat: "home-infant", name: "和興社區公共托育家園", placeId: "ChIJI1PygzMBaDQRHl-59h1g1Eo", address: "臺北市文山區和興路88之1號1樓（和興社宅）", capacity: 12, hours: "週一至週五 08:30–17:30", features: "小家園，接送截止時間較早，雙薪家庭需留意延托彈性", core: false, has2yr: false, lat: 24.985061, lng: 121.549101 },
+        { id: "i9", stage: "infant", cat: "quasi-infant", name: "臺北市私立愛兒福托嬰中心", placeId: "ChIJ7WXqbqerQjQRa0OBoQ35PXg", address: "臺北市文山區興泰里辛亥路四段252巷8號1樓（原名：聖育音感）", capacity: null, hours: "未登載確切時段，預約參觀時確認", features: "與301巷同屬興泰里，地緣極近，已簽約準公共", core: true, has2yr: false, lat: 25.001652, lng: 121.554272 },
+        { id: "i10", stage: "infant", cat: "quasi-infant", name: "私立育德興隆托嬰中心", placeId: "ChIJf674IBerQjQRAmju0VqGZec", address: "臺北市文山區興豐里興隆路二段61巷6號2樓", capacity: 50, hours: "北市準公托名冊登載週一至週五每日12小時", features: "規模較大之準公托，曾獲臺北市室內空氣品質金級認證", core: true, has2yr: false, lat: 24.999174, lng: 121.545958 },
+        { id: "i11", stage: "infant", cat: "quasi-infant", name: "芳馨園木柵托嬰中心", placeId: "ChIJ2-FCzneqQjQR3ysdAm0BMEA", address: "臺北市文山區木柵里久康街24巷36號", capacity: null, hours: "週一至週五 07:30–18:30", features: "已簽約準公共，適合往木柵方向通勤或汽機車接送", core: false, has2yr: false, lat: 24.989230, lng: 121.566325 },
+        { id: "i12", stage: "infant", cat: "quasi-infant", name: "貝格爾樂佩托嬰中心", placeId: "ChIJT1vmtfkBaDQR2CEkTFJ7DvY", address: "臺北市文山區樟新里一壽街58號", capacity: null, hours: "週一至週五 07:30–18:30", features: "連鎖體系準公托，適合開車接送或跨區備案", core: false, has2yr: false, lat: 24.979122, lng: 121.556021, mapLat: 24.979240, mapLng: 121.556220, colocatedWith: "i14", colocLabel: "相鄰二館" },
+        { id: "i13", stage: "infant", cat: "priv-infant", name: "臺北市私立嘉樂托嬰中心", placeId: "ChIJGRu_3narQjQRevFHWtCNzqs", address: "臺北市文山區華興里辛亥路七段3-1號", capacity: 26, hours: "週一至週五 07:30–18:00", features: "中小型私立立案，參觀時須確認當年度是否簽約準公共", core: false, has2yr: false, lat: 24.987326, lng: 121.552737 },
+        { id: "i14", stage: "infant", cat: "priv-infant", name: "臺北市私立貝格爾樂佩二館托嬰中心", placeId: "ChIJ2ejklcYBaDQR1WAok_FayqY", address: "臺北市文山區樟新里一壽街60號1樓", capacity: null, hours: "未登載確切時段，預約參觀時洽詢", features: "緊鄰本館，參觀時確認二館當年度準公共合約資格", core: false, has2yr: false, lat: 24.979093, lng: 121.555802, mapLat: 24.978970, mapLng: 121.555600, colocatedWith: "i12", colocLabel: "相鄰本館" },
+        { id: "k1", stage: "kinder", cat: "public-kinder", name: "興德國小附設幼兒園", placeId: "ChIJL-5W3hCqQjQRfvP8kLbtfdk", address: "臺北市文山區興邦里興隆路二段235號", capacity: 30, hours: "校園開放 08:00–19:00；實際收托與延托依簡章", features: "小規模附幼，貼近301巷生活圈", core: true, has2yr: false, lat: 25.001674, lng: 121.550868 },
+        { id: "k2", stage: "kinder", cat: "public-kinder", name: "興隆國小附設幼兒園", placeId: "ChIJ9_jxLBGqQjQR0V6vfm9dzXA", address: "臺北市文山區興旺里福興路2號（1樓）", capacity: 152, hours: "標示 07:00–16:00，延托請向園方確認", features: "設2歲專班2班、3–5歲混齡4班（園方招收128人，核定152人）", core: true, has2yr: true, lat: 25.002416, lng: 121.551916, mapLat: 25.002220, mapLng: 121.552130, colocatedWith: "i5", colocLabel: "興隆國小" },
+        { id: "k3", stage: "kinder", cat: "public-kinder", name: "興華國小附設幼兒園", placeId: "ChIJxVeOOBOqQjQRlTv7y3ssvyQ", address: "臺北市文山區興光里興隆路三段125巷6號", capacity: 122, hours: "標示 07:00–16:00，實際收托與延托依園方公告", features: "校園空間完整，校內另設學前特幼班", core: true, has2yr: false, lat: 24.998846, lng: 121.558675, mapLat: 24.998650, mapLng: 121.558890, colocatedWith: "i2", colocLabel: "興華國小" },
+        { id: "k4", stage: "kinder", cat: "public-kinder", name: "辛亥國小附設幼兒園", placeId: "ChIJoR1RXhWqQjQRzlQJQsveV2s", address: "臺北市文山區興昌里辛亥路四段103號", capacity: 106, hours: "未登載確切時段，建議查詢核心與延托時段", features: "位於辛亥路四段沿線，適合辛亥路或文湖線通勤", core: true, has2yr: false, lat: 25.006286, lng: 121.558549 },
+        { id: "k5", stage: "kinder", cat: "public-kinder", name: "臺北市立文山幼兒園", placeId: "ChIJ6-tm2XSqQjQRO2MOWEvP1OI", address: "臺北市文山區明義里興隆路四段105巷1號", capacity: 240, hours: "未登載確切時段，依園方公告", features: "專設公幼，規模大且設2歲專班與3–5歲班，無娃娃車", core: false, has2yr: true, lat: 24.987767, lng: 121.560809 },
+        { id: "k6", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市景美非營利幼兒園", placeId: "ChIJyUCGIRGqQjQRPS6jkGLX5O0", address: "臺北市文山區興業里興隆路二段160-1號", capacity: 213, hours: "未登載確切時段，依當年度簡章確認延托", features: "YWCA承辦，名額多且地緣近", core: true, has2yr: false, lat: 25.001616, lng: 121.551485 },
+        { id: "k7", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市興岩非營利幼兒園", placeId: "ChIJ4UY9yLWrQjQRw9aX90tQBjM", address: "臺北市文山區興安里興隆路二段88之5號1樓（興岩社福大樓）", capacity: 106, hours: "週一至週五 07:30–17:00（延托請洽園方）", features: "台北市兒童托育協會承辦，與文山托嬰中心同棟", core: true, has2yr: false, lat: 25.000120, lng: 121.549050, mapLat: 24.999920, mapLng: 121.549270, colocatedWith: "i1", colocLabel: "興岩社福大樓" },
+        { id: "k8", stage: "kinder", cat: "nonprofit-kinder", name: "興福國中附設非營利幼兒園", placeId: "ChIJc3r_ve-rQjQRoippW83wv9I", address: "臺北市文山區興旺里福興路80號", capacity: 166, hours: "未登載確切時段，建議洽詢園方", features: "三之三生命教育基金會承辦，中大型非營利", core: false, has2yr: false, lat: 25.004899, lng: 121.549743 },
+        { id: "k9", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市萃湖非營利幼兒園", placeId: "ChIJ0X6i03SrQjQRZJteoKU2lEI", address: "臺北市文山區明義里興隆路四段42巷11號1.2樓（興隆社宅E區）", capacity: 112, hours: "標示週一二四 07:30–18:30、週三至18:00（週五收托待確認）", features: "114學年度新成立，仁德醫專承辦，設2歲專班1班（16名）+3–5歲4班（96名）", core: false, has2yr: true, lat: 24.988067, lng: 121.558693 },
+        { id: "k10", stage: "kinder", cat: "nonprofit-kinder", name: "文修非營利幼兒園", placeId: "ChIJ8ZqVSByqQjQR_6egNpWFIO0", address: "羅斯福路五段155號（115簡章另載興隆路一段68號，接送出入口待確認）", capacity: 112, hours: "未登載確切時段，建議電洽", features: "三之三承辦，設2歲專班1班（16名）+3–5歲4班（96名）", core: false, has2yr: true, lat: 25.003743, lng: 121.538886 },
+        { id: "k11", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市樟新非營利幼兒園", placeId: "ChIJXeO82-YBaDQRCN772WFfH5Q", address: "臺北市文山區樟新里一壽街22號", capacity: 216, hours: "週一至週五 07:30–17:00（延托請洽園方）", features: "大型非營利，115簡章設2歲專班3班（48名）+3–5歲7班（168名）", core: false, has2yr: true, lat: 24.979711, lng: 121.556273 },
+        { id: "k12", stage: "kinder", cat: "quasi-kinder", name: "臺北市私立快樂諾貝兒幼兒園", placeId: "ChIJP3dMUkOrQjQRilphNIno4PQ", address: "臺北市文山區興業里興隆路二段222-2號2樓", capacity: 40, hours: "標示 09:00–17:00，早托與延托請參觀確認", features: "興隆路二段主幹道上，距離301巷近，準公共", core: true, has2yr: false, lat: 25.001343, lng: 121.552828 },
+        { id: "k13", stage: "kinder", cat: "quasi-kinder", name: "私立諾貝兒幼兒園", placeId: "ChIJA44qGhqqQjQRqldhA5cB1V0", address: "臺北市文山區興邦里興隆路二段203巷112號（112及114號1樓）", capacity: 22, hours: "週一至週五 07:30–17:00", features: "小班制社區型準公共，無娃娃車", core: true, has2yr: false, lat: 25.003323, lng: 121.547286 },
+        { id: "k14", stage: "kinder", cat: "quasi-kinder", name: "臺北市私立清華幼兒園", placeId: "ChIJx1LiyBOqQjQRRccY90Q78D4", address: "臺北市文山區興得里興隆路三段36巷9弄2號", capacity: 39, hours: "週一至週五 07:30–18:00", features: "興隆路三段前段巷內，中小型準公共", core: true, has2yr: false, lat: 24.999908, lng: 121.555290 },
+        { id: "k15", stage: "kinder", cat: "quasi-kinder", name: "阿布格幼兒園", placeId: "ChIJTbgvhd8BaDQRdXPZ34gXTxA", address: "臺北市文山區順興里興隆路四段173號", capacity: 91, hours: "標示 09:00–19:00，公開資料載無課後留園，請向園方確認", features: "113–115學年度準公共合約，1–2樓規模較大", core: false, has2yr: false, lat: 24.983829, lng: 121.562065 },
+        { id: "k16", stage: "kinder", cat: "quasi-kinder", name: "私立文山幼兒園（YMCA）", placeId: "ChIJpy0WD_0BaDQR4WZnyemguPQ", address: "臺北市文山區試院里和興路2號", capacity: 228, hours: "未登載確切時段，建議洽詢", features: "YMCA附設，大型準公共", core: false, has2yr: false, lat: 24.986309, lng: 121.545883 },
+        { id: "k17", stage: "kinder", cat: "priv-kinder", name: "臺北市私立和楓園幼兒園", placeId: "ChIJU_Bm4xOqQjQRVBh89NdLHrI", address: "臺北市文山區興泰里辛亥路四段252巷1號", capacity: 40, hours: "週一至週五 07:30–18:30", features: "與301巷同屬興泰里，地緣極近，設有幼幼班", core: true, has2yr: true, lat: 25.001442, lng: 121.554463 },
+        { id: "k18", stage: "kinder", cat: "priv-kinder", name: "台北市私立何嘉仁興隆幼兒園", placeId: "ChIJ0UUR3xOqQjQR7LdXQC31EKU", address: "臺北市文山區興業里興隆路二段252號2樓", capacity: 150, hours: "地圖營業時間疑誤植，實際收托與延托請直接確認", features: "鄰近301巷口，連鎖美語體系一般私幼", core: true, has2yr: false, lat: 25.000683, lng: 121.554258 },
+        { id: "k19", stage: "kinder", cat: "priv-kinder", name: "臺北市私立靜心高中附設幼兒園", placeId: "ChIJQYqgsxqqQjQRQGTHvHIOXno", address: "臺北市文山區興福里興隆路二段46號", capacity: 410, hours: "週一至週五 08:00–18:00", features: "大型私校附幼，雙語或直升體系代表園所", core: true, has2yr: false, lat: 24.998960, lng: 121.546672 }
+      ];
+
+      function haversineM(lat1, lng1, lat2, lng2) {
+        const R = 6371000;
+        const p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
+        const dp = (lat2 - lat1) * Math.PI / 180, dl = (lng2 - lng1) * Math.PI / 180;
+        const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+        return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+      }
+      INSTITUTIONS.forEach((inst) => {
+        inst.distM = haversineM(HOME.lat, HOME.lng, inst.lat, inst.lng);
+        inst.walkMin = Math.max(1, Math.round((inst.distM * 1.25) / 75));
+        inst.mapLat = inst.mapLat || inst.lat;
+        inst.mapLng = inst.mapLng || inst.lng;
+      });
+      const INST_MAP = Object.fromEntries(INSTITUTIONS.map((x) => [x.id, x]));
+
+      const CHECKLIST_PHASES = [
+        {
+          title: "階段一｜孕期至寶寶出生滿月",
+          items: [
+            { id: "c1", text: "確認設籍文山區興泰里，出生後儘速報戶口取得身分證字號" },
+            { id: "c2", text: "選定「1 家大公托＋1 家小家園」送出北市公托線上候補登記" },
+            { id: "c3", text: "提早 6–12 個月預約 2–3 家核心準公托／私托參觀卡位" }
+          ]
+        },
+        {
+          title: "階段二｜送托前 3–6 個月",
+          items: [
+            { id: "c4", text: "追蹤每年 7 月下旬公托年度候補抽籤、8 月公告與 9 月遞補" },
+            { id: "c5", text: "簽約核實準公合約效期、延托費、副食品與腸病毒停托退費" },
+            { id: "c6", text: "完成預防接種並排妥 1–2 週入托適應期輪流請假分工" }
+          ]
+        },
+        {
+          title: "階段三｜滿 1.5–2 歲銜接期",
+          items: [
+            { id: "c7", text: "每年冬季查核「全國教保資訊網」隔年 2 歲專班開班名單" },
+            { id: "c8", text: "實地參觀候選幼兒園，核實 16:00 後延托與寒暑假方案" },
+            { id: "c9", text: "若以準公幼或私幼作保底，提前向園方預約報名卡位" }
+          ]
+        },
+        {
+          title: "階段四｜每年 5 月抽籤與入園",
+          items: [
+            { id: "c10", text: "5 月下旬登入「招生 e 點通」同時登記 1 家公幼＋1 家非營利" },
+            { id: "c11", text: "正取擇一報到，同步辦理原托嬰退托或延托空窗銜接" },
+            { id: "c12", text: "確認當年度中央育兒津貼、北市「寶貝我愛你」或 5 歲補助" }
+          ]
+        }
+      ];
+
+      /* =========================================================
+       * 3. SHARED STATE (SHARED WITH ORIGINAL GUIDE VERSION)
+       * ========================================================= */
+      const STORAGE_KEY = "wenshan-childcare-state-v1";
+      const DEFAULT_STATE = {
+        favs: [],
+        notes: {},
+        checks: {},
+        roadmap: {
+          birthMonth: "2026-10", enrollMonth: "2027-04", birthOrder: "1", taxBracket: "under20",
+          step1: "public-infant", step2: "age2", step3: "public-kinder", step4: "stay"
+        }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const p = JSON.parse(raw);
+          return {
+            favs: Array.isArray(p.favs) ? p.favs.filter((id) => INST_MAP[id]) : [],
+            notes: p.notes && typeof p.notes === "object" ? p.notes : {},
+            checks: p.checks && typeof p.checks === "object" ? p.checks : {},
+            roadmap: { ...DEFAULT_STATE.roadmap, ...(p.roadmap || {}) }
+          };
+        } catch (e) { return structuredClone(DEFAULT_STATE); }
+      }
+      let appState = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      }
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_KEY) {
+          appState = loadState();
+          syncRoadmapInputs();
+          renderExplore();
+          renderRoadmap();
+          renderPocket();
+          renderChecklist();
+        }
+      });
+
+      function escapeHtml(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      // Sync from URL hash if shared
+      (function importHash() {
+        const h = window.location.hash || "";
+        if (!h.startsWith("#sync=")) return;
+        try {
+          const incoming = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h.slice(6))))));
+          if (!incoming || typeof incoming !== "object") return;
+          const ok = window.confirm(`偵測到伴侶同步紀錄（${(incoming.favs || []).length} 家收藏），要套用並覆蓋目前裝置嗎？`);
+          if (ok) {
+            appState = {
+              favs: Array.isArray(incoming.favs) ? incoming.favs.filter((id) => INST_MAP[id]) : [],
+              notes: incoming.notes && typeof incoming.notes === "object" ? incoming.notes : {},
+              checks: incoming.checks && typeof incoming.checks === "object" ? incoming.checks : {},
+              roadmap: { ...DEFAULT_STATE.roadmap, ...(incoming.roadmap || {}) }
+            };
+            saveState();
+            showToast("已匯入伴侶同步紀錄！");
+          }
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (e) {}
+      })();
+
+      /* =========================================================
+       * 4. TAB NAVIGATION & MOBILE MAP/LIST SWITCHING
+       * ========================================================= */
+      let activeTab = "explore";
+      let mobileListMode = false;
+      const stageOpenState = { infant: true, kinder: true };
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll(".view-panel").forEach((el) => el.classList.toggle("active", el.id === `tab-${tabName}`));
+        document.querySelectorAll("[data-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
+        if (tabName === "explore" && map) {
+          setTimeout(() => map.invalidateSize(), 60);
+        }
+      }
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      function setMobileListMode(isList) {
+        mobileListMode = isList;
+        document.getElementById("exploreStage").classList.toggle("mobile-list-mode", isList);
+        updateMobileFab();
+        if (!isList && map) {
+          setTimeout(() => map.invalidateSize(), 60);
+        }
+      }
+      function updateMobileFab() {
+        const fab = document.getElementById("mobileModeFab");
+        const count = getFilteredInstitutions().length;
+        fab.textContent = mobileListMode ? "🗺️ 地圖檢視" : `📋 列表檢視 (${count})`;
+      }
+      document.getElementById("mobileModeFab").addEventListener("click", () => setMobileListMode(!mobileListMode));
+
+      /* =========================================================
+       * 5. FILTERING, MAP & DIRECTORY
+       * ========================================================= */
+      const filterState = { stage: "all", cats: new Set(), only2yr: false, onlyCore: false, onlyFav: false, query: "", sort: "dist" };
+
+      function getFilteredInstitutions() {
+        const q = filterState.query.trim().toLowerCase();
+        const list = INSTITUTIONS.filter((inst) => {
+          if (filterState.stage !== "all" && inst.stage !== filterState.stage) return false;
+          if (filterState.cats.size > 0 && !filterState.cats.has(inst.cat)) return false;
+          if (filterState.only2yr && !inst.has2yr) return false;
+          if (filterState.onlyCore && !inst.core) return false;
+          if (filterState.onlyFav && !appState.favs.includes(inst.id)) return false;
+          if (q) {
+            const note = (appState.notes[inst.id] || "").toLowerCase();
+            const hay = `${inst.name} ${inst.address} ${inst.features} ${CAT_MAP[inst.cat].label} ${note}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          const fa = appState.favs.includes(a.id) ? 1 : 0;
+          const fb = appState.favs.includes(b.id) ? 1 : 0;
+          if (fa !== fb) return fb - fa;
+          if (filterState.sort === "dist") return a.distM - b.distM;
+          if (filterState.sort === "cat") {
+            const d = CAT_MAP[a.cat].order - CAT_MAP[b.cat].order;
+            return d !== 0 ? d : a.distM - b.distM;
+          }
+          if (filterState.sort === "cap") {
+            return (b.capacity || -1) - (a.capacity || -1) || a.distM - b.distM;
+          }
+          return 0;
+        });
+        return list;
+      }
+
+      let map = null, markersLayer = null, ringsLayer = null, showRings = true;
+      const markerById = {};
+
+      function mapsUrl(inst) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(inst.name)}&query_place_id=${encodeURIComponent(inst.placeId)}`;
+      }
+      function createPinIcon(inst, cat, isFav) {
+        const b2 = inst.has2yr ? `<span class="pin-badge-2y">2Y</span>` : "";
+        const bs = isFav ? `<span class="pin-badge-star">★</span>` : "";
+        const inner = inst.stage === "infant"
+          ? `<div class="pin-body"><span>👶</span><span>${cat.short}</span>${bs}${b2}</div>`
+          : `<div class="pin-body"><span class="pin-kinder-cap">🎒</span><span class="pin-kinder-txt">${cat.short}</span>${bs}${b2}</div>`;
+        return L.divIcon({
+          html: `<div class="pin-wrap stage-${inst.stage} ${isFav ? "is-fav" : ""}" style="--pin-color:${cat.hex};">${inner}<div class="pin-tip"></div></div>`,
+          className: "custom-pin-icon",
+          iconSize: [56, 34], iconAnchor: [28, 33], popupAnchor: [0, -32], tooltipAnchor: [0, -30]
+        });
+      }
+      function createHomeIcon() {
+        return L.divIcon({
+          html: `<div class="home-marker"><div class="home-pulse"></div><div class="home-core">🏠</div><div class="home-label">我家 301巷</div></div>`,
+          className: "home-pin-icon",
+          iconSize: [68, 54], iconAnchor: [34, 17], popupAnchor: [0, -18]
+        });
+      }
+      function buildPopupHtml(inst) {
+        const cat = CAT_MAP[inst.cat];
+        const isFav = appState.favs.includes(inst.id);
+        const cap = inst.capacity ? `核定 ${inst.capacity} 人` : "人數待確認";
+        const badge = inst.stage === "infant"
+          ? `<span class="badge badge-cat badge-infant" style="--badge-color:${cat.hex};"><span class="badge-swatch-dot"></span>${cat.label}</span>`
+          : `<span class="badge badge-cat badge-kinder" style="--badge-color:${cat.hex};"><span class="badge-swatch-sq"></span>${cat.label}</span>`;
+        const coloc = inst.colocatedWith ? INST_MAP[inst.colocatedWith] : null;
+        return `
+          <div>
+            ${badge}${inst.has2yr ? ` <span class="badge badge-2yr">2 歲專班</span>` : ""}
+            <div class="popup-title">${escapeHtml(inst.name)}</div>
+            <div class="popup-meta">直線 ${inst.distM}m（步行約 ${inst.walkMin} 分） · ${cap}</div>
+            <div class="popup-meta">${escapeHtml(inst.address)}</div>
+            <div class="popup-feat">${escapeHtml(inst.features)}</div>
+            <div class="popup-actions">
+              <a class="btn btn-primary btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">🧭 導航</a>
+              <button class="btn btn-sm" type="button" onclick="window.__toggleFav('${inst.id}')">${isFav ? "★ 已收藏" : "☆ 收藏"}</button>
+              <button class="btn btn-sm" type="button" onclick="window.__openCardFromMap('${inst.id}')">📋 看卡片</button>
+              ${coloc ? `<button class="btn btn-sm" type="button" onclick="window.__focusInst('${coloc.id}')">同棟：${escapeHtml(coloc.name.replace(/^臺?北市(私立)?/, ""))}</button>` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      function initMap() {
+        const mapEl = document.getElementById("map");
+        const fb = document.getElementById("mapFallback");
+        if (typeof window.L === "undefined") { mapEl.style.display = "none"; fb.style.display = "block"; return; }
+        try {
+          map = L.map("map", { center: [HOME.lat, HOME.lng], zoom: 16, zoomControl: false });
+          L.control.zoom({ position: "bottomright" }).addTo(map);
+          const tl = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19, attribution: '&copy; OpenStreetMap'
+          });
+          let errs = 0;
+          tl.on("tileerror", () => { if (++errs >= 6) fb.style.display = "block"; });
+          tl.addTo(map);
+
+          ringsLayer = L.layerGroup().addTo(map);
+          L.circle([HOME.lat, HOME.lng], { radius: 500, color: "#0f766e", weight: 1.7, dashArray: "6 6", fillColor: "#0f766e", fillOpacity: 0.05, interactive: false }).addTo(ringsLayer);
+          L.circle([HOME.lat, HOME.lng], { radius: 1000, color: "#575752", weight: 1.3, dashArray: "4 8", fillOpacity: 0.015, interactive: false }).addTo(ringsLayer);
+          L.marker([HOME.lat, HOME.lng], { icon: createHomeIcon(), zIndexOffset: 900 }).addTo(map)
+            .bindPopup(`<strong>🏠 住家中心點</strong><br>${HOME.label}`);
+          markersLayer = L.layerGroup().addTo(map);
+        } catch (e) { mapEl.style.display = "none"; fb.style.display = "block"; }
+      }
+
+      function renderMapMarkers(list) {
+        document.getElementById("mapPinCount").textContent = list.length;
+        if (!map || !markersLayer) return;
+        markersLayer.clearLayers();
+        Object.keys(markerById).forEach((k) => delete markerById[k]);
+        list.forEach((inst) => {
+          const cat = CAT_MAP[inst.cat];
+          const isFav = appState.favs.includes(inst.id);
+          const m = L.marker([inst.mapLat, inst.mapLng], {
+            icon: createPinIcon(inst, cat, isFav),
+            title: inst.name,
+            zIndexOffset: isFav ? 400 : (inst.has2yr ? 150 : 0)
+          });
+          m.bindTooltip(`${inst.name.replace(/^臺?北市(立|私立)?/, "")}（${inst.distM}m）`, { direction: "top", className: "pin-tooltip", opacity: 0.96 });
+          m.bindPopup(() => buildPopupHtml(inst), { maxWidth: 260, autoPan: true, autoPanPaddingTopLeft: L.point(16, 52), autoPanPaddingBottomRight: L.point(16, 62) });
+          m.addTo(markersLayer);
+          markerById[inst.id] = m;
+        });
+      }
+
+      function renderCardHtml(inst) {
+        const cat = CAT_MAP[inst.cat];
+        const isFav = appState.favs.includes(inst.id);
+        const note = (appState.notes[inst.id] || "").trim();
+        const cap = inst.capacity ? `核定 ${inst.capacity} 人` : "人數未登載";
+        const badge = inst.stage === "infant"
+          ? `<span class="badge badge-cat badge-infant" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-dot"></span>${cat.label}</span>`
+          : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-sq"></span>${cat.label}</span>`;
+        const coloc = inst.colocatedWith ? `<button type="button" class="badge badge-coloc" onclick="window.__focusInst('${inst.colocatedWith}')">共構 · ${escapeHtml(inst.colocLabel)}</button>` : "";
+        return `
+          <article class="inst-card" data-id="${inst.id}">
+            <div class="inst-card-top">
+              <div>
+                <div class="inst-badges">
+                  ${badge}
+                  ${inst.has2yr ? `<span class="badge badge-2yr">設 2 歲專班</span>` : ""}
+                  ${inst.core ? `<span class="badge badge-core">核心圈</span>` : ""}
+                  ${coloc}
+                </div>
+                <h3 class="inst-name">${escapeHtml(inst.name)}</h3>
+              </div>
+              <button type="button" class="fav-btn ${isFav ? "active" : ""}" aria-label="收藏" onclick="window.__toggleFav('${inst.id}')">${isFav ? "★" : "☆"}</button>
+            </div>
+            <div class="inst-metrics">
+              <span>直線 ${inst.distM}m · 步行約 ${inst.walkMin} 分</span>
+              <span>${cap}</span>
+            </div>
+            <div class="inst-info">
+              <div>${escapeHtml(inst.address)}</div>
+              <div style="color:var(--text-muted); font-size:12px;">收托：${escapeHtml(inst.hours)}</div>
+            </div>
+            <div class="inst-feat">${escapeHtml(inst.features)}</div>
+            ${note ? `<div class="inst-note-preview">參觀備忘：${escapeHtml(note)}</div>` : ""}
+            <div class="inst-actions">
+              <button type="button" class="btn btn-soft btn-sm" onclick="window.__focusInst('${inst.id}')">地圖定位</button>
+              <a class="btn btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">Google 導航</a>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderDirectory(list) {
+        document.getElementById("matchCount").textContent = list.length;
+        const container = document.getElementById("cardsSections");
+        const infants = list.filter((i) => i.stage === "infant");
+        const kinders = list.filter((i) => i.stage === "kinder");
+        if (list.length === 0) {
+          container.innerHTML = `<div style="text-align:center; padding:32px 14px; color:var(--text-muted); border:1px dashed var(--border-strong); border-radius:10px;">目前篩選條件下無符合園所</div>`;
+          return;
+        }
+        const blocks = [];
+        if (infants.length > 0) {
+          blocks.push(`
+            <div class="stage-group ${stageOpenState.infant ? "" : "collapsed"}" id="group-infant">
+              <div class="stage-banner" role="button" tabindex="0" onclick="window.__toggleStage('infant')">
+                <div>
+                  <span class="stage-eyebrow"><span class="stage-marker-dot"></span>Stage 01 · 0–2 歲</span>
+                  <h3 class="stage-banner-title">托嬰中心 <span class="stage-count">${infants.length} 家</span></h3>
+                </div>
+                <span class="stage-chevron">▾</span>
+              </div>
+              <div class="stage-body">${infants.map(renderCardHtml).join("")}</div>
+            </div>
+          `);
+        }
+        if (kinders.length > 0) {
+          blocks.push(`
+            <div class="stage-group ${stageOpenState.kinder ? "" : "collapsed"}" id="group-kinder">
+              <div class="stage-banner" role="button" tabindex="0" onclick="window.__toggleStage('kinder')">
+                <div>
+                  <span class="stage-eyebrow"><span class="stage-marker-sq"></span>Stage 02 · 2–6 歲</span>
+                  <h3 class="stage-banner-title">幼兒園 <span class="stage-count">${kinders.length} 家</span></h3>
+                </div>
+                <span class="stage-chevron">▾</span>
+              </div>
+              <div class="stage-body">${kinders.map(renderCardHtml).join("")}</div>
+            </div>
+          `);
+        }
+        container.innerHTML = blocks.join("");
+        document.getElementById("btnToggleAllStages").textContent = (stageOpenState.infant && stageOpenState.kinder) ? "全部收合" : "全部展開";
+      }
+
+      function renderFilterSheet() {
+        const buildCats = (stage, elId) => {
+          const el = document.getElementById(elId);
+          el.innerHTML = CATEGORIES.filter((c) => c.stage === stage).map((c) => {
+            const active = filterState.cats.has(c.id);
+            const count = INSTITUTIONS.filter((i) => i.cat === c.id).length;
+            const sw = stage === "infant"
+              ? `<span class="badge-swatch-dot" style="background: var(${c.colorVar});"></span>`
+              : `<span class="badge-swatch-sq" style="border-color: var(${c.colorVar});"></span>`;
+            return `<button type="button" class="cat-pill ${stage === "kinder" ? "pill-kinder" : ""} ${active ? "active" : ""}" style="--cat-color: var(${c.colorVar});" data-cat="${c.id}">${sw}<span>${c.label}</span><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">${count}</span></button>`;
+          }).join("");
+          el.querySelectorAll(".cat-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const cat = btn.dataset.cat;
+              if (filterState.cats.has(cat)) filterState.cats.delete(cat); else filterState.cats.add(cat);
+              renderExplore();
+            });
+          });
+        };
+        buildCats("infant", "sheetInfantCats");
+        buildCats("kinder", "sheetKinderCats");
+        document.getElementById("toggle2yr").classList.toggle("active", filterState.only2yr);
+        document.getElementById("toggleCore").classList.toggle("active", filterState.onlyCore);
+        document.getElementById("toggleFavOnly").classList.toggle("active", filterState.onlyFav);
+        document.getElementById("sortSelect").value = filterState.sort;
+
+        const activeCount = filterState.cats.size + (filterState.only2yr ? 1 : 0) + (filterState.onlyCore ? 1 : 0) + (filterState.onlyFav ? 1 : 0) + (filterState.sort !== "dist" ? 1 : 0);
+        const trig = document.getElementById("btnOpenFilter");
+        const badge = document.getElementById("filterActiveCount");
+        trig.classList.toggle("has-active", activeCount > 0);
+        badge.style.display = activeCount > 0 ? "inline" : "none";
+        badge.textContent = `(${activeCount})`;
+      }
+
+      function renderExplore() {
+        const list = getFilteredInstitutions();
+        renderFilterSheet();
+        renderDirectory(list);
+        renderMapMarkers(list);
+        updateMobileFab();
+        document.getElementById("btnApplyFilter").textContent = `套用（顯示 ${list.length} 家）`;
+      }
+
+      window.__toggleStage = function (s) {
+        stageOpenState[s] = !stageOpenState[s];
+        const grp = document.getElementById(`group-${s}`);
+        if (grp) grp.classList.toggle("collapsed", !stageOpenState[s]);
+        document.getElementById("btnToggleAllStages").textContent = (stageOpenState.infant && stageOpenState.kinder) ? "全部收合" : "全部展開";
+      };
+      document.getElementById("btnToggleAllStages").addEventListener("click", () => {
+        const open = !(stageOpenState.infant && stageOpenState.kinder);
+        stageOpenState.infant = open; stageOpenState.kinder = open;
+        ["infant", "kinder"].forEach((s) => {
+          const g = document.getElementById(`group-${s}`);
+          if (g) g.classList.toggle("collapsed", !open);
+        });
+        document.getElementById("btnToggleAllStages").textContent = open ? "全部收合" : "全部展開";
+      });
+
+      function highlightCard(id) {
+        document.querySelectorAll(".inst-card.highlight").forEach((el) => el.classList.remove("highlight"));
+        const card = document.querySelector(`.inst-card[data-id="${id}"]`);
+        if (card) card.classList.add("highlight");
+      }
+
+      window.__focusInst = function (id) {
+        const inst = INST_MAP[id];
+        if (!inst) return;
+        switchTab("explore");
+        if (window.innerWidth < 960) setMobileListMode(false);
+        if (!markerById[id]) { resetFilters(); }
+        setTimeout(() => {
+          if (map && markerById[id]) {
+            map.invalidateSize();
+            map.setView([inst.mapLat, inst.mapLng], 17, { animate: false });
+            markerById[id].openPopup();
+          }
+          highlightCard(id);
+        }, 80);
+      };
+
+      window.__openCardFromMap = function (id) {
+        const inst = INST_MAP[id];
+        if (!inst) return;
+        switchTab("explore");
+        if (!stageOpenState[inst.stage]) {
+          stageOpenState[inst.stage] = true;
+          const g = document.getElementById(`group-${inst.stage}`);
+          if (g) g.classList.remove("collapsed");
+        }
+        if (window.innerWidth < 960) setMobileListMode(true);
+        setTimeout(() => {
+          const card = document.querySelector(`.inst-card[data-id="${id}"]`);
+          if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); highlightCard(id); }
+        }, 80);
+      };
+
+      window.__toggleFav = function (id) {
+        const idx = appState.favs.indexOf(id);
+        let added = false;
+        if (idx >= 0) {
+          appState.favs.splice(idx, 1);
+          showToast(`已移出口袋名單：${INST_MAP[id].name}`);
+        } else {
+          appState.favs.push(id);
+          added = true;
+          showToast(`★ 已收藏並置頂：${INST_MAP[id].name}`);
+        }
+        saveState();
+        renderExplore();
+        renderPocket();
+        if (added) highlightCard(id);
+      };
+
+      /* =========================================================
+       * 6. TAB 2: 0-6 ROADMAP ENGINE
+       * ========================================================= */
+      const PRESETS = {
+        public: { step1: "public-infant", step2: "age2", step3: "public-kinder", step4: "stay" },
+        steady: { step1: "quasi-infant", step2: "age3", step3: "nonprofit-kinder", step4: "stay" },
+        dual: { step1: "home-infant", step2: "age2", step3: "nonprofit-kinder", step4: "stay" },
+        hybrid: { step1: "quasi-infant", step2: "age2", step3: "priv-kinder", step4: "to-public" },
+        bilingual: { step1: "priv-infant", step2: "age2", step3: "priv-kinder", step4: "stay" }
+      };
+      const STEP_LABELS = {
+        "public-infant": "大公托", "home-infant": "小家園", "quasi-infant": "準公托", "priv-infant": "一般私托", "home-care": "自顧／保母",
+        "public-kinder": "公幼", "nonprofit-kinder": "非營利", "quasi-kinder": "準公幼", "priv-kinder": "一般私幼"
+      };
+      function parseYM(s) { const [y, m] = (s || "2026-10").split("-").map(Number); return { y: y || 2026, m: m || 10 }; }
+      function ymM(o) { return o.y * 12 + (o.m - 1); }
+      function fmtYM(y, m) { return `${y} 年 ${String(m).padStart(2, "0")} 月`; }
+      function fmtMoney(n) { return `NT$ ${Math.round(n).toLocaleString("zh-TW")}`; }
+      function estInfant(t, o) {
+        o = Number(o);
+        if (t === "public-infant") return o === 1 ? 500 : 0;
+        if (t === "home-infant") return o === 1 ? 1500 : 0;
+        if (t === "quasi-infant") return o === 1 ? 2500 : 0;
+        if (t === "priv-infant") return Math.max(0, 21000 - (o === 1 ? 5000 : o === 2 ? 6000 : 7000));
+        return o === 1 ? 3500 : o === 2 ? 1500 : 500;
+      }
+      function estKinder(t, o, tax, big) {
+        o = Number(o);
+        if (t === "public-kinder") return o === 1 ? 1000 : 0;
+        if (t === "nonprofit-kinder") return o === 1 ? 2000 : o === 2 ? 1000 : 0;
+        if (t === "quasi-kinder") return o === 1 ? 3000 : o === 2 ? 2000 : 1000;
+        const gross = big ? 22000 : 19500;
+        const central = o === 1 ? 5000 : o === 2 ? 6000 : 7000;
+        const taipei = tax === "under20" ? (big ? 2500 : 4333) : 0;
+        return Math.max(0, Math.round(gross - central - taipei));
+      }
+      function computeModel(p) {
+        const b = parseYM(p.birthMonth), e = parseYM(p.enrollMonth);
+        const bm = ymM(b), em = Math.max(bm + 2, ymM(e));
+        const afterCutoff = b.m >= 9, off = afterCutoff ? 1 : 0;
+        const a2 = b.y + 2 + off, sm = b.y + 3 + off, md = b.y + 4 + off, bg = b.y + 5 + off, el = b.y + 6 + off;
+        const kStartY = p.step2 === "age2" ? a2 : sm;
+        const kStartM = ymM({ y: kStartY, m: 8 }), elM = ymM({ y: el, m: 8 });
+        const infM = Math.max(0, kStartM - em), totKM = Math.max(12, elM - kStartM);
+        const infCostM = estInfant(p.step1, p.birthOrder);
+        let kt1 = p.step3, kt2 = p.step3, km1 = totKM, km2 = 0;
+        if (p.step4 === "to-public") {
+          const swM = ymM({ y: p.step2 === "age2" ? sm : md, m: 8 });
+          km1 = Math.max(0, swM - kStartM); km2 = Math.max(0, elM - swM); kt2 = "nonprofit-kinder";
+        } else if (p.step4 === "to-bilingual") {
+          const swM = ymM({ y: bg, m: 8 });
+          km1 = Math.max(0, swM - kStartM); km2 = Math.max(0, elM - swM); kt2 = "priv-kinder";
+        }
+        const kc1 = estKinder(kt1, p.birthOrder, p.taxBracket, false);
+        const kc2 = estKinder(kt2, p.birthOrder, p.taxBracket, p.step4 === "to-bilingual");
+        const totInf = infM * infCostM, totK = km1 * kc1 + km2 * kc2;
+        return { b, e, afterCutoff, enrollAge: Math.max(2, em - bm), a2, sm, md, bg, el, kStartY, infM, totKM, infCostM, kc1, kc2, km2, totInf, totK, total: totInf + totK };
+      }
+
+      function renderRoadmap() {
+        const rm = appState.roadmap, m = computeModel(rm);
+        document.getElementById("cutoffHint").textContent = m.afterCutoff ? `9/1 後晚一屆（${m.sm - 1911} 學年小班）` : `9/1 前應屆（${m.sm - 1911} 學年小班）`;
+        document.getElementById("enrollAgeHint").textContent = `約 ${m.enrollAge} 個月大送托`;
+
+        document.getElementById("roadmapKpis").innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">9/1 學齡切點</div>
+            <div class="kpi-value">${m.afterCutoff ? "晚一屆" : "應屆入學"}</div>
+            <div class="kpi-sub">幼幼 ${m.a2}/08 · 小班 ${m.sm}/08 · 小學 ${m.el}/09</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">托嬰月自付（${STEP_LABELS[rm.step1]}）</div>
+            <div class="kpi-value">${fmtMoney(m.infCostM)}</div>
+            <div class="kpi-sub">${m.infM} 個月 · 小計 ${fmtMoney(m.totInf)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">幼兒園月自付</div>
+            <div class="kpi-value" style="font-size:15.5px;">${m.km2 > 0 ? `${fmtMoney(m.kc1)} → ${fmtMoney(m.kc2)}` : `${fmtMoney(m.kc1)}`}</div>
+            <div class="kpi-sub">${m.totKM} 個月 · 小計 ${fmtMoney(m.totK)}</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-label">0–6 歲累計總自付</div>
+            <div class="kpi-value">${fmtMoney(m.total)}</div>
+            <div class="kpi-sub">共 ${m.infM + m.totKM} 個月淨花費估算</div>
+          </div>
+        `;
+
+        const benches = [
+          { label: "★ 目前自選路線", cost: m.total, cur: true },
+          { label: "全公共（大公托→公幼）", cost: computeModel({ ...rm, step1: "public-infant", step2: "age2", step3: "public-kinder", step4: "stay" }).total },
+          { label: "雙薪穩健（準公→非營）", cost: computeModel({ ...rm, step1: "quasi-infant", step2: "age3", step3: "nonprofit-kinder", step4: "stay" }).total },
+          { label: "準公一條龍（準托→準幼）", cost: computeModel({ ...rm, step1: "quasi-infant", step2: "age2", step3: "quasi-kinder", step4: "stay" }).total },
+          { label: "全私幼雙語流", cost: computeModel({ ...rm, step1: "priv-infant", step2: "age2", step3: "priv-kinder", step4: "stay" }).total }
+        ];
+        const maxC = Math.max(100000, ...benches.map((x) => x.cost));
+        const save = benches[4].cost - m.total;
+        document.getElementById("chartSubNote").textContent = save > 0 ? `相較「全私幼雙語流」，6 年累計約省下 ${fmtMoney(save)}。` : `屬高彈性私立配置，建議預留充足學雜與延托預算。`;
+        document.getElementById("costChartBars").innerHTML = benches.map((b) => `
+          <div class="bar-row ${b.cur ? "current" : ""}">
+            <div class="bar-label">${b.label}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.round((b.cost / maxC) * 100))}%;"></div></div>
+            <div class="bar-val">${(b.cost / 10000).toFixed(1)} 萬</div>
+          </div>
+        `).join("");
+
+        const julyY = m.b.m >= 8 ? m.b.y + 1 : m.b.y;
+        const tl = [
+          { date: fmtYM(m.b.y, m.b.m), title: "出生報戶口 · 搶佔公托序位", desc: "取得身分證字號當天登記 1 大公托＋1 小家園，並預約核心準公托參觀。" },
+          { date: `${julyY} 年 07 月下旬`, title: "北市公托年度候補抽籤", desc: "7 月下旬登記抽籤、8 月公告、9 月生效。", warn: rm.step1 === "public-infant" || rm.step1 === "home-infant" },
+          { date: fmtYM(m.e.y, m.e.m), title: `正式入托（${STEP_LABELS[rm.step1]} · ${m.enrollAge} 個月）`, desc: `月自付估計 ${fmtMoney(m.infCostM)}，排妥 1–2 週適應期請假分工。` }
+        ];
+        if (m.afterCutoff && rm.step2 === "age2") {
+          tl.push({ date: fmtYM(m.b.y + 2, m.b.m), title: "滿 2 歲跨 9/1 切點 · 需延托銜接", desc: `須等至 ${m.a2}/08 入 2 歲專班，可申請托嬰延托至多至未滿 3 歲。`, warn: true });
+        }
+        tl.push({ date: `${m.kStartY} 年 05 月下旬`, title: `幼兒園抽籤死線（${rm.step2 === "age2" ? "2 歲專班" : "小班"}）`, desc: `上「招生 e 點通」同時登記 1 公幼＋1 非營利；並留 1 家準公／私幼保底。`, warn: true });
+        tl.push({ date: `${m.kStartY} 年 08 月`, title: `進入 ${STEP_LABELS[rm.step3]}`, desc: `月自付預估 ${fmtMoney(m.kc1)}，同步辦理原托嬰退托。` });
+        if (rm.step4 === "to-public") {
+          const swY = rm.step2 === "age2" ? m.sm : m.md;
+          tl.push({ date: `${swY} 年 05–08 月`, title: "中途轉抽公幼／非營利", desc: `3–5 歲名額較充裕，成功轉入後月自付降至 ${fmtMoney(m.kc2)}。` });
+        } else if (rm.step4 === "to-bilingual") {
+          tl.push({ date: `${m.bg} 年 03–08 月`, title: "大班轉雙語私幼衝刺銜接", desc: `提早半年洽詢插班名額，月自付估計 ${fmtMoney(m.kc2)}。`, warn: true });
+        }
+        tl.push({ date: `${m.el} 年 09 月`, title: `升讀國小一年級（${m.el - 1911} 學年度）`, desc: "完成 0–6 歲托育長跑，提前確認興隆／興德國小學區設籍規範。" });
+
+        document.getElementById("roadmapTimeline").innerHTML = tl.map((t) => `
+          <div class="tl-item ${t.warn ? "warn" : ""}">
+            <span class="tl-dot"></span>
+            <div class="tl-date">${t.date}</div>
+            <div class="tl-title">${t.title}</div>
+            <p class="tl-desc">${t.desc}</p>
+          </div>
+        `).join("");
+
+        const alerts = [];
+        if (rm.step1 === "public-infant" || rm.step1 === "home-infant") alerts.push({ lv: "warn", t: "公托中籤率偏低 · 必備準公托 Plan B", b: "建議同步預約愛兒福（95m）與育德興隆（845m）排隊保底。" });
+        if (rm.step2 === "age3" && m.afterCutoff) alerts.push({ lv: "danger", t: "跨 9/1 切點＋直進小班 · 照護空窗警告", b: `滿 3 歲時（${m.b.y + 3}/${String(m.b.m).padStart(2, "0")}）小班尚未開學，托嬰延托上限為未滿 3 歲，建議改選滿 2 歲轉幼幼班或私幼銜接。` });
+        if (rm.step2 === "age2" && (rm.step3 === "public-kinder" || rm.step3 === "nonprofit-kinder")) alerts.push({ lv: "warn", t: "公共 2 歲專班僧多粥少", b: "周邊公共 2 歲專班僅 5 家，建議鎖定興泰里「和楓園幼兒園（125m）」當備案。" });
+        if (rm.step3 === "public-kinder") alerts.push({ lv: "warn", t: "雙薪警訊：公幼 16:00 放學與寒暑假", b: "雙薪無後援家庭建議優先評估「景美非營利（227m）」或「興岩非營利（518m）」。" });
+        if ((rm.step3 === "priv-kinder" || rm.step4 === "to-bilingual") && rm.taxBracket === "over20") alerts.push({ lv: "info", t: "稅率 20% 以上：不適用北市私幼補助", b: "仍享中央育兒津貼 5,000 元起（無排富），但不適用「寶貝我愛你」。" });
+        if (alerts.length === 0) alerts.push({ lv: "info", t: "整體路徑風險可控", b: "建議依時間軸提前 6 個月安排參觀並保留至少 1 家備案。" });
+        document.getElementById("roadmapAlerts").innerHTML = alerts.map((a) => `<div class="alert-item ${a.lv}"><strong>${a.t}</strong>${a.b}</div>`).join("");
+      }
+
+      /* =========================================================
+       * 7. TAB 4: POCKET LIST & CHECKLIST
+       * ========================================================= */
+      function renderPocket() {
+        const n = appState.favs.length;
+        document.getElementById("favCountLabel").textContent = n;
+        document.getElementById("dFavBadge").textContent = n;
+        const bBadge = document.getElementById("bFavBadge");
+        bBadge.textContent = n;
+        bBadge.classList.toggle("show", n > 0);
+
+        const el = document.getElementById("favList");
+        if (n === 0) {
+          el.innerHTML = `<div style="text-align:center; padding:24px 12px; color:var(--text-muted); font-size:13px;">尚未收藏任何機構，請於「探索」點選 ☆ 加入口袋名單。</div>`;
+          return;
+        }
+        const objs = appState.favs.map((id) => INST_MAP[id]).filter(Boolean);
+        const inf = objs.filter((i) => i.stage === "infant"), kin = objs.filter((i) => i.stage === "kinder");
+        const mk = (inst) => {
+          const cat = CAT_MAP[inst.cat];
+          const sw = inst.stage === "infant"
+            ? `<span class="badge badge-cat badge-infant" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-dot"></span>${cat.label}</span>`
+            : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-sq"></span>${cat.label}</span>`;
+          return `
+            <div class="fav-item">
+              <div class="fav-head">
+                <div style="min-width:0;">${sw} <strong style="font-size:13.5px; margin-left:4px;">${escapeHtml(inst.name)}</strong> <span style="font-size:11.5px; color:var(--text-muted); font-family:var(--font-mono);">${inst.distM}m</span></div>
+                <div style="display:flex; gap:5px; flex-shrink:0;">
+                  <button class="btn btn-sm" type="button" onclick="window.__focusInst('${inst.id}')">地圖</button>
+                  <button class="btn btn-sm" type="button" onclick="window.__toggleFav('${inst.id}')">移除</button>
+                </div>
+              </div>
+              <textarea class="fav-note-input" data-note-id="${inst.id}" placeholder="記錄預約日期、月費、延托與參觀感受…">${escapeHtml(appState.notes[inst.id] || "")}</textarea>
+            </div>
+          `;
+        };
+        const html = [];
+        if (inf.length) html.push(`<div class="cl-phase-title" style="color:var(--stage-infant);">0–2 歲托嬰中心（${inf.length}）</div>`, ...inf.map(mk));
+        if (kin.length) html.push(`<div class="cl-phase-title" style="color:var(--stage-kinder);">2–6 歲幼兒園（${kin.length}）</div>`, ...kin.map(mk));
+        el.innerHTML = html.join("");
+        el.querySelectorAll(".fav-note-input").forEach((ta) => {
+          ta.addEventListener("input", () => {
+            appState.notes[ta.dataset.noteId] = ta.value;
+            saveState();
+            renderDirectory(getFilteredInstitutions());
+          });
+        });
+      }
+
+      function updateChecklistProgress() {
+        let done = 0, total = 0;
+        CHECKLIST_PHASES.forEach((p) => p.items.forEach((it) => { total++; if (appState.checks[it.id]) done++; }));
+        const pct = Math.round((done / Math.max(1, total)) * 100);
+        document.getElementById("clPercent").textContent = `${pct}%`;
+        document.getElementById("clDoneNum").textContent = done;
+        document.getElementById("clFill").style.width = `${pct}%`;
+      }
+      function renderChecklist() {
+        const c = document.getElementById("checklistContainer");
+        c.innerHTML = CHECKLIST_PHASES.map((p) => `
+          <div class="cl-phase-title">${escapeHtml(p.title)}</div>
+          ${p.items.map((it) => `<label class="cl-item ${appState.checks[it.id] ? "done" : ""}" data-lid="${it.id}"><input type="checkbox" data-cid="${it.id}" ${appState.checks[it.id] ? "checked" : ""}><span>${escapeHtml(it.text)}</span></label>`).join("")}
+        `).join("");
+        updateChecklistProgress();
+        c.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener("change", () => {
+            appState.checks[cb.dataset.cid] = cb.checked;
+            saveState();
+            const l = c.querySelector(`[data-lid="${cb.dataset.cid}"]`);
+            if (l) l.classList.toggle("done", cb.checked);
+            updateChecklistProgress();
+          });
+        });
+      }
+
+      /* =========================================================
+       * 8. EVENTS & FILTER SHEET BINDINGS
+       * ========================================================= */
+      function openFilterSheet(open) {
+        document.getElementById("sheetBackdrop").classList.toggle("open", open);
+        document.getElementById("filterSheet").classList.toggle("open", open);
+      }
+      document.getElementById("btnOpenFilter").addEventListener("click", () => openFilterSheet(true));
+      document.getElementById("btnCloseFilter").addEventListener("click", () => openFilterSheet(false));
+      document.getElementById("btnApplyFilter").addEventListener("click", () => openFilterSheet(false));
+      document.getElementById("sheetBackdrop").addEventListener("click", () => openFilterSheet(false));
+
+      document.querySelectorAll("#stageSeg button").forEach((b) => {
+        b.addEventListener("click", () => {
+          filterState.stage = b.dataset.stage;
+          if (filterState.stage !== "all") {
+            [...filterState.cats].forEach((c) => { if (CAT_MAP[c].stage !== filterState.stage) filterState.cats.delete(c); });
+          }
+          document.querySelectorAll("#stageSeg button").forEach((x) => x.classList.toggle("active", x.dataset.stage === filterState.stage));
+          renderExplore();
+        });
+      });
+      document.getElementById("searchInput").addEventListener("input", (e) => { filterState.query = e.target.value; renderExplore(); });
+      document.getElementById("toggle2yr").addEventListener("click", () => { filterState.only2yr = !filterState.only2yr; renderExplore(); });
+      document.getElementById("toggleCore").addEventListener("click", () => { filterState.onlyCore = !filterState.onlyCore; renderExplore(); });
+      document.getElementById("toggleFavOnly").addEventListener("click", () => { filterState.onlyFav = !filterState.onlyFav; renderExplore(); });
+      document.getElementById("sortSelect").addEventListener("change", (e) => { filterState.sort = e.target.value; renderExplore(); });
+
+      function resetFilters() {
+        filterState.stage = "all"; filterState.cats.clear();
+        filterState.only2yr = false; filterState.onlyCore = false; filterState.onlyFav = false;
+        filterState.query = ""; filterState.sort = "dist";
+        document.getElementById("searchInput").value = "";
+        document.querySelectorAll("#stageSeg button").forEach((x) => x.classList.toggle("active", x.dataset.stage === "all"));
+        renderExplore();
+      }
+      document.getElementById("btnResetFilters").addEventListener("click", resetFilters);
+
+      document.getElementById("btnToggleRings").addEventListener("click", function () {
+        if (!map || !ringsLayer) return;
+        showRings = !showRings;
+        if (showRings) { ringsLayer.addTo(map); this.textContent = "⭕ 500m 圈"; }
+        else { map.removeLayer(ringsLayer); this.textContent = "⭕ 顯示圈"; }
+      });
+      document.getElementById("btnCenterHome").addEventListener("click", () => { if (map) map.flyTo([HOME.lat, HOME.lng], 16, { duration: 0.45 }); });
+      document.getElementById("btnFitFiltered").addEventListener("click", () => {
+        if (!map) return;
+        const pts = [[HOME.lat, HOME.lng], ...getFilteredInstitutions().map((i) => [i.mapLat, i.mapLng])];
+        map.fitBounds(pts, { padding: [36, 36], maxZoom: 16 });
+      });
+
+      function syncRoadmapInputs() {
+        const rm = appState.roadmap;
+        document.getElementById("birthMonth").value = rm.birthMonth;
+        document.getElementById("enrollMonth").value = rm.enrollMonth;
+        document.getElementById("birthOrder").value = rm.birthOrder;
+        document.getElementById("taxBracket").value = rm.taxBracket;
+        document.getElementById("step1Infant").value = rm.step1;
+        document.getElementById("step2Timing").value = rm.step2;
+        document.getElementById("step3Kinder").value = rm.step3;
+        document.getElementById("step4Switch").value = rm.step4;
+        document.querySelectorAll("#presetStrip .preset-btn").forEach((b) => {
+          const p = PRESETS[b.dataset.preset];
+          b.classList.toggle("active", !!(p && p.step1 === rm.step1 && p.step2 === rm.step2 && p.step3 === rm.step3 && p.step4 === rm.step4));
+        });
+      }
+      document.querySelectorAll("#presetStrip .preset-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          appState.roadmap = { ...appState.roadmap, ...PRESETS[b.dataset.preset] };
+          saveState(); syncRoadmapInputs(); renderRoadmap();
+        });
+      });
+      [["birthMonth", "birthMonth"], ["enrollMonth", "enrollMonth"], ["birthOrder", "birthOrder"], ["taxBracket", "taxBracket"], ["step1Infant", "step1"], ["step2Timing", "step2"], ["step3Kinder", "step3"], ["step4Switch", "step4"]].forEach(([id, k]) => {
+        document.getElementById(id).addEventListener("change", (e) => {
+          appState.roadmap[k] = e.target.value; saveState(); syncRoadmapInputs(); renderRoadmap();
+        });
+      });
+
+      function copyText(txt, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast(msg));
+      }
+      document.getElementById("btnCopyLine").addEventListener("click", () => {
+        if (!appState.favs.length) { showToast("口袋名單目前為空"); return; }
+        const objs = appState.favs.map((id) => INST_MAP[id]).filter(Boolean);
+        const lines = ["【文山區興隆路二段 0–6 歲托育口袋名單】", `中心點：${HOME.label}`];
+        const addG = (t, arr) => {
+          if (!arr.length) return;
+          lines.push("", t);
+          arr.forEach((inst, i) => {
+            lines.push(`${i + 1}. [${CAT_MAP[inst.cat].label}] ${inst.name}（${inst.distM}m）`);
+            lines.push(`   地址：${inst.address}`);
+            if ((appState.notes[inst.id] || "").trim()) lines.push(`   備忘：${appState.notes[inst.id].trim()}`);
+            lines.push(`   地圖：${mapsUrl(inst)}`);
+          });
+        };
+        addG("── 0–2 歲托嬰中心 ──", objs.filter((i) => i.stage === "infant"));
+        addG("── 2–6 歲幼兒園 ──", objs.filter((i) => i.stage === "kinder"));
+        copyText(lines.join("\n"), "已複製分齡 LINE 名單！");
+      });
+      document.getElementById("btnShareLink").addEventListener("click", () => {
+        const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
+        copyText(`${window.location.href.split("#")[0]}#sync=${encodeURIComponent(b64)}`, "已複製伴侶同步連結！");
+      });
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        const url = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" }));
+        const a = document.createElement("a"); a.href = url; a.download = "wenshan-childcare-backup.json"; a.click();
+        URL.revokeObjectURL(url); showToast("已下載 JSON 備份！");
+      });
+      document.getElementById("btnImportJson").addEventListener("click", () => document.getElementById("importFileInput").click());
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const p = JSON.parse(r.result);
+            appState = {
+              favs: Array.isArray(p.favs) ? p.favs.filter((id) => INST_MAP[id]) : [],
+              notes: p.notes && typeof p.notes === "object" ? p.notes : {},
+              checks: p.checks && typeof p.checks === "object" ? p.checks : {},
+              roadmap: { ...DEFAULT_STATE.roadmap, ...(p.roadmap || {}) }
+            };
+            saveState(); syncRoadmapInputs(); renderExplore(); renderRoadmap(); renderPocket(); renderChecklist();
+            showToast("已還原 JSON 紀錄！");
+          } catch (err) { showToast("JSON 格式錯誤"); }
+          e.target.value = "";
+        };
+        r.readAsText(f);
+      });
+      document.getElementById("btnClearFavs").addEventListener("click", () => {
+        if (!appState.favs.length || !window.confirm("確定清空口袋名單？")) return;
+        appState.favs = []; saveState(); renderExplore(); renderPocket(); showToast("已清空口袋名單");
+      });
+      document.getElementById("btnResetChecklist").addEventListener("click", () => {
+        if (!window.confirm("確定重設全部 12 項檢核表？")) return;
+        appState.checks = {}; saveState(); renderChecklist(); showToast("已重設檢核表");
+      });
+
+      // Boot
+      initMap();
+      syncRoadmapInputs();
+      renderExplore();
+      renderRoadmap();
+      renderPocket();
+      renderChecklist();
+    })();
+  </script>
+</body>
+</html>

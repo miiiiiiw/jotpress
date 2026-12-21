@@ -1,9 +1,9 @@
 {
   "siteTitle": "Jotpress",
-  "generatedAt": "2026-12-21T06:27:55Z",
+  "generatedAt": "2026-12-21T07:37:32Z",
   "stats": {
     "categories": 3,
-    "posts": 2,
+    "posts": 3,
     "cards": 6
   },
   "categories": [
@@ -11,7 +11,7 @@
       "id": "01-parenting",
       "slug": "parenting",
       "name": "育兒筆記",
-      "count": 2
+      "count": 3
     },
     {
       "id": "02-meetings",
@@ -27,6 +27,29 @@
     }
   ],
   "posts": [
+    {
+      "id": "posts/01-parenting/20261221-wenshan-childcare-app",
+      "route": "parenting/20261221-wenshan-childcare-app",
+      "slug": "20261221-wenshan-childcare-app",
+      "categoryId": "01-parenting",
+      "categorySlug": "parenting",
+      "category": "育兒筆記",
+      "title": "文山托育地圖 App（Mobile-First 分頁試用版）",
+      "date": "20261221",
+      "summary": "以 Mobile-First 底部 4 分頁與 PWA 原生體驗重構文山區 33 家托嬰與幼兒園地圖、路徑探索與口袋名單（與指南版共用資料）。",
+      "tags": [
+        "文山區",
+        "托嬰中心",
+        "幼兒園",
+        "PWA",
+        "行動版"
+      ],
+      "type": "工具",
+      "path": "posts/01-parenting/20261221-wenshan-childcare-app/index.html",
+      "url": "posts/01-parenting/20261221-wenshan-childcare-app/index.html",
+      "cardCount": 0,
+      "cards": []
+    },
     {
       "id": "posts/01-parenting/20261221-wenshan-childcare",
       "route": "parenting/20261221-wenshan-childcare",

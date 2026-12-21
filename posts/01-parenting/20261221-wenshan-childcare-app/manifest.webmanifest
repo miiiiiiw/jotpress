@@ -1,0 +1,27 @@
+{
+  "id": "./index.html",
+  "name": "文山托育地圖｜興隆路二段 0–6 歲銜接規劃",
+  "short_name": "文山托育",
+  "description": "以文山區興隆路二段 301 巷為核心，整合 33 家托嬰與幼兒園互動地圖、0–6 歲路徑模擬、2026/07 北市補助與口袋名單。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#2f5d50",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
