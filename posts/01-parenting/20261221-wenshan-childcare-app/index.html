@@ -780,10 +780,37 @@
     .field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
     .field .hint { font-size: 11px; color: var(--text-muted); }
     .input-box, .select-box {
-      height: 36px; padding: 0 10px; border: 1px solid var(--border);
-      border-radius: 8px; background: var(--bg-subtle); color: var(--text); font-size: 13px; outline: none;
+      height: 38px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.2;
+      outline: none;
+      width: 100%;
     }
-    .input-box:focus, .select-box:focus { border-color: var(--accent); background: var(--bg-card); }
+    .select-box {
+      padding-right: 30px;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c6c66' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 13px 13px;
+      cursor: pointer;
+    }
+    html[data-theme="dark"] .select-box {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8a8a0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+    .input-box:focus, .select-box:focus { border-color: var(--accent); background-color: var(--bg-card); }
+    .ym-picker {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 6px;
+    }
 
     .kpi-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 12px 13px; }
     .kpi-card.accent { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
@@ -1104,13 +1131,19 @@
               <h3>家庭參數與 4 步驟組合</h3>
               <div class="grid-4" style="margin-bottom:12px;">
                 <div class="field">
-                  <label for="birthMonth">預估出生年月</label>
-                  <input class="input-box" type="month" id="birthMonth" value="2026-10" min="2025-01" max="2029-12">
+                  <label for="birthYear">預估出生年月</label>
+                  <div class="ym-picker">
+                    <select class="select-box" id="birthYear" aria-label="出生年份"></select>
+                    <select class="select-box" id="birthMon" aria-label="出生月份"></select>
+                  </div>
                   <span class="hint" id="cutoffHint">—</span>
                 </div>
                 <div class="field">
-                  <label for="enrollMonth">預計送托年月</label>
-                  <input class="input-box" type="month" id="enrollMonth" value="2027-04" min="2026-01" max="2031-12">
+                  <label for="enrollYear">預計送托年月</label>
+                  <div class="ym-picker">
+                    <select class="select-box" id="enrollYear" aria-label="送托年份"></select>
+                    <select class="select-box" id="enrollMon" aria-label="送托月份"></select>
+                  </div>
                   <span class="hint" id="enrollAgeHint">—</span>
                 </div>
                 <div class="field">
@@ -2275,10 +2308,29 @@
         map.fitBounds(pts, { padding: [36, 36], maxZoom: 16 });
       });
 
+      function populateYmPicker(yId, mId, startY, endY) {
+        const yEl = document.getElementById(yId);
+        const mEl = document.getElementById(mId);
+        yEl.innerHTML = Array.from({ length: endY - startY + 1 }, (_, i) => {
+          const y = startY + i;
+          return `<option value="${y}">${y} 年</option>`;
+        }).join("");
+        mEl.innerHTML = Array.from({ length: 12 }, (_, i) => {
+          const m = String(i + 1).padStart(2, "0");
+          return `<option value="${m}">${i + 1} 月</option>`;
+        }).join("");
+      }
+      populateYmPicker("birthYear", "birthMon", 2025, 2029);
+      populateYmPicker("enrollYear", "enrollMon", 2026, 2031);
+
       function syncRoadmapInputs() {
         const rm = appState.roadmap;
-        document.getElementById("birthMonth").value = rm.birthMonth;
-        document.getElementById("enrollMonth").value = rm.enrollMonth;
+        const [by, bm] = (rm.birthMonth || "2026-10").split("-");
+        const [ey, em] = (rm.enrollMonth || "2027-04").split("-");
+        document.getElementById("birthYear").value = by || "2026";
+        document.getElementById("birthMon").value = bm || "10";
+        document.getElementById("enrollYear").value = ey || "2027";
+        document.getElementById("enrollMon").value = em || "04";
         document.getElementById("birthOrder").value = rm.birthOrder;
         document.getElementById("taxBracket").value = rm.taxBracket;
         document.getElementById("step1Infant").value = rm.step1;
@@ -2296,7 +2348,19 @@
           saveState(); syncRoadmapInputs(); renderRoadmap();
         });
       });
-      [["birthMonth", "birthMonth"], ["enrollMonth", "enrollMonth"], ["birthOrder", "birthOrder"], ["taxBracket", "taxBracket"], ["step1Infant", "step1"], ["step2Timing", "step2"], ["step3Kinder", "step3"], ["step4Switch", "step4"]].forEach(([id, k]) => {
+      ["birthYear", "birthMon"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", () => {
+          appState.roadmap.birthMonth = `${document.getElementById("birthYear").value}-${document.getElementById("birthMon").value}`;
+          saveState(); renderRoadmap();
+        });
+      });
+      ["enrollYear", "enrollMon"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", () => {
+          appState.roadmap.enrollMonth = `${document.getElementById("enrollYear").value}-${document.getElementById("enrollMon").value}`;
+          saveState(); renderRoadmap();
+        });
+      });
+      [["birthOrder", "birthOrder"], ["taxBracket", "taxBracket"], ["step1Infant", "step1"], ["step2Timing", "step2"], ["step3Kinder", "step3"], ["step4Switch", "step4"]].forEach(([id, k]) => {
         document.getElementById(id).addEventListener("change", (e) => {
           appState.roadmap[k] = e.target.value; saveState(); syncRoadmapInputs(); renderRoadmap();
         });
