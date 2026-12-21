@@ -40,15 +40,15 @@
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      /* 8 Category Colors */
-      --cat-public-infant: #1f6f5b;
-      --cat-home-infant: #2d8a7e;
-      --cat-quasi-infant: #2b6cb0;
-      --cat-priv-infant: #7455b8;
-      --cat-public-kinder: #c05621;
-      --cat-nonprofit-kinder: #b7791f;
-      --cat-quasi-kinder: #2c7a9b;
-      --cat-priv-kinder: #b83280;
+      /* 8 Category Colors (High-contrast map pins) */
+      --cat-public-infant: #0f766e;
+      --cat-home-infant: #059669;
+      --cat-quasi-infant: #1d4ed8;
+      --cat-priv-infant: #7c3aed;
+      --cat-public-kinder: #c2410c;
+      --cat-nonprofit-kinder: #b45309;
+      --cat-quasi-kinder: #0369a1;
+      --cat-priv-kinder: #be185d;
     }
 
     html[data-theme="light"] {
@@ -610,8 +610,177 @@
       background: var(--bg-subtle);
       z-index: 1;
     }
+    /* Subtly mute OSM base tiles so foreground pins pop immediately */
+    html[data-theme="light"] #map .leaflet-tile-pane {
+      filter: saturate(0.68) contrast(0.94) brightness(1.03);
+    }
     html[data-theme="dark"] #map .leaflet-tile-pane {
-      filter: invert(93%) hue-rotate(180deg) brightness(94%) contrast(88%);
+      filter: invert(93%) hue-rotate(180deg) saturate(0.7) brightness(90%) contrast(88%);
+    }
+
+    /* High-visibility custom map pins */
+    .custom-pin-icon, .home-pin-icon {
+      background: transparent !important;
+      border: none !important;
+    }
+    .pin-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.34));
+    }
+    .pin-wrap:hover {
+      transform: scale(1.16) translateY(-2px);
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.42));
+      z-index: 999;
+    }
+    .pin-body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      border: 2.5px solid #ffffff;
+      user-select: none;
+    }
+    /* Infant (0-2): Rounded pill / teardrop badge */
+    .pin-wrap.stage-infant .pin-body {
+      min-width: 34px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 999px;
+    }
+    /* Kinder (2-6): Crisp rounded square badge */
+    .pin-wrap.stage-kinder .pin-body {
+      min-width: 34px;
+      height: 25px;
+      padding: 0 5px;
+      border-radius: 6px;
+    }
+    .pin-wrap.is-fav .pin-body {
+      box-shadow: 0 0 0 2.5px #f59e0b;
+    }
+    .pin-tip {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid var(--pin-color);
+      margin-top: -1px;
+      position: relative;
+    }
+    .pin-tip::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: -9px;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 10px solid #ffffff;
+      z-index: -1;
+    }
+    .pin-badge-2y {
+      position: absolute;
+      top: -7px;
+      right: -8px;
+      background: #16a34a;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1;
+      padding: 2px 3.5px;
+      border-radius: 4px;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+    .pin-badge-star {
+      position: absolute;
+      top: -8px;
+      left: -7px;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 9px;
+      line-height: 1;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Prominent Home Center Marker */
+    .home-marker {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .home-pulse {
+      position: absolute;
+      top: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.28);
+      animation: homePulse 2.2s ease-out infinite;
+    }
+    @keyframes homePulse {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .home-core {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #dc2626;
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      z-index: 2;
+    }
+    .home-label {
+      margin-top: 3px;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: #1f1f1d;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+    }
+
+    .pin-tooltip {
+      background: var(--bg-card) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 6px !important;
+      padding: 4px 8px !important;
+      font-family: var(--font-sans) !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      box-shadow: var(--shadow-md) !important;
+    }
+    .pin-tooltip::before {
+      border-top-color: var(--border-strong) !important;
     }
     html[data-theme="dark"] .leaflet-popup-content-wrapper,
     html[data-theme="dark"] .leaflet-popup-tip {
@@ -1601,8 +1770,8 @@
           <p style="margin:6px 0 0; font-size:13px;">下方 33 家園所篩選清單、Google Maps 導航連結、0–6 歲路徑探索器與口袋名單皆可正常離線使用。</p>
         </div>
         <div class="map-legend">
-          <span>💡 距離為住家 301 巷至機構精準門牌之直線距離；實際步行約為直線距離 × 1.25。</span>
-          <span>共構點位：興岩大樓（文山托嬰＋興岩非營利）、興隆國小（興隆家園＋興隆附幼）、興華國小（興華托嬰＋興華附幼）</span>
+          <span>💡 <strong>圓角膠囊</strong>＝0–2 歲托嬰 · <strong>方形徽章</strong>＝2–6 歲幼兒園 · <strong>2Y</strong>＝設 2 歲專班 · <strong>★</strong>＝已收藏 · 懸停可快看名稱與距離</span>
+          <span>共構微偏移：興岩大樓、興隆國小、興華國小</span>
         </div>
       </div>
     </section>
@@ -1971,39 +2140,39 @@
       };
 
       const CATEGORIES = [
-        { id: "public-infant", label: "大公托", stage: "infant", colorVar: "--cat-public-infant", hex: "#1f6f5b" },
-        { id: "home-infant", label: "小家園", stage: "infant", colorVar: "--cat-home-infant", hex: "#2d8a7e" },
-        { id: "quasi-infant", label: "準公托", stage: "infant", colorVar: "--cat-quasi-infant", hex: "#2b6cb0" },
-        { id: "priv-infant", label: "私托", stage: "infant", colorVar: "--cat-priv-infant", hex: "#7455b8" },
-        { id: "public-kinder", label: "公幼", stage: "kinder", colorVar: "--cat-public-kinder", hex: "#c05621" },
-        { id: "nonprofit-kinder", label: "非營利", stage: "kinder", colorVar: "--cat-nonprofit-kinder", hex: "#b7791f" },
-        { id: "quasi-kinder", label: "準公幼", stage: "kinder", colorVar: "--cat-quasi-kinder", hex: "#2c7a9b" },
-        { id: "priv-kinder", label: "一般私幼", stage: "kinder", colorVar: "--cat-priv-kinder", hex: "#b83280" }
+        { id: "public-infant", label: "大公托", short: "公托", stage: "infant", colorVar: "--cat-public-infant", hex: "#0f766e" },
+        { id: "home-infant", label: "小家園", short: "家園", stage: "infant", colorVar: "--cat-home-infant", hex: "#059669" },
+        { id: "quasi-infant", label: "準公托", short: "準托", stage: "infant", colorVar: "--cat-quasi-infant", hex: "#1d4ed8" },
+        { id: "priv-infant", label: "私托", short: "私托", stage: "infant", colorVar: "--cat-priv-infant", hex: "#7c3aed" },
+        { id: "public-kinder", label: "公幼", short: "公幼", stage: "kinder", colorVar: "--cat-public-kinder", hex: "#c2410c" },
+        { id: "nonprofit-kinder", label: "非營利", short: "非營", stage: "kinder", colorVar: "--cat-nonprofit-kinder", hex: "#b45309" },
+        { id: "quasi-kinder", label: "準公幼", short: "準幼", stage: "kinder", colorVar: "--cat-quasi-kinder", hex: "#0369a1" },
+        { id: "priv-kinder", label: "一般私幼", short: "私幼", stage: "kinder", colorVar: "--cat-priv-kinder", hex: "#be185d" }
       ];
       const CAT_MAP = Object.fromEntries(CATEGORIES.map((c, idx) => [c.id, { ...c, order: idx }]));
 
       const INSTITUTIONS = [
-        { id: "i1", stage: "infant", cat: "public-infant", name: "臺北市文山托嬰中心", placeId: "ChIJ31LubgCrQjQR1kkURO448_w", address: "臺北市文山區興安里興隆路二段88之6號1樓（興岩社福大樓）", capacity: 48, hours: "未登載確切時段，依園方及社會局公告為準", features: "公辦民營大公托，台北市兒童托育協會承辦，興隆路二段同主幹道", core: true, has2yr: false, lat: 25.000120, lng: 121.549050, mapLat: 25.000240, mapLng: 121.548920, colocatedWith: "k7", colocLabel: "興岩社福大樓共構" },
-        { id: "i2", stage: "infant", cat: "public-infant", name: "興華托嬰中心", placeId: "ChIJS3A2JBOqQjQRheZseV_zBSo", address: "臺北市文山區興光里興隆路三段125巷6號2樓（興華國小八德樓）", capacity: 48, hours: "週一至週五 07:30–19:00", features: "2025年6月立案，中華民國蒙特梭利學會承辦，評鑑甲等", core: true, has2yr: false, lat: 24.998846, lng: 121.558675, mapLat: 24.998966, mapLng: 121.558545, colocatedWith: "k3", colocLabel: "興華國小共構" },
+        { id: "i1", stage: "infant", cat: "public-infant", name: "臺北市文山托嬰中心", placeId: "ChIJ31LubgCrQjQR1kkURO448_w", address: "臺北市文山區興安里興隆路二段88之6號1樓（興岩社福大樓）", capacity: 48, hours: "未登載確切時段，依園方及社會局公告為準", features: "公辦民營大公托，台北市兒童托育協會承辦，興隆路二段同主幹道", core: true, has2yr: false, lat: 25.000120, lng: 121.549050, mapLat: 25.000320, mapLng: 121.548830, colocatedWith: "k7", colocLabel: "興岩社福大樓共構" },
+        { id: "i2", stage: "infant", cat: "public-infant", name: "興華托嬰中心", placeId: "ChIJS3A2JBOqQjQRheZseV_zBSo", address: "臺北市文山區興光里興隆路三段125巷6號2樓（興華國小八德樓）", capacity: 48, hours: "週一至週五 07:30–19:00", features: "2025年6月立案，中華民國蒙特梭利學會承辦，評鑑甲等", core: true, has2yr: false, lat: 24.998846, lng: 121.558675, mapLat: 24.999050, mapLng: 121.558460, colocatedWith: "k3", colocLabel: "興華國小共構" },
         { id: "i3", stage: "infant", cat: "public-infant", name: "臺北市興隆托嬰中心", placeId: "ChIJzeD7kBOrQjQRC6f8HOWEUyM", address: "臺北市文山區明義里興隆路四段105巷49號（興隆社宅1樓）", capacity: 40, hours: "週一至週五 08:30–18:30", features: "社宅1樓大公托，適合往木柵方向通勤", core: false, has2yr: false, lat: 24.988095, lng: 121.563110 },
         { id: "i4", stage: "infant", cat: "public-infant", name: "臺北市景美托嬰中心", placeId: "ChIJI0CzmwCqQjQRMfIdjyuANkE", address: "臺北市文山區景行里羅斯福路六段455巷28號", capacity: 48, hours: "週一至週五 07:30–19:00", features: "大公托，公開資料評鑑優等，適合經羅斯福路六段或綠線通勤", core: false, has2yr: false, lat: 24.989983, lng: 121.540766 },
-        { id: "i5", stage: "infant", cat: "home-infant", name: "興隆社區公共托育家園", placeId: "ChIJSwWTyO2rQjQR4iw2oCRoS4g", address: "臺北市文山區興旺里福興路2號（興隆國小內）", capacity: 12, hours: "未登載確切時段，建議向園方確認", features: "小家園，類家庭照顧，緊鄰興泰里生活圈", core: true, has2yr: false, lat: 25.002416, lng: 121.551916, mapLat: 25.002536, mapLng: 121.551786, colocatedWith: "k2", colocLabel: "興隆國小共構" },
+        { id: "i5", stage: "infant", cat: "home-infant", name: "興隆社區公共托育家園", placeId: "ChIJSwWTyO2rQjQR4iw2oCRoS4g", address: "臺北市文山區興旺里福興路2號（興隆國小內）", capacity: 12, hours: "未登載確切時段，建議向園方確認", features: "小家園，類家庭照顧，緊鄰興泰里生活圈", core: true, has2yr: false, lat: 25.002416, lng: 121.551916, mapLat: 25.002620, mapLng: 121.551690, colocatedWith: "k2", colocLabel: "興隆國小共構" },
         { id: "i6", stage: "infant", cat: "home-infant", name: "萬芳社區公共托育家園", placeId: "ChIJt2uyQxGrQjQR30KldZVQwP4", address: "臺北市文山區萬美里萬和街1號", capacity: 12, hours: "未登載確切時段，依社會局或園方公告", features: "小家園，走辛亥路四段往萬芳社區方向順暢", core: false, has2yr: false, lat: 25.001315, lng: 121.567572 },
         { id: "i7", stage: "infant", cat: "home-infant", name: "武功社區公共托育家園", placeId: "ChIJmYpDdhKrQjQR3og-OG1cYK8", address: "臺北市文山區萬祥里興隆路一段68號（武功國小內）", capacity: 12, hours: "未登載確切時段，建議電洽或查社會局名冊", features: "小家園，適合往萬隆或羅斯福路方向通勤", core: false, has2yr: false, lat: 25.003890, lng: 121.540490 },
         { id: "i8", stage: "infant", cat: "home-infant", name: "和興社區公共托育家園", placeId: "ChIJI1PygzMBaDQRHl-59h1g1Eo", address: "臺北市文山區和興路88之1號1樓（和興社宅）", capacity: 12, hours: "週一至週五 08:30–17:30", features: "小家園，接送截止時間較早，雙薪家庭需留意延托彈性", core: false, has2yr: false, lat: 24.985061, lng: 121.549101 },
         { id: "i9", stage: "infant", cat: "quasi-infant", name: "臺北市私立愛兒福托嬰中心", placeId: "ChIJ7WXqbqerQjQRa0OBoQ35PXg", address: "臺北市文山區興泰里辛亥路四段252巷8號1樓（原名：聖育音感）", capacity: null, hours: "未登載確切時段，預約參觀時確認", features: "與301巷同屬興泰里，地緣極近，已簽約準公共", core: true, has2yr: false, lat: 25.001652, lng: 121.554272 },
         { id: "i10", stage: "infant", cat: "quasi-infant", name: "私立育德興隆托嬰中心", placeId: "ChIJf674IBerQjQRAmju0VqGZec", address: "臺北市文山區興豐里興隆路二段61巷6號2樓", capacity: 50, hours: "北市準公托名冊登載週一至週五每日12小時", features: "規模較大之準公托，曾獲臺北市室內空氣品質金級認證", core: true, has2yr: false, lat: 24.999174, lng: 121.545958 },
         { id: "i11", stage: "infant", cat: "quasi-infant", name: "芳馨園木柵托嬰中心", placeId: "ChIJ2-FCzneqQjQR3ysdAm0BMEA", address: "臺北市文山區木柵里久康街24巷36號", capacity: null, hours: "週一至週五 07:30–18:30", features: "已簽約準公共，適合往木柵方向通勤或汽機車接送", core: false, has2yr: false, lat: 24.989230, lng: 121.566325 },
-        { id: "i12", stage: "infant", cat: "quasi-infant", name: "貝格爾樂佩托嬰中心", placeId: "ChIJT1vmtfkBaDQR2CEkTFJ7DvY", address: "臺北市文山區樟新里一壽街58號", capacity: null, hours: "週一至週五 07:30–18:30", features: "連鎖體系準公托，適合開車接送或跨區備案", core: false, has2yr: false, lat: 24.979122, lng: 121.556021, mapLat: 24.979180, mapLng: 121.556120, colocatedWith: "i14", colocLabel: "相鄰本館／二館" },
+        { id: "i12", stage: "infant", cat: "quasi-infant", name: "貝格爾樂佩托嬰中心", placeId: "ChIJT1vmtfkBaDQR2CEkTFJ7DvY", address: "臺北市文山區樟新里一壽街58號", capacity: null, hours: "週一至週五 07:30–18:30", features: "連鎖體系準公托，適合開車接送或跨區備案", core: false, has2yr: false, lat: 24.979122, lng: 121.556021, mapLat: 24.979240, mapLng: 121.556220, colocatedWith: "i14", colocLabel: "相鄰本館／二館" },
         { id: "i13", stage: "infant", cat: "priv-infant", name: "臺北市私立嘉樂托嬰中心", placeId: "ChIJGRu_3narQjQRevFHWtCNzqs", address: "臺北市文山區華興里辛亥路七段3-1號", capacity: 26, hours: "週一至週五 07:30–18:00", features: "中小型私立立案，參觀時須確認當年度是否簽約準公共", core: false, has2yr: false, lat: 24.987326, lng: 121.552737 },
-        { id: "i14", stage: "infant", cat: "priv-infant", name: "臺北市私立貝格爾樂佩二館托嬰中心", placeId: "ChIJ2ejklcYBaDQR1WAok_FayqY", address: "臺北市文山區樟新里一壽街60號1樓", capacity: null, hours: "未登載確切時段，預約參觀時洽詢", features: "緊鄰本館，參觀時確認二館當年度準公共合約資格", core: false, has2yr: false, lat: 24.979093, lng: 121.555802, mapLat: 24.979030, mapLng: 121.555700, colocatedWith: "i12", colocLabel: "相鄰本館／二館" },
+        { id: "i14", stage: "infant", cat: "priv-infant", name: "臺北市私立貝格爾樂佩二館托嬰中心", placeId: "ChIJ2ejklcYBaDQR1WAok_FayqY", address: "臺北市文山區樟新里一壽街60號1樓", capacity: null, hours: "未登載確切時段，預約參觀時洽詢", features: "緊鄰本館，參觀時確認二館當年度準公共合約資格", core: false, has2yr: false, lat: 24.979093, lng: 121.555802, mapLat: 24.978970, mapLng: 121.555600, colocatedWith: "i12", colocLabel: "相鄰本館／二館" },
         { id: "k1", stage: "kinder", cat: "public-kinder", name: "興德國小附設幼兒園", placeId: "ChIJL-5W3hCqQjQRfvP8kLbtfdk", address: "臺北市文山區興邦里興隆路二段235號", capacity: 30, hours: "校園開放 08:00–19:00；實際收托與延托依簡章", features: "小規模附幼，貼近301巷生活圈", core: true, has2yr: false, lat: 25.001674, lng: 121.550868 },
-        { id: "k2", stage: "kinder", cat: "public-kinder", name: "興隆國小附設幼兒園", placeId: "ChIJ9_jxLBGqQjQR0V6vfm9dzXA", address: "臺北市文山區興旺里福興路2號（1樓）", capacity: 152, hours: "標示 07:00–16:00，延托請向園方確認", features: "設2歲專班2班、3–5歲混齡4班（園方招收128人，核定152人）", core: true, has2yr: true, lat: 25.002416, lng: 121.551916, mapLat: 25.002296, mapLng: 121.552046, colocatedWith: "i5", colocLabel: "興隆國小共構" },
-        { id: "k3", stage: "kinder", cat: "public-kinder", name: "興華國小附設幼兒園", placeId: "ChIJxVeOOBOqQjQRlTv7y3ssvyQ", address: "臺北市文山區興光里興隆路三段125巷6號", capacity: 122, hours: "標示 07:00–16:00，實際收托與延托依園方公告", features: "校園空間完整，校內另設學前特幼班", core: true, has2yr: false, lat: 24.998846, lng: 121.558675, mapLat: 24.998726, mapLng: 121.558805, colocatedWith: "i2", colocLabel: "興華國小共構" },
+        { id: "k2", stage: "kinder", cat: "public-kinder", name: "興隆國小附設幼兒園", placeId: "ChIJ9_jxLBGqQjQR0V6vfm9dzXA", address: "臺北市文山區興旺里福興路2號（1樓）", capacity: 152, hours: "標示 07:00–16:00，延托請向園方確認", features: "設2歲專班2班、3–5歲混齡4班（園方招收128人，核定152人）", core: true, has2yr: true, lat: 25.002416, lng: 121.551916, mapLat: 25.002220, mapLng: 121.552130, colocatedWith: "i5", colocLabel: "興隆國小共構" },
+        { id: "k3", stage: "kinder", cat: "public-kinder", name: "興華國小附設幼兒園", placeId: "ChIJxVeOOBOqQjQRlTv7y3ssvyQ", address: "臺北市文山區興光里興隆路三段125巷6號", capacity: 122, hours: "標示 07:00–16:00，實際收托與延托依園方公告", features: "校園空間完整，校內另設學前特幼班", core: true, has2yr: false, lat: 24.998846, lng: 121.558675, mapLat: 24.998650, mapLng: 121.558890, colocatedWith: "i2", colocLabel: "興華國小共構" },
         { id: "k4", stage: "kinder", cat: "public-kinder", name: "辛亥國小附設幼兒園", placeId: "ChIJoR1RXhWqQjQRzlQJQsveV2s", address: "臺北市文山區興昌里辛亥路四段103號", capacity: 106, hours: "未登載確切時段，建議查詢核心與延托時段", features: "位於辛亥路四段沿線，適合辛亥路或文湖線通勤", core: true, has2yr: false, lat: 25.006286, lng: 121.558549 },
         { id: "k5", stage: "kinder", cat: "public-kinder", name: "臺北市立文山幼兒園", placeId: "ChIJ6-tm2XSqQjQRO2MOWEvP1OI", address: "臺北市文山區明義里興隆路四段105巷1號", capacity: 240, hours: "未登載確切時段，依園方公告", features: "專設公幼，規模大且設2歲專班與3–5歲班，無娃娃車", core: false, has2yr: true, lat: 24.987767, lng: 121.560809 },
         { id: "k6", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市景美非營利幼兒園", placeId: "ChIJyUCGIRGqQjQRPS6jkGLX5O0", address: "臺北市文山區興業里興隆路二段160-1號", capacity: 213, hours: "未登載確切時段，依當年度簡章確認延托", features: "YWCA承辦，名額多且地緣近", core: true, has2yr: false, lat: 25.001616, lng: 121.551485 },
-        { id: "k7", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市興岩非營利幼兒園", placeId: "ChIJ4UY9yLWrQjQRw9aX90tQBjM", address: "臺北市文山區興安里興隆路二段88之5號1樓（興岩社福大樓）", capacity: 106, hours: "週一至週五 07:30–17:00（延托請洽園方）", features: "台北市兒童托育協會承辦，與文山托嬰中心同棟", core: true, has2yr: false, lat: 25.000120, lng: 121.549050, mapLat: 25.000000, mapLng: 121.549180, colocatedWith: "i1", colocLabel: "興岩社福大樓共構" },
+        { id: "k7", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市興岩非營利幼兒園", placeId: "ChIJ4UY9yLWrQjQRw9aX90tQBjM", address: "臺北市文山區興安里興隆路二段88之5號1樓（興岩社福大樓）", capacity: 106, hours: "週一至週五 07:30–17:00（延托請洽園方）", features: "台北市兒童托育協會承辦，與文山托嬰中心同棟", core: true, has2yr: false, lat: 25.000120, lng: 121.549050, mapLat: 24.999920, mapLng: 121.549270, colocatedWith: "i1", colocLabel: "興岩社福大樓共構" },
         { id: "k8", stage: "kinder", cat: "nonprofit-kinder", name: "興福國中附設非營利幼兒園", placeId: "ChIJc3r_ve-rQjQRoippW83wv9I", address: "臺北市文山區興旺里福興路80號", capacity: 166, hours: "未登載確切時段，建議洽詢園方", features: "三之三生命教育基金會承辦，中大型非營利", core: false, has2yr: false, lat: 25.004899, lng: 121.549743 },
         { id: "k9", stage: "kinder", cat: "nonprofit-kinder", name: "臺北市萃湖非營利幼兒園", placeId: "ChIJ0X6i03SrQjQRZJteoKU2lEI", address: "臺北市文山區明義里興隆路四段42巷11號1.2樓（興隆社宅E區）", capacity: 112, hours: "標示週一二四 07:30–18:30、週三至18:00（週五收托待確認）", features: "114學年度新成立，仁德醫專承辦，設2歲專班1班（16名）+3–5歲4班（96名）", core: false, has2yr: true, lat: 24.988067, lng: 121.558693 },
         { id: "k10", stage: "kinder", cat: "nonprofit-kinder", name: "文修非營利幼兒園", placeId: "ChIJ8ZqVSByqQjQR_6egNpWFIO0", address: "羅斯福路五段155號（115簡章另載興隆路一段68號，接送出入口待確認）", capacity: 112, hours: "未登載確切時段，建議電洽", features: "三之三承辦，設2歲專班1班（16名）+3–5歲4班（96名）", core: false, has2yr: true, lat: 25.003743, lng: 121.538886 },
@@ -2217,30 +2386,43 @@
       let showRings = true;
       const markerById = {};
 
-      function createPinIcon(hex, isFav) {
-        const ring = isFav ? `<circle cx="13" cy="13" r="11" fill="none" stroke="#f6c343" stroke-width="2.5"/>` : "";
-        const star = isFav ? `<circle cx="21" cy="5" r="4" fill="#f6c343" stroke="#fff" stroke-width="1.2"/>` : "";
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
-          <circle cx="13" cy="13" r="8.5" fill="${hex}" stroke="#ffffff" stroke-width="2.4"/>
-          ${ring}${star}
-        </svg>`;
+      function createPinIcon(inst, cat, isFav) {
+        const badge2y = inst.has2yr ? `<span class="pin-badge-2y">2Y</span>` : "";
+        const badgeStar = isFav ? `<span class="pin-badge-star">★</span>` : "";
+        const html = `
+          <div class="pin-wrap stage-${inst.stage} ${isFav ? "is-fav" : ""}" style="--pin-color:${cat.hex};">
+            <div class="pin-body" style="background:${cat.hex};">
+              ${cat.short}
+              ${badgeStar}
+              ${badge2y}
+            </div>
+            <div class="pin-tip"></div>
+          </div>
+        `;
         return L.divIcon({
-          html: svg,
+          html,
           className: "custom-pin-icon",
-          iconSize: [26, 26],
-          iconAnchor: [13, 13],
-          popupAnchor: [0, -12]
+          iconSize: [38, 34],
+          iconAnchor: [19, 33],
+          popupAnchor: [0, -32],
+          tooltipAnchor: [0, -30]
         });
       }
 
       function createHomeIcon() {
-        const html = `<div style="width:32px;height:32px;border-radius:50%;background:#1f1f1d;border:3px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;font-size:15px;">🏠</div>`;
+        const html = `
+          <div class="home-marker">
+            <div class="home-pulse"></div>
+            <div class="home-core">🏠</div>
+            <div class="home-label">我家 301巷</div>
+          </div>
+        `;
         return L.divIcon({
           html,
           className: "home-pin-icon",
-          iconSize: [32, 32],
-          iconAnchor: [16, 16],
-          popupAnchor: [0, -16]
+          iconSize: [68, 56],
+          iconAnchor: [34, 18],
+          popupAnchor: [0, -20]
         });
       }
 
@@ -2285,7 +2467,7 @@
         try {
           map = L.map("map", {
             center: [HOME.lat, HOME.lng],
-            zoom: 15,
+            zoom: 16,
             scrollWheelZoom: false,
             zoomControl: false
           });
@@ -2307,22 +2489,24 @@
           ringsLayer = L.layerGroup().addTo(map);
           L.circle([HOME.lat, HOME.lng], {
             radius: 500,
-            color: "#2f5d50",
-            weight: 1.5,
+            color: "#0f766e",
+            weight: 1.8,
             dashArray: "6 6",
-            fillColor: "#2f5d50",
-            fillOpacity: 0.06
-          }).addTo(ringsLayer).bindTooltip("半徑 500m 步行核心圈", { sticky: true });
+            fillColor: "#0f766e",
+            fillOpacity: 0.05,
+            interactive: false
+          }).addTo(ringsLayer);
 
           L.circle([HOME.lat, HOME.lng], {
             radius: 1000,
             color: "#575752",
-            weight: 1.2,
+            weight: 1.4,
             dashArray: "4 8",
-            fillOpacity: 0.02
-          }).addTo(ringsLayer).bindTooltip("半徑 1,000m 生活圈", { sticky: true });
+            fillOpacity: 0.015,
+            interactive: false
+          }).addTo(ringsLayer);
 
-          L.marker([HOME.lat, HOME.lng], { icon: createHomeIcon(), zIndexOffset: 500 })
+          L.marker([HOME.lat, HOME.lng], { icon: createHomeIcon(), zIndexOffset: 900 })
             .addTo(map)
             .bindPopup(`<strong>🏠 住家中心點</strong><br>${escapeHtml(HOME.label)}<br><span style="font-size:12px;color:#666;">座標：${HOME.lat}, ${HOME.lng}</span>`);
 
@@ -2343,8 +2527,15 @@
           const cat = CAT_MAP[inst.cat];
           const isFav = appState.favs.includes(inst.id);
           const m = L.marker([inst.mapLat, inst.mapLng], {
-            icon: createPinIcon(cat.hex, isFav),
-            title: inst.name
+            icon: createPinIcon(inst, cat, isFav),
+            title: inst.name,
+            zIndexOffset: isFav ? 400 : (inst.has2yr ? 150 : 0)
+          });
+          const shortName = inst.name.replace(/^臺?北市(立|私立)?/, "");
+          m.bindTooltip(`${shortName}（${inst.distM}m）`, {
+            direction: "top",
+            className: "pin-tooltip",
+            opacity: 0.96
           });
           m.bindPopup(() => buildPopupHtml(inst), {
             maxWidth: 260,
@@ -3075,7 +3266,7 @@
         }
       });
       document.getElementById("btnCenterHome").addEventListener("click", () => {
-        if (map) map.flyTo([HOME.lat, HOME.lng], 15, { duration: 0.45 });
+        if (map) map.flyTo([HOME.lat, HOME.lng], 16, { duration: 0.45 });
       });
       document.getElementById("btnFitFiltered").addEventListener("click", () => {
         if (!map) return;
