@@ -637,6 +637,14 @@
       font-size: 9px; width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #fff;
       display: flex; align-items: center; justify-content: center;
     }
+    .pin-badge-alert {
+      position: absolute; bottom: -6px; right: -7px; width: 15px; height: 15px;
+      border-radius: 50%; border: 1.5px solid #fff; color: #fff;
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 900; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pin-badge-alert.lv-severe { background: #dc2626; }
+    .pin-badge-alert.lv-quality { background: #d97706; }
     .home-marker { position: relative; display: flex; flex-direction: column; align-items: center; }
     .home-pulse {
       position: absolute; top: 0; width: 34px; height: 34px; border-radius: 50%;
@@ -776,6 +784,114 @@
     .badge-2yr { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
     .badge-core { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
     .badge-coloc { background: transparent; color: var(--text-secondary); border: 1px dashed var(--border-strong); cursor: pointer; }
+    .badge-pen {
+      font-weight: 650;
+      gap: 4px;
+    }
+    .badge-pen-severe {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+    .badge-pen-quality {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+    .badge-pen-admin {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+    }
+    .pen-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .badge-pen-severe .pen-dot { background: #dc2626; }
+    .badge-pen-quality .pen-dot { background: #d97706; }
+    .badge-pen-admin .pen-dot { background: var(--text-muted); }
+    .pen-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 2px 0 0;
+    }
+    .pen-entry {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .pen-entry.lv-severe {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .pen-entry.lv-quality {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .pen-entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 2px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+    .pen-lv-tag {
+      padding: 0 5px;
+      border-radius: 3px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 10px;
+    }
+    .pen-entry.lv-severe .pen-lv-tag { background: #dc2626; color: #fff; }
+    .pen-entry.lv-quality .pen-lv-tag { background: #d97706; color: #fff; }
+    .pen-entry.lv-admin .pen-lv-tag { background: var(--border-strong); color: var(--text); }
+    .pen-clean-line {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .pen-verify-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .fav-pen-box {
+      border-radius: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .fav-pen-box.lv-severe {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .fav-pen-box.lv-quality {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .fav-pen-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .fav-pen-box.lv-severe .fav-pen-head { color: var(--danger-text); }
+    .fav-pen-box.lv-quality .fav-pen-head { color: var(--warn-text); }
     .inst-name { font-size: 15px; font-weight: 700; margin: 0; line-height: 1.35; }
     .fav-btn {
       flex-shrink: 0; width: 30px; height: 30px; border-radius: 999px;
@@ -2001,7 +2117,7 @@
               <div class="legend-samples">
                 <span class="legend-item"><span class="legend-pill-infant">👶 公托</span> 托嬰</span>
                 <span class="legend-item"><span class="legend-pill-kinder"><span>🎒</span><span>公幼</span></span> 幼兒園</span>
-                <span class="legend-item"><strong>2Y</strong> 2 歲專班 · <strong>★</strong> 收藏</span>
+                <span class="legend-item"><strong>2Y</strong> 2 歲專班 · <strong>★</strong> 收藏 · <strong style="color:#dc2626;">!</strong> 裁罰警示</span>
               </div>
             </div>
           </div>
@@ -2330,6 +2446,13 @@
                   </div>
                   <span class="portal-arrow">↗</span>
                 </a>
+                <a class="portal-link" href="https://crc.sfaa.gov.tw/" target="_blank" rel="noopener">
+                  <div>
+                    <span class="portal-link-title">衛福部 CRC 違反兒少法公告專區</span>
+                    <span class="portal-link-sub">即時查詢全國托嬰中心與托育人員違反兒少權法裁罰紀錄</span>
+                  </div>
+                  <span class="portal-arrow">↗</span>
+                </a>
               </div>
             </div>
 
@@ -2438,6 +2561,8 @@
           <button class="toggle-chip" type="button" id="toggle2yr">僅看確認設 2 歲專班</button>
           <button class="toggle-chip" type="button" id="toggleCore">興隆路二段核心圈</button>
           <button class="toggle-chip" type="button" id="toggleFavOnly">僅看口袋名單</button>
+          <button class="toggle-chip" type="button" id="toggleNoPenalty">隱藏有裁罰紀錄</button>
+          <button class="toggle-chip" type="button" id="toggleOnlyPenalty">僅看有裁罰紀錄</button>
         </div>
       </div>
       <div class="field">
@@ -2756,6 +2881,117 @@
         return `tel:${String(phone || "").replace(/[^0-9+]/g, "")}`;
       }
 
+      /* Official penalty audit snapshot (as of 2026/12):
+         Levels:
+         - severe:  安全紅線（不當對待／體罰／不適任人員／停招等）
+         - quality: 照護品質／財務／交通（超收、師生比不符、未具資格人員、費用超收、違規幼童車）
+         - admin:   一般行政程序或 5 年以上歷史紀錄 */
+      const PENALTY_AUDIT_DATE = "2026/12";
+      const PENALTY_DATA = {
+        k3: {
+          level: "severe",
+          badgeText: "不當對待裁罰",
+          records: [
+            {
+              date: "2025-08",
+              level: "severe",
+              levelLabel: "安全警示",
+              detail: "教保服務人員違反《教保服務人員條例》第 33 條第 1 項（認定為非屬情節重大之不當對待行為），行為人處罰鍰 6,000–12,000 元並公布姓名；機構負責人亦受連帶處分。"
+            }
+          ]
+        },
+        k18: {
+          level: "quality",
+          badgeText: "品質裁罰 · 2 筆",
+          records: [
+            {
+              date: "2026-09-02",
+              level: "quality",
+              levelLabel: "照護品質",
+              detail: "違反《幼照法》第 16 條第 4 項（班級師生比不符規定），處罰鍰 60,000 元（北市教前字第1153096364號）。"
+            },
+            {
+              date: "2025-11-20",
+              level: "admin",
+              levelLabel: "行政程序",
+              detail: "違反《幼照法》第 15 條（進用教職員未依規定報地方主管機關備查），處罰鍰 50,000 元（北市教前字第1143115732號）。"
+            }
+          ]
+        },
+        k19: {
+          level: "quality",
+          badgeText: "收費／交通裁罰 · 3 筆",
+          records: [
+            {
+              date: "2025-04-01",
+              level: "quality",
+              levelLabel: "收費超收",
+              detail: "違反《幼照法》第 43 條第 3 項（收費超過備查數額及項目），處罰鍰 60,000 元（北市教前字第1143050447號）。"
+            },
+            {
+              date: "2025-04-01",
+              level: "admin",
+              levelLabel: "行政程序",
+              detail: "違反《幼照法》第 43 條第 3 項（收費數額未報地方主管機關備查），處罰鍰 60,000 元（北市教前字第1143050447號）。"
+            },
+            {
+              date: "2021-01-20",
+              level: "quality",
+              levelLabel: "交通車",
+              detail: "違反《幼照法》第 26 條第 2 項（以未經核准之幼童專用車輛載運幼兒），處罰鍰 6,000 元並限期改善（北市教前字第1103001077號；2018 年亦有同類處分）。"
+            }
+          ]
+        },
+        k16: {
+          level: "admin",
+          badgeText: "歷史裁罰 · 1 筆",
+          records: [
+            {
+              date: "2020-09-08",
+              level: "admin",
+              levelLabel: "歷史紀錄",
+              detail: "違反《教保服務人員條例》第 26 條第 2 項（以未具教保資格人員從事教保服務），處罰鍰 12,000 元並限期改善（2021–2026 年查無新裁罰）。"
+            }
+          ]
+        }
+      };
+
+      function getPenaltyInfo(inst) {
+        return PENALTY_DATA[inst.id] || null;
+      }
+      function getOfficialPenaltyPortal(inst) {
+        return inst.stage === "infant"
+          ? { name: "衛福部 CRC 違規專區", url: "https://crc.sfaa.gov.tw/" }
+          : { name: "全國教保資訊網", url: "https://www.ece.moe.edu.tw" };
+      }
+      function renderPenaltyBadgeHtml(inst) {
+        const p = getPenaltyInfo(inst);
+        if (!p) return "";
+        return `<span class="badge badge-pen badge-pen-${p.level}" title="展開明細查看官方裁罰紀錄"><span class="pen-dot"></span>${escapeHtml(p.badgeText)}</span>`;
+      }
+      function renderPenaltyDetailHtml(inst) {
+        const p = getPenaltyInfo(inst);
+        const portal = getOfficialPenaltyPortal(inst);
+        const link = `<a class="pen-verify-link" href="${portal.url}" target="_blank" rel="noopener">${portal.name}即時複查 ↗</a>`;
+        if (!p) {
+          return `<div class="pen-clean-line">截至 ${PENALTY_AUDIT_DATE} 公開查核無公告裁罰紀錄 · ${link}</div>`;
+        }
+        return `
+          <div class="pen-list">
+            ${p.records.map((r) => `
+              <div class="pen-entry lv-${r.level}">
+                <div class="pen-entry-head">
+                  <span class="pen-lv-tag">${escapeHtml(r.levelLabel)}</span>
+                  <span>${escapeHtml(r.date)}</span>
+                </div>
+                <div>${escapeHtml(r.detail)}</div>
+              </div>
+            `).join("")}
+            <div class="pen-clean-line" style="font-size:10.5px; color:var(--text-muted);">查核基準 ${PENALTY_AUDIT_DATE} · ${link}</div>
+          </div>
+        `;
+      }
+
       const CHECKLIST_PHASES = [
         {
           title: "階段一｜孕期至寶寶出生滿月",
@@ -2913,7 +3149,7 @@
       /* =========================================================
        * 5. FILTERING, MAP & DIRECTORY
        * ========================================================= */
-      const filterState = { stage: "all", cats: new Set(), only2yr: false, onlyCore: false, onlyFav: false, query: "", sort: "dist" };
+      const filterState = { stage: "all", cats: new Set(), only2yr: false, onlyCore: false, onlyFav: false, hidePenalty: false, onlyPenalty: false, query: "", sort: "dist" };
 
       function getFilteredInstitutions() {
         const q = filterState.query.trim().toLowerCase();
@@ -2923,10 +3159,14 @@
           if (filterState.only2yr && !inst.has2yr) return false;
           if (filterState.onlyCore && !inst.core) return false;
           if (filterState.onlyFav && !appState.favs.includes(inst.id)) return false;
+          const pen = getPenaltyInfo(inst);
+          if (filterState.hidePenalty && pen) return false;
+          if (filterState.onlyPenalty && !pen) return false;
           if (q) {
             const note = (appState.notes[inst.id] || "").toLowerCase();
             const fee = getFeeInfo(inst);
-            const hay = `${inst.name} ${inst.address} ${inst.features} ${CAT_MAP[inst.cat].label} ${fee.summary} ${fee.aftercare} ${note}`.toLowerCase();
+            const penTxt = pen ? `${pen.badgeText} ${pen.records.map((r) => r.detail).join(" ")} 裁罰` : "";
+            const hay = `${inst.name} ${inst.address} ${inst.features} ${CAT_MAP[inst.cat].label} ${fee.summary} ${fee.aftercare} ${penTxt} ${note}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -2958,9 +3198,13 @@
       function createPinIcon(inst, cat, isFav) {
         const b2 = inst.has2yr ? `<span class="pin-badge-2y">2Y</span>` : "";
         const bs = isFav ? `<span class="pin-badge-star">★</span>` : "";
+        const pen = getPenaltyInfo(inst);
+        const bp = pen && (pen.level === "severe" || pen.level === "quality")
+          ? `<span class="pin-badge-alert lv-${pen.level}" title="${escapeHtml(pen.badgeText)}">!</span>`
+          : "";
         const inner = inst.stage === "infant"
-          ? `<div class="pin-body"><span>👶</span><span>${cat.short}</span>${bs}${b2}</div>`
-          : `<div class="pin-body"><span class="pin-kinder-cap">🎒</span><span class="pin-kinder-txt">${cat.short}</span>${bs}${b2}</div>`;
+          ? `<div class="pin-body"><span>👶</span><span>${cat.short}</span>${bs}${b2}${bp}</div>`
+          : `<div class="pin-body"><span class="pin-kinder-cap">🎒</span><span class="pin-kinder-txt">${cat.short}</span>${bs}${b2}${bp}</div>`;
         return L.divIcon({
           html: `<div class="pin-wrap stage-${inst.stage} ${isFav ? "is-fav" : ""}" style="--pin-color:${cat.hex};">${inner}<div class="pin-tip"></div></div>`,
           className: "custom-pin-icon",
@@ -2977,6 +3221,7 @@
       function buildPopupHtml(inst) {
         const cat = CAT_MAP[inst.cat];
         const fee = getFeeInfo(inst);
+        const penBadge = renderPenaltyBadgeHtml(inst);
         const isFav = appState.favs.includes(inst.id);
         const cap = inst.capacity ? `核定 ${inst.capacity} 人` : "人數待確認";
         const badge = inst.stage === "infant"
@@ -2985,7 +3230,7 @@
         const coloc = inst.colocatedWith ? INST_MAP[inst.colocatedWith] : null;
         return `
           <div>
-            ${badge}${inst.has2yr ? ` <span class="badge badge-2yr">2 歲專班</span>` : ""}
+            <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">${badge}${inst.has2yr ? `<span class="badge badge-2yr">2 歲專班</span>` : ""}${penBadge}</div>
             <div class="popup-title">${escapeHtml(inst.name)}</div>
             <div class="popup-meta">直線 ${inst.distM}m（步行約 ${inst.walkMin} 分） · ${cap}</div>
             <div class="popup-meta">${escapeHtml(inst.address)}</div>
@@ -3061,6 +3306,7 @@
                 <div class="inst-badges">
                   ${badge}
                   ${inst.has2yr ? `<span class="badge badge-2yr">設 2 歲專班</span>` : ""}
+                  ${renderPenaltyBadgeHtml(inst)}
                   ${inst.core ? `<span class="badge badge-core">核心圈</span>` : ""}
                   ${coloc}
                 </div>
@@ -3087,7 +3333,7 @@
                   <span class="fee-chip ${fee.flowType}">${escapeHtml(fee.flowShort)}</span>
                 </div>
                 <div class="fee-box-cue">
-                  <span class="fee-cue-hint">月費・註冊・延托與金流明細</span>
+                  <span class="fee-cue-hint">月費・延托・裁罰查核明細</span>
                   <span class="fee-cue-btn"><span class="cue-open">展開明細</span><span class="cue-close">收合明細</span><span class="fee-chev" aria-hidden="true">▾</span></span>
                 </div>
               </summary>
@@ -3096,9 +3342,10 @@
                   <dt>月費／註冊</dt><dd>${escapeHtml(fee.tuition)}</dd>
                   <dt>收費與金流</dt><dd>${escapeHtml(fee.billing)}</dd>
                   <dt>延托／寒暑</dt><dd>${escapeHtml(fee.aftercare)}</dd>
+                  <dt>裁罰查核</dt><dd>${renderPenaltyDetailHtml(inst)}</dd>
                   ${fee.phone ? `<dt>洽詢電話</dt><dd><a class="tel-link" href="${telHref(fee.phone)}">${escapeHtml(fee.phone)}</a></dd>` : ""}
                 </dl>
-                <div class="fee-source">依據：${escapeHtml(fee.source)}</div>
+                <div class="fee-source">收費依據：${escapeHtml(fee.source)}</div>
               </div>
             </details>
             <div class="inst-feat">${escapeHtml(inst.features)}</div>
@@ -3173,9 +3420,11 @@
         document.getElementById("toggle2yr").classList.toggle("active", filterState.only2yr);
         document.getElementById("toggleCore").classList.toggle("active", filterState.onlyCore);
         document.getElementById("toggleFavOnly").classList.toggle("active", filterState.onlyFav);
+        document.getElementById("toggleNoPenalty").classList.toggle("active", filterState.hidePenalty);
+        document.getElementById("toggleOnlyPenalty").classList.toggle("active", filterState.onlyPenalty);
         document.getElementById("sortSelect").value = filterState.sort;
 
-        const activeCount = filterState.cats.size + (filterState.only2yr ? 1 : 0) + (filterState.onlyCore ? 1 : 0) + (filterState.onlyFav ? 1 : 0) + (filterState.sort !== "dist" ? 1 : 0);
+        const activeCount = filterState.cats.size + (filterState.only2yr ? 1 : 0) + (filterState.onlyCore ? 1 : 0) + (filterState.onlyFav ? 1 : 0) + (filterState.hidePenalty ? 1 : 0) + (filterState.onlyPenalty ? 1 : 0) + (filterState.sort !== "dist" ? 1 : 0);
         const trig = document.getElementById("btnOpenFilter");
         const badge = document.getElementById("filterActiveCount");
         trig.classList.toggle("has-active", activeCount > 0);
@@ -3574,10 +3823,21 @@
         const mk = (inst) => {
           const cat = CAT_MAP[inst.cat];
           const fee = getFeeInfo(inst);
+          const pen = getPenaltyInfo(inst);
           const cap = inst.capacity ? `核定 ${inst.capacity} 人` : "人數未登載";
           const sw = inst.stage === "infant"
             ? `<span class="badge badge-cat badge-infant" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-dot"></span>${cat.label}</span>`
             : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-sq"></span>${cat.label}</span>`;
+          const penSection = pen ? `
+            <div class="fav-pen-box lv-${pen.level}">
+              <div class="fav-pen-head">
+                <span>官方裁罰與查核紀錄（參觀建議主動詢問改善情形）</span>
+              </div>
+              ${renderPenaltyDetailHtml(inst)}
+            </div>
+          ` : `
+            <div class="pen-clean-line" style="font-size:11.5px;">裁罰查核：${renderPenaltyDetailHtml(inst)}</div>
+          `;
           return `
             <article class="fav-item" data-fav-id="${inst.id}">
               <div class="fav-head">
@@ -3585,6 +3845,7 @@
                   <div class="fav-title-line">
                     ${sw}
                     ${inst.has2yr ? `<span class="badge badge-2yr">設 2 歲專班</span>` : ""}
+                    ${renderPenaltyBadgeHtml(inst)}
                     ${inst.core ? `<span class="badge badge-core">核心圈</span>` : ""}
                   </div>
                   <h4 class="fav-name">${escapeHtml(inst.name)}</h4>
@@ -3612,6 +3873,7 @@
                 </dl>
                 <div class="fee-source">依據：${escapeHtml(fee.source)}</div>
               </div>
+              ${penSection}
               <div class="fav-feat-line">特色：${escapeHtml(inst.features)}</div>
               <div class="fav-actions">
                 <button class="btn btn-soft btn-sm" type="button" onclick="window.__focusInst('${inst.id}')">地圖定位</button>
@@ -3695,11 +3957,22 @@
       document.getElementById("toggle2yr").addEventListener("click", () => { filterState.only2yr = !filterState.only2yr; renderExplore(); });
       document.getElementById("toggleCore").addEventListener("click", () => { filterState.onlyCore = !filterState.onlyCore; renderExplore(); });
       document.getElementById("toggleFavOnly").addEventListener("click", () => { filterState.onlyFav = !filterState.onlyFav; renderExplore(); });
+      document.getElementById("toggleNoPenalty").addEventListener("click", () => {
+        filterState.hidePenalty = !filterState.hidePenalty;
+        if (filterState.hidePenalty) filterState.onlyPenalty = false;
+        renderExplore();
+      });
+      document.getElementById("toggleOnlyPenalty").addEventListener("click", () => {
+        filterState.onlyPenalty = !filterState.onlyPenalty;
+        if (filterState.onlyPenalty) filterState.hidePenalty = false;
+        renderExplore();
+      });
       document.getElementById("sortSelect").addEventListener("change", (e) => { filterState.sort = e.target.value; renderExplore(); });
 
       function resetFilters() {
         filterState.stage = "all"; filterState.cats.clear();
         filterState.only2yr = false; filterState.onlyCore = false; filterState.onlyFav = false;
+        filterState.hidePenalty = false; filterState.onlyPenalty = false;
         filterState.query = ""; filterState.sort = "dist";
         document.getElementById("searchInput").value = "";
         syncStageButtons();
@@ -3793,12 +4066,14 @@
           lines.push("", t);
           arr.forEach((inst, i) => {
             const fee = getFeeInfo(inst);
+            const pen = getPenaltyInfo(inst);
             lines.push(`${i + 1}. [${CAT_MAP[inst.cat].label}] ${inst.name}（${inst.distM}m，步行約 ${inst.walkMin} 分）`);
             lines.push(`   地址：${inst.address}`);
             if (fee.phone) lines.push(`   電話：${fee.phone}`);
             lines.push(`   收托：${inst.hours}`);
             lines.push(`   費用：${fee.summary}（${fee.flowLabel}）`);
             lines.push(`   延托：${fee.aftercare}`);
+            if (pen) lines.push(`   裁罰警示：${pen.badgeText}（${pen.records.map((r) => `${r.date} ${r.levelLabel}`).join("；")}）`);
             if ((appState.notes[inst.id] || "").trim()) lines.push(`   備忘：${appState.notes[inst.id].trim()}`);
             lines.push(`   地圖：${mapsUrl(inst)}`);
           });
