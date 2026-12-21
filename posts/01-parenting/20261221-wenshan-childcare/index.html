@@ -808,11 +808,13 @@
     }
     .stat-pill.stat-pen.has-severe .stat-n { color: var(--danger-text); }
     .stage-chevron {
-      width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--bg-subtle); color: var(--text-secondary);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 11px;
-      transition: transform 0.2s ease, background 0.14s; flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: var(--bg-subtle); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.2s ease, background 0.14s, border-color 0.14s; flex-shrink: 0;
     }
+    .stage-chevron svg { width: 16px; height: 16px; stroke-width: 2.3; display: block; }
+    .stage-banner:hover .stage-chevron { background: var(--bg-hover); border-color: var(--accent); color: var(--accent); }
     .stage-group.collapsed .stage-chevron { transform: rotate(-90deg); }
     .stage-body {
       padding: 10px;
@@ -1087,11 +1089,12 @@
     details.fee-box:not([open]) .cue-close { display: none; }
     details.fee-box[open] .cue-open { display: none; }
     .fee-chev {
-      display: inline-block;
-      font-size: 11px;
-      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.16s ease;
     }
+    .fee-chev svg { width: 13px; height: 13px; stroke-width: 2.4; display: block; }
     details.fee-box[open] .fee-chev { transform: rotate(180deg); }
     .fee-box-body {
       padding: 8px 10px 9px;
@@ -1383,9 +1386,12 @@
     .rstep-node.editing .rstep-val { color: #ffffff; }
     html[data-theme="dark"] .rstep-node.editing .rstep-val { color: #12211c; }
     .rstep-chev {
-      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.16s ease;
     }
+    .rstep-chev svg { width: 14px; height: 14px; stroke-width: 2.3; display: block; }
     .rstep-node.editing .rstep-chev { transform: rotate(180deg); }
 
     .route-drawer {
@@ -1772,9 +1778,10 @@
     details.accordion { border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); overflow: hidden; }
     details.accordion summary {
       padding: 12px 14px; font-weight: 650; font-size: 13.5px; cursor: pointer;
-      background: var(--bg-subtle); list-style: none; display: flex; justify-content: space-between;
+      background: var(--bg-subtle); list-style: none; display: flex; align-items: center; justify-content: space-between;
     }
     details.accordion summary::-webkit-details-marker { display: none; }
+    details.accordion[open] summary .fee-chev { transform: rotate(180deg); }
     .accordion-body { padding: 12px 14px; border-top: 1px solid var(--border); }
     .qa-item { background: var(--bg-subtle); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; }
     .qa-item strong { display: block; color: var(--accent); margin-bottom: 3px; }
@@ -2238,7 +2245,7 @@
             <details class="profile-bar" id="profileBar">
               <summary class="profile-bar-head">
                 <div class="profile-summary-main" id="profileSummary"></div>
-                <span class="fee-cue-btn profile-toggle-btn"><span class="pb-open">調整條件</span><span class="pb-close">完成調整</span><span class="fee-chev" aria-hidden="true">▾</span></span>
+                <span class="fee-cue-btn profile-toggle-btn"><span class="pb-open">調整條件</span><span class="pb-close">完成調整</span><span class="fee-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></span>
               </summary>
               <div class="profile-bar-body">
                 <div class="field field-ym">
@@ -2559,7 +2566,7 @@
             </div>
 
             <details class="accordion">
-              <summary>📋 預約參觀園所必問檢核清單（6 大面向）<span>▾</span></summary>
+              <summary><span>📋 預約參觀園所必問檢核清單（6 大面向）</span><span class="fee-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
               <div class="accordion-body">
                 <div class="grid-2">
                   <div class="qa-item"><strong>1. 接送與延托彈性</strong>最晚幾點接回？延托如何計費？公幼寒暑假班是否曾因人數不足停開？</div>
@@ -3172,6 +3179,7 @@
         }
       });
 
+      const CHEV_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
       function escapeHtml(s) {
         return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
@@ -3436,7 +3444,7 @@
                 </div>
                 <div class="fee-box-cue">
                   <span class="fee-cue-hint">月費・延托・裁罰查核明細</span>
-                  <span class="fee-cue-btn"><span class="cue-open">展開明細</span><span class="cue-close">收合明細</span><span class="fee-chev" aria-hidden="true">▾</span></span>
+                  <span class="fee-cue-btn"><span class="cue-open">展開明細</span><span class="cue-close">收合明細</span><span class="fee-chev" aria-hidden="true">${CHEV_SVG}</span></span>
                 </div>
               </summary>
               <div class="fee-box-body">
@@ -3515,7 +3523,7 @@
                     <span class="stage-eyebrow"><span class="stage-marker-dot"></span>Stage 01 · 0–2 歲</span>
                     <h3 class="stage-banner-title">托嬰中心 <span class="stage-count">${infants.length} 家</span></h3>
                   </div>
-                  <span class="stage-chevron">▾</span>
+                  <span class="stage-chevron" aria-hidden="true">${CHEV_SVG}</span>
                 </div>
                 ${renderStageStatsHtml("infant", infants)}
               </div>
@@ -3532,7 +3540,7 @@
                     <span class="stage-eyebrow"><span class="stage-marker-sq"></span>Stage 02 · 2–6 歲</span>
                     <h3 class="stage-banner-title">幼兒園 <span class="stage-count">${kinders.length} 家</span></h3>
                   </div>
-                  <span class="stage-chevron">▾</span>
+                  <span class="stage-chevron" aria-hidden="true">${CHEV_SVG}</span>
                 </div>
                 ${renderStageStatsHtml("kinder", kinders)}
               </div>
@@ -3786,7 +3794,7 @@
           const isEd = activeRouteStep === st.key;
           return `
             <button type="button" class="rstep-node ${isEd ? "editing" : ""}" data-rstep="${st.key}" aria-expanded="${isEd}">
-              <span class="rstep-top"><span>${st.num} · ${st.label}</span><span class="rstep-chev">▾</span></span>
+              <span class="rstep-top"><span>${st.num} · ${st.label}</span><span class="rstep-chev" aria-hidden="true">${CHEV_SVG}</span></span>
               <span class="rstep-val">${escapeHtml(curOpt.label)}</span>
             </button>
           `;
