@@ -624,6 +624,21 @@
       background: var(--bg-subtle);
       box-shadow: var(--shadow-sm);
     }
+    .map-shell.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 1250;
+      border-radius: 0;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+    .map-shell.is-fullscreen #map {
+      flex: 1;
+      height: auto !important;
+      min-height: 0;
+    }
     .map-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -653,7 +668,7 @@
     }
     #map {
       width: 100%;
-      height: 460px;
+      height: clamp(580px, 70vh, 780px);
       background: var(--bg-subtle);
       z-index: 1;
     }
@@ -1936,7 +1951,7 @@
         grid-template-columns: 1fr;
       }
       #map {
-        height: 420px;
+        height: clamp(480px, 64vh, 560px);
       }
       .leaflet-popup-content {
         margin: 9px 11px;
@@ -2060,7 +2075,7 @@
         </div>
       </div>
 
-      <div class="map-shell">
+      <div class="map-shell" id="mapShell">
         <div class="map-toolbar">
           <div class="map-status">
             <span>🏠 中心點：興隆路二段 301 巷</span>
@@ -2071,6 +2086,7 @@
             <button class="btn btn-sm" type="button" id="btnToggleRings">⭕ 隱藏 500m/1km 圈</button>
             <button class="btn btn-sm" type="button" id="btnCenterHome">🏠 回住家中心</button>
             <button class="btn btn-sm" type="button" id="btnFitFiltered">🔍 縮放至篩選結果</button>
+            <button class="btn btn-sm" type="button" id="btnExpandMap">⛶ 全螢幕檢視</button>
           </div>
         </div>
         <div id="map" role="region" aria-label="文山區托嬰與幼兒園互動地圖"></div>
@@ -2958,6 +2974,10 @@
 
       window.__focusInst = focusInstitutionOnMap;
       window.__scrollToCard = function (id) {
+        const shell = document.getElementById("mapShell");
+        if (shell && shell.classList.contains("is-fullscreen")) {
+          setMapFullscreen(false);
+        }
         const inst = INST_MAP[id];
         if (inst && !stageOpenState[inst.stage]) {
           stageOpenState[inst.stage] = true;
@@ -3773,6 +3793,33 @@
         if (filtered.length === 0) return;
         const pts = [[HOME.lat, HOME.lng], ...filtered.map((i) => [i.mapLat, i.mapLng])];
         map.fitBounds(pts, { padding: [32, 32], maxZoom: 16 });
+      });
+
+      function setMapFullscreen(enable) {
+        const shell = document.getElementById("mapShell");
+        const btn = document.getElementById("btnExpandMap");
+        if (!shell || !btn) return;
+        shell.classList.toggle("is-fullscreen", enable);
+        document.body.style.overflow = enable ? "hidden" : "";
+        btn.textContent = enable ? "✕ 結束全螢幕" : "⛶ 全螢幕檢視";
+        if (map) {
+          if (enable) map.scrollWheelZoom.enable();
+          else map.scrollWheelZoom.disable();
+          setTimeout(() => map.invalidateSize(), 60);
+        }
+      }
+
+      document.getElementById("btnExpandMap").addEventListener("click", () => {
+        const shell = document.getElementById("mapShell");
+        setMapFullscreen(!shell.classList.contains("is-fullscreen"));
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const shell = document.getElementById("mapShell");
+          if (shell && shell.classList.contains("is-fullscreen")) {
+            setMapFullscreen(false);
+          }
+        }
       });
 
       // Roadmap bindings
