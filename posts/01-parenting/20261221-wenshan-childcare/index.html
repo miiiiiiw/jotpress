@@ -692,15 +692,53 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--text-muted);
     }
-    .stage-group { margin-bottom: 14px; }
-    .stage-group:last-child { margin-bottom: 0; }
-    .stage-banner {
-      width: 100%; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 12px 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg-subtle);
-      cursor: pointer; user-select: none; transition: background 0.14s, border-color 0.14s;
+    .stage-group {
+      margin-bottom: 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: #f1f1ed;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
-    .stage-banner:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+    html[data-theme="dark"] .stage-group {
+      background: #121211;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+    }
+    .stage-group:last-child { margin-bottom: 0; }
+    .stage-group.collapsed {
+      border-color: var(--border);
+      background: var(--bg-card);
+      box-shadow: none;
+    }
+    .stage-banner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 13px;
+      border-radius: 12px 12px 0 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      user-select: none;
+      position: sticky;
+      top: -14px;
+      z-index: 6;
+      transition: background 0.14s;
+    }
+    .stage-group.collapsed .stage-banner {
+      position: static;
+      border-radius: 12px;
+      border-bottom: none;
+      background: var(--bg-card);
+    }
+    .stage-banner:hover { background: var(--bg-subtle); }
+    .stage-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
     .stage-eyebrow {
       display: inline-flex; align-items: center; gap: 5px;
       font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); text-transform: uppercase;
@@ -710,27 +748,91 @@
     .stage-banner-title { font-size: 15px; font-weight: 700; margin: 2px 0 0; display: flex; align-items: center; gap: 7px; }
     .stage-count {
       font-family: var(--font-mono); font-size: 11px; padding: 1px 7px; border-radius: 999px;
-      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary); font-weight: 600;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary); font-weight: 600;
     }
+    .stage-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-top: 2px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 550;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s, color 0.14s;
+    }
+    .stat-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+    .stat-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .stat-pill .stat-n {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-pill.active .stat-n { color: var(--accent); }
+    .stat-pill.stat-2yr {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+      color: var(--accent);
+    }
+    .stat-pill.stat-2yr .stat-n { color: var(--accent); }
+    .stat-pill.stat-pen {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+    .stat-pill.stat-pen .stat-n { color: var(--warn-text); }
+    .stat-pill.stat-pen.has-severe {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+    .stat-pill.stat-pen.has-severe .stat-n { color: var(--danger-text); }
     .stage-chevron {
       width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--bg-card); color: var(--text-secondary);
+      background: var(--bg-subtle); color: var(--text-secondary);
       display: inline-flex; align-items: center; justify-content: center; font-size: 11px;
-      transition: transform 0.2s ease; flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.14s; flex-shrink: 0;
     }
     .stage-group.collapsed .stage-chevron { transform: rotate(-90deg); }
-    .stage-body { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .stage-body {
+      padding: 10px;
+      border-radius: 0 0 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
     .stage-group.collapsed .stage-body { display: none; }
 
     .inst-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px 16px;
+      border-radius: 10px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.035);
       transition: border-color 0.16s, box-shadow 0.16s, transform 0.14s;
     }
     .inst-card:hover { border-color: var(--border-strong); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.045); }
@@ -3354,6 +3456,46 @@
         `;
       }
 
+      function renderStageStatsHtml(stage, arr) {
+        const pills = [];
+        CATEGORIES.filter((c) => c.stage === stage).forEach((c) => {
+          const cnt = arr.filter((i) => i.cat === c.id).length;
+          if (!cnt) return;
+          const sw = stage === "infant"
+            ? `<span class="badge-swatch-dot" style="--badge-color: var(${c.colorVar});"></span>`
+            : `<span class="badge-swatch-sq" style="--badge-color: var(${c.colorVar});"></span>`;
+          const act = filterState.cats.has(c.id);
+          pills.push(`<button type="button" class="stat-pill ${act ? "active" : ""}" onclick="event.stopPropagation(); window.__quickCatFilter('${c.id}')" title="點此快篩 ${c.label}">${sw}<span>${c.label}</span><span class="stat-n">${cnt}</span></button>`);
+        });
+        const cnt2yr = arr.filter((i) => i.has2yr).length;
+        if (cnt2yr > 0) {
+          pills.push(`<button type="button" class="stat-pill stat-2yr ${filterState.only2yr ? "active" : ""}" onclick="event.stopPropagation(); window.__quickFlagFilter('only2yr')" title="點此快篩 2 歲專班"><span>2 歲專班</span><span class="stat-n">${cnt2yr}</span></button>`);
+        }
+        const penItems = arr.filter((i) => getPenaltyInfo(i));
+        if (penItems.length > 0) {
+          const hasSev = penItems.some((i) => getPenaltyInfo(i).level === "severe");
+          pills.push(`<button type="button" class="stat-pill stat-pen ${hasSev ? "has-severe" : ""} ${filterState.onlyPenalty ? "active" : ""}" onclick="event.stopPropagation(); window.__quickFlagFilter('onlyPenalty')" title="點此快篩有裁罰紀錄園所"><span class="pen-dot" style="background:${hasSev ? "#dc2626" : "#d97706"};"></span><span>裁罰</span><span class="stat-n">${penItems.length}</span></button>`);
+        }
+        return `<div class="stage-stats">${pills.join("")}</div>`;
+      }
+
+      window.__quickCatFilter = function (catId) {
+        if (filterState.cats.has(catId)) filterState.cats.delete(catId);
+        else {
+          filterState.cats.clear();
+          filterState.cats.add(catId);
+        }
+        const stage = CAT_MAP[catId].stage;
+        stageOpenState[stage] = true;
+        renderExplore();
+      };
+      window.__quickFlagFilter = function (flag) {
+        filterState[flag] = !filterState[flag];
+        if (flag === "onlyPenalty" && filterState.onlyPenalty) filterState.hidePenalty = false;
+        stageOpenState.kinder = true;
+        renderExplore();
+      };
+
       function renderDirectory(list) {
         document.getElementById("matchCount").textContent = list.length;
         const container = document.getElementById("cardsSections");
@@ -3368,11 +3510,14 @@
           blocks.push(`
             <div class="stage-group ${stageOpenState.infant ? "" : "collapsed"}" id="group-infant">
               <div class="stage-banner" role="button" tabindex="0" onclick="window.__toggleStage('infant')">
-                <div>
-                  <span class="stage-eyebrow"><span class="stage-marker-dot"></span>Stage 01 · 0–2 歲</span>
-                  <h3 class="stage-banner-title">托嬰中心 <span class="stage-count">${infants.length} 家</span></h3>
+                <div class="stage-banner-top">
+                  <div>
+                    <span class="stage-eyebrow"><span class="stage-marker-dot"></span>Stage 01 · 0–2 歲</span>
+                    <h3 class="stage-banner-title">托嬰中心 <span class="stage-count">${infants.length} 家</span></h3>
+                  </div>
+                  <span class="stage-chevron">▾</span>
                 </div>
-                <span class="stage-chevron">▾</span>
+                ${renderStageStatsHtml("infant", infants)}
               </div>
               <div class="stage-body">${infants.map(renderCardHtml).join("")}</div>
             </div>
@@ -3382,11 +3527,14 @@
           blocks.push(`
             <div class="stage-group ${stageOpenState.kinder ? "" : "collapsed"}" id="group-kinder">
               <div class="stage-banner" role="button" tabindex="0" onclick="window.__toggleStage('kinder')">
-                <div>
-                  <span class="stage-eyebrow"><span class="stage-marker-sq"></span>Stage 02 · 2–6 歲</span>
-                  <h3 class="stage-banner-title">幼兒園 <span class="stage-count">${kinders.length} 家</span></h3>
+                <div class="stage-banner-top">
+                  <div>
+                    <span class="stage-eyebrow"><span class="stage-marker-sq"></span>Stage 02 · 2–6 歲</span>
+                    <h3 class="stage-banner-title">幼兒園 <span class="stage-count">${kinders.length} 家</span></h3>
+                  </div>
+                  <span class="stage-chevron">▾</span>
                 </div>
-                <span class="stage-chevron">▾</span>
+                ${renderStageStatsHtml("kinder", kinders)}
               </div>
               <div class="stage-body">${kinders.map(renderCardHtml).join("")}</div>
             </div>
@@ -3403,8 +3551,8 @@
             const active = filterState.cats.has(c.id);
             const count = INSTITUTIONS.filter((i) => i.cat === c.id).length;
             const sw = stage === "infant"
-              ? `<span class="badge-swatch-dot" style="background: var(${c.colorVar});"></span>`
-              : `<span class="badge-swatch-sq" style="border-color: var(${c.colorVar});"></span>`;
+              ? `<span class="badge-swatch-dot" style="--badge-color: var(${c.colorVar});"></span>`
+              : `<span class="badge-swatch-sq" style="--badge-color: var(${c.colorVar});"></span>`;
             return `<button type="button" class="cat-pill ${stage === "kinder" ? "pill-kinder" : ""} ${active ? "active" : ""}" style="--cat-color: var(${c.colorVar});" data-cat="${c.id}">${sw}<span>${c.label}</span><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">${count}</span></button>`;
           }).join("");
           el.querySelectorAll(".cat-pill").forEach((btn) => {
