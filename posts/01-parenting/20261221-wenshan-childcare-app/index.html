@@ -409,48 +409,75 @@
       overflow: hidden;
     }
 
-    /* Mobile Explicit 2-Way View Switcher (Map | List) */
-    .mobile-view-switch {
+    /* Mobile Compact Search-First Header on Explore Tab */
+    .explore-mobile-lead {
+      display: none;
+      align-items: center;
+      gap: 6px;
       flex-shrink: 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
+    }
+    .explore-home-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .explore-home-btn { color: #12211c; }
+
+    /* Mobile Row 2: Stage + Map/List Switcher on ONE single line */
+    .explore-subrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       padding: 6px 12px 8px;
       border-bottom: 1px solid var(--border);
       background: var(--bg);
       z-index: 24;
+      flex-shrink: 0;
+    }
+    .mobile-view-switch {
+      display: inline-flex;
+      flex-shrink: 0;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      gap: 2px;
     }
     .mv-btn {
-      height: 36px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
+      gap: 4px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
     }
     .mv-btn.active {
       background: var(--accent);
-      border-color: var(--accent);
       color: #ffffff;
       font-weight: 700;
       box-shadow: var(--shadow-sm);
     }
     html[data-theme="dark"] .mv-btn.active {
       color: #12211c;
-    }
-    .mv-count {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: color-mix(in srgb, currentColor 14%, transparent);
     }
 
     /* List pane & Map pane */
@@ -996,6 +1023,7 @@
       .desktop-tabs { display: inline-flex; }
       .bottom-nav { display: none; }
       .mobile-view-switch { display: none; }
+      .explore-subrow { display: none; }
       .toast { bottom: 24px; }
 
       .explore-list-pane {
@@ -1033,6 +1061,40 @@
       .bar-row { grid-template-columns: 112px 1fr 70px; font-size: 11.5px; }
     }
 
+    /* Mobile (< 960px): Hide redundant topbar on Explore tab -> 2 ultra-clean rows only */
+    @media (max-width: 959px) {
+      .app-shell.tab-explore .topbar {
+        display: none;
+      }
+      .app-shell.tab-explore .explore-bar {
+        padding-top: calc(8px + env(safe-area-inset-top));
+      }
+      .explore-mobile-lead {
+        display: inline-flex;
+      }
+      .explore-bar .stage-seg {
+        display: none;
+      }
+      .explore-bar {
+        padding: 8px 12px 6px;
+        gap: 7px;
+        border-bottom: none;
+      }
+      .search-mini {
+        height: 36px;
+        font-size: 13.5px;
+      }
+      .filter-trigger {
+        height: 36px;
+        padding: 0 11px;
+        font-size: 13px;
+      }
+      .explore-subrow .stage-seg button {
+        padding: 5px 8px;
+        font-size: 12px;
+      }
+    }
+
     /* Samsung S25+ Landscape / Tablet Portrait (600px - 959px) */
     @media (min-width: 600px) and (max-width: 959px) {
       .stage-body {
@@ -1051,40 +1113,18 @@
       .brand-title { font-size: 14px; }
       .brand-sub { font-size: 10.5px; }
 
-      .explore-bar {
-        flex-wrap: wrap;
-        overflow-x: visible;
-        padding: 8px 12px 6px;
-        gap: 7px;
-      }
-      .stage-seg {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .stage-seg button {
-        text-align: center;
-        padding: 6px 4px;
-        font-size: 12.5px;
-      }
-      .search-mini {
-        flex: 1 1 auto;
-        height: 36px;
-        font-size: 13.5px;
-      }
-      .filter-trigger {
-        height: 36px;
-        padding: 0 12px;
-        font-size: 13px;
-      }
-
-      .mobile-view-switch {
-        padding: 6px 12px 8px;
+      .explore-subrow {
+        padding: 2px 12px 8px;
         gap: 6px;
       }
+      .explore-subrow .stage-seg button {
+        padding: 5px 7px;
+        font-size: 12px;
+      }
       .mv-btn {
-        height: 38px;
-        font-size: 13px;
+        height: 31px;
+        padding: 0 9px;
+        font-size: 12px;
       }
 
       /* Spacious full-width Year-Month pickers on S25+ portrait */
@@ -1111,7 +1151,7 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-shell tab-explore" id="appShell">
     <!-- Top App Bar -->
     <header class="topbar">
       <div class="brand-group">
@@ -1140,6 +1180,9 @@
       <!-- TAB 1: EXPLORE -->
       <section class="view-panel active" id="tab-explore" aria-label="地圖與園所探索">
         <div class="explore-bar">
+          <div class="explore-mobile-lead">
+            <button class="explore-home-btn" id="btnMobileBrand" type="button" title="文山托育地圖（安裝 App）" aria-label="文山托育地圖">🏠</button>
+          </div>
           <div class="stage-seg" id="stageSeg" role="tablist">
             <button type="button" class="active" data-stage="all">全部 33</button>
             <button type="button" data-stage="infant">托嬰 14</button>
@@ -1150,11 +1193,21 @@
             <span>篩選</span>
             <span id="filterActiveCount" style="display:none; font-family:var(--font-mono);"></span>
           </button>
+          <div class="explore-mobile-lead">
+            <button class="icon-btn standalone-only" id="btnThemeToggleMobile" type="button" aria-label="切換深淺色主題" style="height:36px;min-width:36px;">🌙</button>
+          </div>
         </div>
 
-        <div class="mobile-view-switch" id="mobileViewSwitch" role="tablist" aria-label="切換地圖或園所列表">
-          <button class="mv-btn active" type="button" data-mv="map" aria-selected="true">🗺️ 地圖檢視 <span class="mv-count" id="mvMapCount">33</span></button>
-          <button class="mv-btn" type="button" data-mv="list" aria-selected="false">📋 園所列表 <span class="mv-count" id="mvListCount">33</span></button>
+        <div class="explore-subrow">
+          <div class="stage-seg" id="stageSegMobile" role="tablist">
+            <button type="button" class="active" data-stage="all">全部</button>
+            <button type="button" data-stage="infant">托嬰</button>
+            <button type="button" data-stage="kinder">幼園</button>
+          </div>
+          <div class="mobile-view-switch" id="mobileViewSwitch" role="tablist" aria-label="切換地圖或園所列表">
+            <button class="mv-btn active" type="button" data-mv="map" aria-selected="true">🗺️ 地圖</button>
+            <button class="mv-btn" type="button" data-mv="list" aria-selected="false">📋 列表 <span id="mvListCount" style="font-family:var(--font-mono);font-size:11px;opacity:0.85;">33</span></button>
+          </div>
         </div>
 
         <div class="explore-stage" id="exploreStage">
@@ -1524,8 +1577,11 @@
       function applyTheme(theme) {
         const next = theme === "dark" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", next);
+        const icon = next === "dark" ? "☀️" : "🌙";
         const btn = document.getElementById("btnThemeToggle");
-        if (btn) btn.textContent = next === "dark" ? "☀️" : "🌙";
+        const btnM = document.getElementById("btnThemeToggleMobile");
+        if (btn) btn.textContent = icon;
+        if (btnM) btnM.textContent = icon;
         const metaTheme = document.getElementById("metaThemeColor");
         if (metaTheme) metaTheme.setAttribute("content", next === "dark" ? "#161615" : "#ffffff");
       }
@@ -1538,14 +1594,30 @@
       });
 
       let deferredPrompt = null;
+      async function triggerPwaInstall() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else {
+          document.getElementById("pwaModal").classList.add("open");
+        }
+      }
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const next = cur === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      }
+
       if (IS_STANDALONE_PAGE) {
         document.getElementById("btnThemeToggle").style.display = "inline-flex";
-        document.getElementById("btnThemeToggle").addEventListener("click", () => {
-          const cur = document.documentElement.getAttribute("data-theme");
-          const next = cur === "dark" ? "light" : "dark";
-          localStorage.setItem(THEME_KEY, next);
-          applyTheme(next);
-        });
+        document.getElementById("btnThemeToggle").addEventListener("click", toggleTheme);
+        const btnM = document.getElementById("btnThemeToggleMobile");
+        if (btnM) {
+          btnM.style.display = "inline-flex";
+          btnM.addEventListener("click", toggleTheme);
+        }
 
         // Register Service Worker only when opened natively (not framed in Jotpress)
         if ("serviceWorker" in navigator) {
@@ -1568,14 +1640,14 @@
           installBtn.style.display = "none";
           showToast("已成功安裝至主畫面！");
         });
-        installBtn.addEventListener("click", async () => {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            await deferredPrompt.userChoice;
-            deferredPrompt = null;
-          } else {
-            document.getElementById("pwaModal").classList.add("open");
-          }
+        installBtn.addEventListener("click", triggerPwaInstall);
+        document.getElementById("btnMobileBrand").addEventListener("click", () => {
+          if (!IS_INSTALLED_PWA) triggerPwaInstall();
+          else showToast("文山托育地圖 · 興隆路二段 301 巷");
+        });
+      } else {
+        document.getElementById("btnMobileBrand").addEventListener("click", () => {
+          showToast("文山托育地圖 · 興隆路二段 301 巷");
         });
       }
 
@@ -1774,6 +1846,8 @@
 
       function switchTab(tabName) {
         activeTab = tabName;
+        const shell = document.getElementById("appShell");
+        if (shell) shell.classList.toggle("tab-explore", tabName === "explore");
         document.querySelectorAll(".view-panel").forEach((el) => el.classList.toggle("active", el.id === `tab-${tabName}`));
         document.querySelectorAll("[data-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
         if (tabName === "explore" && map) {
@@ -2364,13 +2438,18 @@
       document.getElementById("btnApplyFilter").addEventListener("click", () => openFilterSheet(false));
       document.getElementById("sheetBackdrop").addEventListener("click", () => openFilterSheet(false));
 
-      document.querySelectorAll("#stageSeg button").forEach((b) => {
+      function syncStageButtons() {
+        document.querySelectorAll("#stageSeg button, #stageSegMobile button").forEach((x) => {
+          x.classList.toggle("active", x.dataset.stage === filterState.stage);
+        });
+      }
+      document.querySelectorAll("#stageSeg button, #stageSegMobile button").forEach((b) => {
         b.addEventListener("click", () => {
           filterState.stage = b.dataset.stage;
           if (filterState.stage !== "all") {
             [...filterState.cats].forEach((c) => { if (CAT_MAP[c].stage !== filterState.stage) filterState.cats.delete(c); });
           }
-          document.querySelectorAll("#stageSeg button").forEach((x) => x.classList.toggle("active", x.dataset.stage === filterState.stage));
+          syncStageButtons();
           renderExplore();
         });
       });
@@ -2385,7 +2464,7 @@
         filterState.only2yr = false; filterState.onlyCore = false; filterState.onlyFav = false;
         filterState.query = ""; filterState.sort = "dist";
         document.getElementById("searchInput").value = "";
-        document.querySelectorAll("#stageSeg button").forEach((x) => x.classList.toggle("active", x.dataset.stage === "all"));
+        syncStageButtons();
         renderExplore();
       }
       document.getElementById("btnResetFilters").addEventListener("click", resetFilters);
