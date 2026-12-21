@@ -1774,38 +1774,77 @@
 
     .table-scroll {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       margin-bottom: 16px;
+      position: relative;
     }
-    table {
+    .table-scroll-hint {
+      display: none;
+      position: sticky;
+      left: 0;
+      padding: 6px 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    @media (max-width: 760px) {
+      .table-scroll-hint { display: block; }
+    }
+    table.subsidy-table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       font-size: 13px;
-      min-width: 720px;
       table-layout: fixed;
     }
-    th, td {
+    table.subsidy-table col.col-stage { width: 104px; }
+    table.subsidy-table col.col-eq { width: calc((100% - 104px) / 3); }
+    @media (max-width: 760px) {
+      table.subsidy-table { width: 724px; }
+      table.subsidy-table col.col-stage { width: 94px; }
+      table.subsidy-table col.col-eq { width: 210px; }
+    }
+    table.subsidy-table th,
+    table.subsidy-table td {
       padding: 10px 12px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
-    th {
+    table.subsidy-table th {
       background: var(--bg-subtle);
       font-weight: 650;
       color: var(--text);
       line-height: 1.4;
     }
-    td {
+    table.subsidy-table td {
+      background: var(--bg-card);
       text-wrap: pretty;
       overflow-wrap: break-word;
     }
-    col.col-stage {
-      width: 104px;
+    table.subsidy-table th:first-child,
+    table.subsidy-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      border-right: 1px solid var(--border);
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.045);
     }
-    tr:last-child td { border-bottom: none; }
-    td strong { color: var(--text); }
+    table.subsidy-table th:first-child {
+      z-index: 3;
+      background: var(--bg-subtle);
+    }
+    html[data-theme="dark"] table.subsidy-table th:first-child,
+    html[data-theme="dark"] table.subsidy-table td:first-child {
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.32);
+    }
+    table.subsidy-table tr:last-child td { border-bottom: none; }
+    table.subsidy-table td strong { color: var(--text); }
+    .nw { white-space: nowrap; }
     .sub-stage-cell { white-space: nowrap; }
     .sub-age {
       display: block;
@@ -2556,12 +2595,13 @@
       </div>
 
       <div class="table-scroll">
-        <table>
+        <div class="table-scroll-hint">← 左右滑動查看完整欄位（左側體系欄已固定）→</div>
+        <table class="subsidy-table">
           <colgroup>
             <col class="col-stage">
-            <col>
-            <col>
-            <col>
+            <col class="col-eq">
+            <col class="col-eq">
+            <col class="col-eq">
           </colgroup>
           <thead>
             <tr>
