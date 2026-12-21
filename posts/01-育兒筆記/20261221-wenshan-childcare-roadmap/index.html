@@ -494,23 +494,22 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
     }
-    .cat-group.group-infant {
-      border-left: 3px solid var(--stage-infant);
-    }
-    .cat-group.group-kinder {
-      border-left: 3px solid var(--stage-kinder);
-    }
     .cat-group-title {
       font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-right: 2px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+      padding-right: 6px;
+      border-right: 1px solid var(--border);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .cat-pill {
       display: inline-flex;
@@ -1000,68 +999,103 @@
       gap: 8px;
     }
 
-    /* Stage-separated Directory Sections */
+    /* Stage-separated Collapsible Directory (Editorial Minimal) */
     .stage-jump-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 18px;
+    }
+    .stage-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
     .stage-jump-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 8px;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 550;
       text-decoration: none;
+      cursor: pointer;
       transition: all 0.14s ease;
     }
     .stage-jump-pill:hover {
       text-decoration: none;
-      background: var(--bg-hover);
+      background: var(--bg-subtle);
       border-color: var(--border-strong);
+      color: var(--text);
     }
-    .stage-jump-pill.infant-pill {
-      border-left: 3.5px solid var(--stage-infant);
+    .stage-marker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--stage-infant);
+      flex-shrink: 0;
     }
-    .stage-jump-pill.kinder-pill {
-      border-left: 3.5px solid var(--stage-kinder);
+    .stage-marker-sq {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      border: 2px solid var(--stage-kinder);
+      background: transparent;
+      flex-shrink: 0;
     }
     .stage-group {
-      margin-bottom: 28px;
+      margin-bottom: 20px;
       scroll-margin-top: 70px;
     }
     .stage-group:last-child {
       margin-bottom: 0;
     }
     .stage-banner {
+      width: 100%;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: var(--radius);
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      margin-bottom: 14px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .stage-banner.banner-infant {
-      background: var(--stage-infant-soft);
-      border-left: 4.5px solid var(--stage-infant);
+    .stage-banner:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
     }
-    .stage-banner.banner-kinder {
-      background: var(--stage-kinder-soft);
-      border-left: 4.5px solid var(--stage-kinder);
+    .stage-banner-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .stage-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
     .stage-banner-title {
       font-size: 16.5px;
-      font-weight: 750;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       margin: 0;
       display: flex;
       align-items: center;
@@ -1070,50 +1104,75 @@
     }
     .stage-banner-count {
       font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 2px 8px;
+      font-size: 11.5px;
+      padding: 1px 8px;
       border-radius: 999px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 700;
+      color: var(--text-secondary);
+      font-weight: 600;
     }
     .stage-banner-sub {
       font-size: 12.5px;
       color: var(--text-secondary);
-      margin-top: 2px;
+    }
+    .stage-banner-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .stage-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      transition: transform 0.2s ease, color 0.15s ease;
+    }
+    .stage-group.collapsed .stage-chevron {
+      transform: rotate(-90deg);
+    }
+    .stage-body {
+      margin-top: 14px;
+    }
+    .stage-group.collapsed .stage-body {
+      display: none;
     }
 
-    /* Institution Cards Grid */
+    /* Institution Cards Grid (Restrained Editorial Card) */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
     .inst-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 16px;
+      border-radius: 12px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
+      gap: 10px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
       position: relative;
-    }
-    .inst-card.card-infant {
-      border-top: 3px solid var(--stage-infant);
-    }
-    .inst-card.card-kinder {
-      border-top: 3px solid var(--stage-kinder);
     }
     .inst-card:hover {
       border-color: var(--border-strong);
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.045);
+      transform: translateY(-1px);
+    }
+    html[data-theme="dark"] .inst-card:hover {
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
     }
     .inst-card.highlight {
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
     }
     .inst-card-top {
       display: flex;
@@ -1124,64 +1183,82 @@
     .inst-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
-      border-radius: 4px;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 550;
+      letter-spacing: 0.01em;
     }
     .badge-cat {
-      color: #fff;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
     }
     .badge-cat.badge-infant {
       border-radius: 999px;
       padding: 2px 9px;
     }
     .badge-cat.badge-kinder {
-      background: var(--bg-card) !important;
-      color: var(--badge-color) !important;
-      border: 1.5px solid var(--badge-color);
-      border-radius: 4px;
-      font-weight: 700;
+      border-radius: 5px;
     }
-    html[data-theme="dark"] .badge-cat.badge-infant {
-      color: #111312;
+    .badge-swatch-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--badge-color);
+      flex-shrink: 0;
+    }
+    .badge-swatch-sq {
+      width: 7px;
+      height: 7px;
+      border-radius: 1.5px;
+      border: 1.8px solid var(--badge-color);
+      background: transparent;
+      flex-shrink: 0;
     }
     .badge-2yr {
       background: var(--accent-soft);
       color: var(--accent);
+      font-weight: 600;
     }
     .badge-core {
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
+      background: transparent;
+      color: var(--text-muted);
       border: 1px solid var(--border);
     }
     .badge-coloc {
-      background: var(--info-bg);
-      color: var(--info-text);
-      border: 1px solid var(--info-border);
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px dashed var(--border-strong);
       cursor: pointer;
     }
+    .badge-coloc:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
     .inst-name {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
+      letter-spacing: -0.015em;
       margin: 0;
-      line-height: 1.35;
+      line-height: 1.38;
     }
     .fav-btn {
       flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--text-muted);
       font-size: 16px;
       cursor: pointer;
@@ -1191,25 +1268,21 @@
       transition: all 0.14s;
     }
     .fav-btn:hover {
-      border-color: var(--border-strong);
-      color: #d69e2e;
-    }
-    .fav-btn.active {
-      background: #fef6e4;
-      border-color: #ecc94b;
+      background: var(--bg-subtle);
+      border-color: var(--border);
       color: #c98a00;
     }
-    html[data-theme="dark"] .fav-btn.active {
-      background: rgba(236, 201, 75, 0.16);
-      border-color: rgba(236, 201, 75, 0.45);
-      color: #f6d55c;
+    .fav-btn.active {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+      color: #d99b18;
     }
     .inst-metrics {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
       font-family: var(--font-mono);
     }
     .inst-info {
@@ -1217,30 +1290,31 @@
       color: var(--text-secondary);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
+      line-height: 1.55;
     }
     .inst-feat {
       font-size: 13px;
-      color: var(--text);
+      color: var(--text-secondary);
       background: var(--bg-subtle);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      border-left: 2.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 9px 12px;
+      line-height: 1.6;
     }
     .inst-note-preview {
       font-size: 12px;
       color: var(--warn-text);
       background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: var(--radius-sm);
-      padding: 5px 8px;
+      border-radius: 6px;
+      padding: 6px 10px;
     }
     .inst-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       margin-top: auto;
-      padding-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
     .empty-state {
       grid-column: 1 / -1;
@@ -2690,8 +2764,8 @@
           ? `<button class="btn btn-sm" type="button" onclick="window.__focusInst('${colocPartner.id}')">🏢 看同棟：${escapeHtml(colocPartner.name.replace(/^臺北市(私立)?/, ""))}</button>`
           : "";
         const badgeHtml = inst.stage === "infant"
-          ? `<span class="badge badge-cat badge-infant" style="background:${cat.hex};">👶 ${cat.label}（0–2歲）</span>`
-          : `<span class="badge badge-cat badge-kinder" style="--badge-color:${cat.hex};">🎒 ${cat.label}（2–6歲）</span>`;
+          ? `<span class="badge badge-cat badge-infant" style="--badge-color:${cat.hex};"><span class="badge-swatch-dot"></span>${cat.label}（0–2歲）</span>`
+          : `<span class="badge badge-cat badge-kinder" style="--badge-color:${cat.hex};"><span class="badge-swatch-sq"></span>${cat.label}（2–6歲）</span>`;
         return `
           <div>
             ${badgeHtml}
@@ -2829,8 +2903,72 @@
         if (card) card.classList.add("highlight");
       }
 
+      const stageOpenState = {
+        infant: true,
+        kinder: true
+      };
+
+      window.__toggleStageGroup = function (stage) {
+        stageOpenState[stage] = !stageOpenState[stage];
+        const grp = document.getElementById(`group-${stage}`);
+        if (grp) {
+          grp.classList.toggle("collapsed", !stageOpenState[stage]);
+          const header = grp.querySelector(".stage-banner");
+          if (header) header.setAttribute("aria-expanded", String(stageOpenState[stage]));
+        }
+        updateCollapseAllBtn();
+      };
+
+      window.__toggleAllStageGroups = function () {
+        const shouldOpen = !(stageOpenState.infant && stageOpenState.kinder);
+        stageOpenState.infant = shouldOpen;
+        stageOpenState.kinder = shouldOpen;
+        ["infant", "kinder"].forEach((s) => {
+          const grp = document.getElementById(`group-${s}`);
+          if (grp) {
+            grp.classList.toggle("collapsed", !shouldOpen);
+            const header = grp.querySelector(".stage-banner");
+            if (header) header.setAttribute("aria-expanded", String(shouldOpen));
+          }
+        });
+        updateCollapseAllBtn();
+      };
+
+      window.__jumpToStageGroup = function (stage) {
+        if (!stageOpenState[stage]) {
+          stageOpenState[stage] = true;
+          const grp = document.getElementById(`group-${stage}`);
+          if (grp) {
+            grp.classList.remove("collapsed");
+            const header = grp.querySelector(".stage-banner");
+            if (header) header.setAttribute("aria-expanded", "true");
+          }
+          updateCollapseAllBtn();
+        }
+        const el = document.getElementById(`group-${stage}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+
+      function updateCollapseAllBtn() {
+        const btn = document.getElementById("btnToggleAllStages");
+        if (!btn) return;
+        const allOpen = stageOpenState.infant && stageOpenState.kinder;
+        btn.textContent = allOpen ? "全部收合" : "全部展開";
+      }
+
       window.__focusInst = focusInstitutionOnMap;
       window.__scrollToCard = function (id) {
+        const inst = INST_MAP[id];
+        if (inst && !stageOpenState[inst.stage]) {
+          stageOpenState[inst.stage] = true;
+          const grp = document.getElementById(`group-${inst.stage}`);
+          if (grp) {
+            grp.classList.remove("collapsed");
+            const header = grp.querySelector(".stage-banner");
+            if (header) header.setAttribute("aria-expanded", "true");
+          }
+          updateCollapseAllBtn();
+        }
         const card = document.querySelector(`.inst-card[data-id="${id}"]`);
         if (card) {
           card.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2844,8 +2982,8 @@
       function renderCategoryPills() {
         const container = document.getElementById("catPills");
         const groups = [
-          { stage: "infant", title: "👶 0–2 歲托嬰", cls: "group-infant" },
-          { stage: "kinder", title: "🎒 2–6 歲幼兒園", cls: "group-kinder" }
+          { stage: "infant", title: `<span class="stage-marker-dot"></span>0–2 歲托嬰` },
+          { stage: "kinder", title: `<span class="stage-marker-sq"></span>2–6 歲幼兒園` }
         ];
         container.innerHTML = groups.map((g) => {
           const pillsHtml = CATEGORIES.filter((c) => c.stage === g.stage).map((c) => {
@@ -2866,7 +3004,7 @@
               </button>
             `;
           }).join("");
-          return `<div class="cat-group ${g.cls}"><span class="cat-group-title">${g.title}</span>${pillsHtml}</div>`;
+          return `<div class="cat-group"><span class="cat-group-title">${g.title}</span>${pillsHtml}</div>`;
         }).join("");
 
         container.querySelectorAll(".cat-pill").forEach((btn) => {
@@ -2893,18 +3031,18 @@
         const note = (appState.notes[inst.id] || "").trim();
         const capLabel = inst.capacity ? `核定 ${inst.capacity} 人` : "人數未登載";
         const colocHtml = inst.colocatedWith
-          ? `<button type="button" class="badge badge-coloc" onclick="window.__focusInst('${inst.colocatedWith}')">🏢 ${escapeHtml(inst.colocLabel)}</button>`
+          ? `<button type="button" class="badge badge-coloc" onclick="window.__focusInst('${inst.colocatedWith}')">共構 · ${escapeHtml(inst.colocLabel.replace(/共構$/, ""))}</button>`
           : "";
         const catBadgeHtml = inst.stage === "infant"
-          ? `<span class="badge badge-cat badge-infant" style="background: var(${cat.colorVar});">👶 ${cat.label}</span>`
-          : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});">🎒 ${cat.label}</span>`;
+          ? `<span class="badge badge-cat badge-infant" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-dot"></span>${cat.label}</span>`
+          : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-sq"></span>${cat.label}</span>`;
         return `
-          <article class="inst-card card-${inst.stage}" data-id="${inst.id}">
+          <article class="inst-card" data-id="${inst.id}">
             <div class="inst-card-top">
               <div>
                 <div class="inst-badges">
                   ${catBadgeHtml}
-                  ${inst.has2yr ? `<span class="badge badge-2yr">✨ 確認設 2 歲專班</span>` : ""}
+                  ${inst.has2yr ? `<span class="badge badge-2yr">設 2 歲專班</span>` : ""}
                   ${inst.core ? `<span class="badge badge-core">核心圈</span>` : ""}
                   ${colocHtml}
                 </div>
@@ -2913,18 +3051,18 @@
               <button type="button" class="fav-btn ${isFav ? "active" : ""}" aria-label="加入或移除口袋名單" onclick="window.__toggleFav('${inst.id}')">${isFav ? "★" : "☆"}</button>
             </div>
             <div class="inst-metrics">
-              <span>📏 ${inst.distM}m（步行約 ${inst.walkMin} 分）</span>
-              <span>👥 ${capLabel}</span>
+              <span>直線 ${inst.distM}m · 步行約 ${inst.walkMin} 分</span>
+              <span>${capLabel}</span>
             </div>
             <div class="inst-info">
-              <div>📍 ${escapeHtml(inst.address)}</div>
-              <div>🕒 ${escapeHtml(inst.hours)}</div>
+              <div>${escapeHtml(inst.address)}</div>
+              <div style="color:var(--text-muted); font-size:12.5px;">收托時段：${escapeHtml(inst.hours)}</div>
             </div>
             <div class="inst-feat">${escapeHtml(inst.features)}</div>
-            ${note ? `<div class="inst-note-preview">📝 參觀備忘：${escapeHtml(note)}</div>` : ""}
+            ${note ? `<div class="inst-note-preview">參觀備忘：${escapeHtml(note)}</div>` : ""}
             <div class="inst-actions">
-              <button type="button" class="btn btn-soft btn-sm" onclick="window.__focusInst('${inst.id}')">🎯 地圖定位</button>
-              <a class="btn btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">🧭 Google 導航</a>
+              <button type="button" class="btn btn-soft btn-sm" onclick="window.__focusInst('${inst.id}')">地圖定位</button>
+              <a class="btn btn-sm" href="${mapsUrl(inst)}" target="_blank" rel="noopener">Google 導航</a>
             </div>
           </article>
         `;
@@ -2941,13 +3079,22 @@
 
         const jumpPills = [];
         if (infants.length > 0) {
-          jumpPills.push(`<a class="stage-jump-pill infant-pill" href="#group-infant">👶 0–2 歲托嬰中心 <span class="stage-banner-count">${infants.length} 家</span></a>`);
+          jumpPills.push(`<button type="button" class="stage-jump-pill" onclick="window.__jumpToStageGroup('infant')"><span class="stage-marker-dot"></span>0–2 歲托嬰中心 <span class="stage-banner-count">${infants.length}</span></button>`);
         }
         if (kinders.length > 0) {
-          jumpPills.push(`<a class="stage-jump-pill kinder-pill" href="#group-kinder">🎒 2–6 歲幼兒園 <span class="stage-banner-count">${kinders.length} 家</span></a>`);
+          jumpPills.push(`<button type="button" class="stage-jump-pill" onclick="window.__jumpToStageGroup('kinder')"><span class="stage-marker-sq"></span>2–6 歲幼兒園 <span class="stage-banner-count">${kinders.length}</span></button>`);
         }
-        jumpBar.innerHTML = jumpPills.join("");
-        jumpBar.style.display = jumpPills.length > 1 ? "flex" : "none";
+        if (jumpPills.length > 0) {
+          const allOpen = stageOpenState.infant && stageOpenState.kinder;
+          jumpBar.innerHTML = `
+            <div class="stage-jump-links">${jumpPills.join("")}</div>
+            <button type="button" class="btn btn-sm" id="btnToggleAllStages" onclick="window.__toggleAllStageGroups()">${allOpen ? "全部收合" : "全部展開"}</button>
+          `;
+          jumpBar.style.display = "flex";
+        } else {
+          jumpBar.innerHTML = "";
+          jumpBar.style.display = "none";
+        }
 
         if (list.length === 0) {
           sectionsEl.innerHTML = `<div class="empty-state">目前篩選條件下沒有符合的機構，試著放寬條件或點選「重設篩選」。</div>`;
@@ -2956,30 +3103,44 @@
 
         const blocks = [];
         if (infants.length > 0) {
+          const isOpen = stageOpenState.infant;
           blocks.push(`
-            <div class="stage-group" id="group-infant">
-              <div class="stage-banner banner-infant">
-                <div>
-                  <h3 class="stage-banner-title">👶 0–2 歲托嬰中心 <span class="stage-banner-count">${infants.length} 家</span></h3>
-                  <div class="stage-banner-sub">大公托・小家園・準公托・一般私托｜報戶口即享公托登記資格，熱門準公托建議提早 6–12 個月預約</div>
+            <div class="stage-group ${isOpen ? "" : "collapsed"}" id="group-infant">
+              <div class="stage-banner" role="button" tabindex="0" aria-expanded="${isOpen}" onclick="window.__toggleStageGroup('infant')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__toggleStageGroup('infant');}">
+                <div class="stage-banner-left">
+                  <span class="stage-eyebrow"><span class="stage-marker-dot"></span>Stage 01 · 0–2 歲托嬰階段</span>
+                  <h3 class="stage-banner-title">托嬰中心 <span class="stage-banner-count">${infants.length} 家</span></h3>
+                  <div class="stage-banner-sub">大公托・小家園・準公托・一般私托｜報戶口即可登記公托，熱門準公托建議提早 6–12 個月預約</div>
                 </div>
-                <button type="button" class="btn btn-sm" onclick="window.__focusStageMap('infant')">🗺️ 地圖只看托嬰</button>
+                <div class="stage-banner-right">
+                  <button type="button" class="btn btn-sm" onclick="event.stopPropagation(); window.__focusStageMap('infant')">只看托嬰地圖</button>
+                  <span class="stage-chevron" aria-hidden="true">▾</span>
+                </div>
               </div>
-              <div class="cards-grid">${infants.map(renderInstCardHtml).join("")}</div>
+              <div class="stage-body">
+                <div class="cards-grid">${infants.map(renderInstCardHtml).join("")}</div>
+              </div>
             </div>
           `);
         }
         if (kinders.length > 0) {
+          const isOpen = stageOpenState.kinder;
           blocks.push(`
-            <div class="stage-group" id="group-kinder">
-              <div class="stage-banner banner-kinder">
-                <div>
-                  <h3 class="stage-banner-title">🎒 2–6 歲幼兒園 <span class="stage-banner-count">${kinders.length} 家</span></h3>
+            <div class="stage-group ${isOpen ? "" : "collapsed"}" id="group-kinder">
+              <div class="stage-banner" role="button" tabindex="0" aria-expanded="${isOpen}" onclick="window.__toggleStageGroup('kinder')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__toggleStageGroup('kinder');}">
+                <div class="stage-banner-left">
+                  <span class="stage-eyebrow"><span class="stage-marker-sq"></span>Stage 02 · 2–6 歲幼兒園階段</span>
+                  <h3 class="stage-banner-title">幼兒園 <span class="stage-banner-count">${kinders.length} 家</span></h3>
                   <div class="stage-banner-sub">公幼・非營利・準公幼・一般私幼｜每年 5 月「招生 e 點通」可同時報 1 家公幼 ＋ 1 家非營利</div>
                 </div>
-                <button type="button" class="btn btn-sm" onclick="window.__focusStageMap('kinder')">🗺️ 地圖只看幼兒園</button>
+                <div class="stage-banner-right">
+                  <button type="button" class="btn btn-sm" onclick="event.stopPropagation(); window.__focusStageMap('kinder')">只看幼園地圖</button>
+                  <span class="stage-chevron" aria-hidden="true">▾</span>
+                </div>
               </div>
-              <div class="cards-grid">${kinders.map(renderInstCardHtml).join("")}</div>
+              <div class="stage-body">
+                <div class="cards-grid">${kinders.map(renderInstCardHtml).join("")}</div>
+              </div>
             </div>
           `);
         }
@@ -3016,8 +3177,8 @@
           const cat = CAT_MAP[inst.cat];
           const note = appState.notes[inst.id] || "";
           const badgeHtml = inst.stage === "infant"
-            ? `<span class="badge badge-cat badge-infant" style="background: var(${cat.colorVar});">👶 ${cat.label}</span>`
-            : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});">🎒 ${cat.label}</span>`;
+            ? `<span class="badge badge-cat badge-infant" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-dot"></span>${cat.label}</span>`
+            : `<span class="badge badge-cat badge-kinder" style="--badge-color: var(${cat.colorVar});"><span class="badge-swatch-sq"></span>${cat.label}</span>`;
           return `
             <div class="fav-item">
               <div class="fav-item-head">
