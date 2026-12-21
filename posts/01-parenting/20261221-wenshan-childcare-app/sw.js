@@ -1,4 +1,4 @@
-const CACHE_NAME = "wenshan-childcare-app-v3";
+const CACHE_NAME = "wenshan-childcare-app-v5";
 const TILE_CACHE = "wenshan-childcare-tiles-v1";
 
 const CORE_ASSETS = [
@@ -53,7 +53,23 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // App shell & CDN assets: stale-while-revalidate for fast startup + fresh updates
+  // HTML navigations: network-first so updates arrive immediately when online
+  if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  // Static & CDN assets: stale-while-revalidate for fast startup + fresh updates
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)

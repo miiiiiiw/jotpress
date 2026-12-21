@@ -797,42 +797,29 @@
     .field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
     .field .hint { font-size: 11px; color: var(--text-muted); }
     .input-box, .select-box {
-      height: 38px;
-      padding: 0 11px;
+      min-height: 38px;
+      padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background-color: var(--bg-subtle);
       color: var(--text);
       font-size: 13px;
-      line-height: 1.2;
+      line-height: 1.35;
       outline: none;
       width: 100%;
     }
     .select-box {
-      padding-right: 28px;
-      appearance: none !important;
-      -webkit-appearance: none !important;
-      -moz-appearance: none !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c6c66' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 9px center;
-      background-size: 12px 12px;
       cursor: pointer;
-    }
-    html[data-theme="dark"] .select-box {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8a8a0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
     }
     .input-box:focus, .select-box:focus { border-color: var(--accent); background-color: var(--bg-card); }
     .ym-picker {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 5px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 6px;
     }
     .ym-picker .select-box {
-      padding: 0 20px 0 8px;
-      background-position: right 6px center;
-      background-size: 11px 11px;
-      font-size: 12.5px;
+      padding: 8px 8px;
+      font-size: 13px;
     }
 
     .kpi-card { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 12px 13px; }
@@ -1045,6 +1032,82 @@
       .grid-2 { grid-template-columns: 1fr; }
       .bar-row { grid-template-columns: 112px 1fr 70px; font-size: 11.5px; }
     }
+
+    /* Samsung S25+ Landscape / Tablet Portrait (600px - 959px) */
+    @media (min-width: 600px) and (max-width: 959px) {
+      .stage-body {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    /* Samsung Galaxy S25+ Portrait Breakpoint (covers 384px / 412px CSS viewport widths) */
+    @media (max-width: 430px) {
+      .topbar {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .brand-title { font-size: 14px; }
+      .brand-sub { font-size: 10.5px; }
+
+      .explore-bar {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding: 8px 12px 6px;
+        gap: 7px;
+      }
+      .stage-seg {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .stage-seg button {
+        text-align: center;
+        padding: 6px 4px;
+        font-size: 12.5px;
+      }
+      .search-mini {
+        flex: 1 1 auto;
+        height: 36px;
+        font-size: 13.5px;
+      }
+      .filter-trigger {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+
+      .mobile-view-switch {
+        padding: 6px 12px 8px;
+        gap: 6px;
+      }
+      .mv-btn {
+        height: 38px;
+        font-size: 13px;
+      }
+
+      /* Spacious full-width Year-Month pickers on S25+ portrait */
+      .field-ym {
+        grid-column: 1 / -1;
+      }
+      .ym-picker {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 8px;
+      }
+      .ym-picker .select-box,
+      .select-box {
+        min-height: 40px;
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+      .bnav-btn {
+        padding: 7px 4px;
+      }
+      .bnav-label {
+        font-size: 11.5px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1155,7 +1218,7 @@
             <div class="card-box">
               <h3>家庭參數與 4 步驟組合</h3>
               <div class="grid-4" style="margin-bottom:12px;">
-                <div class="field">
+                <div class="field field-ym">
                   <label for="birthYear">預估出生年月</label>
                   <div class="ym-picker">
                     <select class="select-box" id="birthYear" aria-label="出生年份"></select>
@@ -1163,7 +1226,7 @@
                   </div>
                   <span class="hint" id="cutoffHint">—</span>
                 </div>
-                <div class="field">
+                <div class="field field-ym">
                   <label for="enrollYear">預計送托年月</label>
                   <div class="ym-picker">
                     <select class="select-box" id="enrollYear" aria-label="送托年份"></select>
