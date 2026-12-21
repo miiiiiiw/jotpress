@@ -614,14 +614,14 @@
       transition: border-color 0.15s;
     }
     .select-box {
-      padding-right: 30px;
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
+      padding-right: 28px;
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c6c66' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 10px center;
-      background-size: 13px 13px;
+      background-position: right 9px center;
+      background-size: 12px 12px;
       cursor: pointer;
     }
     html[data-theme="dark"] .select-box {
@@ -632,11 +632,15 @@
     }
     .ym-picker {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 6px;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5px;
     }
     .ym-picker .select-box {
       width: 100%;
+      padding: 0 20px 0 8px;
+      background-position: right 6px center;
+      background-size: 11px 11px;
+      font-size: 12.5px;
     }
 
     /* Map Container */
@@ -3865,11 +3869,11 @@
         const mEl = document.getElementById(mId);
         yEl.innerHTML = Array.from({ length: endY - startY + 1 }, (_, i) => {
           const y = startY + i;
-          return `<option value="${y}">${y} 年</option>`;
+          return `<option value="${y}">${y}年</option>`;
         }).join("");
         mEl.innerHTML = Array.from({ length: 12 }, (_, i) => {
           const m = String(i + 1).padStart(2, "0");
-          return `<option value="${m}">${i + 1} 月</option>`;
+          return `<option value="${m}">${i + 1}月</option>`;
         }).join("");
       }
       populateYmPicker("birthYear", "birthMon", 2025, 2029);
