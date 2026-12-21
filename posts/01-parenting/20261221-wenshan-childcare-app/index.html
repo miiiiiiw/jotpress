@@ -977,9 +977,11 @@
     .rule-body { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
 
     .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 560px; }
-    th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--bg-subtle); font-weight: 650; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 680px; table-layout: fixed; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-subtle); font-weight: 650; line-height: 1.4; }
+    td { text-wrap: pretty; overflow-wrap: break-word; }
+    col.col-stage { width: 102px; }
     tr:last-child td { border-bottom: none; }
     .sub-stage-cell { white-space: nowrap; }
     .sub-age {
@@ -1700,6 +1702,12 @@
             <div class="card-box" style="padding:0; overflow:hidden;">
               <div class="table-scroll" style="border:none; border-radius:0;">
                 <table>
+                  <colgroup>
+                    <col class="col-stage">
+                    <col>
+                    <col>
+                    <col>
+                  </colgroup>
                   <thead>
                     <tr>
                       <th>階段 / 體系</th>

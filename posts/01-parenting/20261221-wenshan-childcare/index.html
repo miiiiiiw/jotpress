@@ -1782,7 +1782,8 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      min-width: 600px;
+      min-width: 720px;
+      table-layout: fixed;
     }
     th, td {
       padding: 10px 12px;
@@ -1794,7 +1795,14 @@
       background: var(--bg-subtle);
       font-weight: 650;
       color: var(--text);
-      white-space: nowrap;
+      line-height: 1.4;
+    }
+    td {
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+    col.col-stage {
+      width: 104px;
     }
     tr:last-child td { border-bottom: none; }
     td strong { color: var(--text); }
@@ -2549,6 +2557,12 @@
 
       <div class="table-scroll">
         <table>
+          <colgroup>
+            <col class="col-stage">
+            <col>
+            <col>
+            <col>
+          </colgroup>
           <thead>
             <tr>
               <th>階段 / 體系</th>
